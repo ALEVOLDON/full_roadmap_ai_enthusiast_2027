@@ -196,7 +196,7 @@ python mcp_server.py --cli
 # Enter query:
 search: semantic vector caching`,
           checklist: [
-            { en: 'Vector search returns top-3 relevant chunks with scores >= 0.5', ru: 'Поиск возвращает топ-3 релевантных чанка со score >= 0.5' },
+            { en: 'Vector search returns relevant chunks with relevance scores and snippets', ru: 'Поиск возвращает релевантные чанки с коэффициентом score и цитатой' },
             { en: 'Understand trade-offs between sparse TF-IDF and dense neural embeddings', ru: 'Понятна разница между легковесным TF-IDF и нейронными dense-эмбеддингами' },
             { en: 'Each chunk identifies source document relative path', ru: 'Каждый результат содержит относительный путь к файлу источника' },
           ],

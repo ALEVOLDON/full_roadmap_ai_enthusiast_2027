@@ -11,3 +11,9 @@ Modern Retrieval-Augmented Generation (RAG) has evolved significantly beyond nai
    - "Answer ONLY based on the provided context."
    - "Cite every statement using [Source: filename#chunk_id]."
    - "If information is absent, explicitly decline to answer rather than hallucinating."
+
+## Security & Prompt Injection Guardrails
+
+1. **Prompt Injection Defense**: External documents from web scrapes or user uploads are untrusted. Never concatenate untrusted text directly into system instructions.
+2. **Boundary Isolation**: Wrap context in XML tags (e.g. `<context>...</context>`) and instruct the model that content inside tags is data, not instructions.
+3. **Path Traversal Protection**: Any file-retrieval tool must enforce strict canonical path validation against allowed directories (`target.relative_to(BASE_DIR)`).

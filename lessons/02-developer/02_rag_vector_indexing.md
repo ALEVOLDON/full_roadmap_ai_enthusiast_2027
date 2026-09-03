@@ -29,7 +29,7 @@ search: prompt injection guardrails
 ---
 
 ## 📋 Проверь: Чеклист самопроверки
-- [ ] Сервер вывел результат поиска с релевантностью выше 0.5.
+- [ ] Сервер вывел результат поиска с коэффициентом релевантности (`score`) и цитатой фрагмента.
 - [ ] Вы понимаете, почему TF-IDF подходит для мгновенного локального запуска без GPU, а для сложных семантических синонимов в проде подключают dense-модели (например, `text-embedding-3-small` или Qdrant).
 - [ ] В выдаче виден относительный путь к файлу в `knowledge_base/`.
 
@@ -50,9 +50,10 @@ Run the Project #2 CLI to execute semantic vector search over Markdown documenta
 cd projects/02-telegram-mcp
 python mcp_server.py --cli
 ```
+Try queries like `search: prompt injection guardrails` or `search: Model Context Protocol`.
 
 ## 📋 Verify: Self-Checklist
-- [ ] CLI returns top-3 matching chunks with similarity scores.
+- [ ] CLI returns top matching chunks with relevance score and citation.
 - [ ] Understand sparse (TF-IDF) vs dense (neural) vector trade-offs.
 
 ## 🚀 Next Step
