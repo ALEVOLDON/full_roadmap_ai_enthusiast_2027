@@ -21,6 +21,7 @@ import CheatSheetModal from './components/CheatSheetModal';
 import AIMentorWidget from './components/AIMentorWidget';
 import Achievements from './components/Achievements';
 import PathQuizModal from './components/PathQuizModal';
+import LessonModal from './components/LessonModal';
 
 function mergeTimelineState(saved) {
   return timelineStages.map((stage) => {
@@ -44,6 +45,7 @@ function App() {
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isCheatSheetOpen, setIsCheatSheetOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
+  const [activeLesson, setActiveLesson] = useState(null);
 
   const [projects, setProjects] = useState(() => {
     const saved = localStorage.getItem('ai_roadmap_2026_projects');
@@ -175,17 +177,43 @@ function App() {
     money: pathsState.find(p => p.id === 'money')?.progress || 0,
   };
 
-  // Filter content based on search query
-  const filteredPaths = searchQuery.trim() === ''
+  // Unified Search Filtering
+  const query = searchQuery.toLowerCase().trim();
+
+  const filteredPaths = query === ''
     ? pathsState
-    : pathsState.map((path) => {
-        const query = searchQuery.toLowerCase();
-        const matchesTitle = path.title.en.toLowerCase().includes(query) || path.title.ru.toLowerCase().includes(query);
-        const filteredSteps = path.steps.filter(
-          (step) => step.label.en.toLowerCase().includes(query) || step.label.ru.toLowerCase().includes(query)
-        );
-        return matchesTitle ? path : { ...path, steps: filteredSteps };
-      });
+    : pathsState
+        .map((path) => {
+          const matchesTitle = path.title.en.toLowerCase().includes(query) || path.title.ru.toLowerCase().includes(query);
+          const filteredSteps = path.steps.filter(
+            (step) => step.label.en.toLowerCase().includes(query) || step.label.ru.toLowerCase().includes(query)
+          );
+          if (matchesTitle) return path;
+          if (filteredSteps.length > 0) return { ...path, steps: filteredSteps };
+          return null;
+        })
+        .filter(Boolean);
+
+  const filteredProjects = query === ''
+    ? projects
+    : projects.filter((p) =>
+        p.title.en.toLowerCase().includes(query) ||
+        p.title.ru.toLowerCase().includes(query) ||
+        p.description.en.toLowerCase().includes(query) ||
+        p.description.ru.toLowerCase().includes(query)
+      );
+
+  const filteredStack = query === ''
+    ? coreStack
+    : coreStack
+        .map((cat) => {
+          const matchesCat = cat.category.en.toLowerCase().includes(query) || cat.category.ru.toLowerCase().includes(query);
+          const matchedTools = cat.tools.filter((t) => t.toLowerCase().includes(query));
+          if (matchesCat) return cat;
+          if (matchedTools.length > 0) return { ...cat, tools: matchedTools };
+          return null;
+        })
+        .filter(Boolean);
 
   return (
     <div className="mesh-gradient min-h-screen">
@@ -222,22 +250,30 @@ function App() {
             </div>
           </div>
 
-          <PathSelector
-            paths={filteredPaths}
-            selectedPath={selectedPath}
-            onSelect={setSelectedPath}
-            onToggleStep={handleToggleStep}
-          />
+          {filteredPaths.length > 0 ? (
+            <PathSelector
+              paths={filteredPaths}
+              selectedPath={selectedPath}
+              onSelect={setSelectedPath}
+              onToggleStep={handleToggleStep}
+              onOpenLesson={(step, pathId) => setActiveLesson({ step, pathId })}
+            />
+          ) : (
+            <div className="glass-panel p-8 text-center text-slate-400 font-space-grotesk text-sm my-4">
+              <span className="material-symbols-outlined text-3xl mb-2 text-slate-500 block">search_off</span>
+              Ничего не найдено по запросу &quot;{searchQuery}&quot;
+            </div>
+          )}
         </section>
 
         <ProgressDashboard progress={globalProgress} onExport={() => setIsShareOpen(true)} />
 
         <Achievements globalProgress={globalProgress} completedProjectsCount={completedProjects} />
 
-        <CoreStack stack={coreStack} />
+        <CoreStack stack={filteredStack} />
 
         <ProjectTracker
-          projects={projects}
+          projects={filteredProjects}
           onToggle={handleToggleProject}
         />
 
@@ -275,6 +311,20 @@ function App() {
         isOpen={isQuizOpen}
         onClose={() => setIsQuizOpen(false)}
         onSelectPath={setSelectedPath}
+      />
+
+      <LessonModal
+        isOpen={!!activeLesson}
+        onClose={() => setActiveLesson(null)}
+        step={activeLesson?.step}
+        pathId={activeLesson?.pathId}
+        onToggleStep={(pathId, stepId) => {
+          handleToggleStep(pathId, stepId);
+          setActiveLesson((prev) => prev ? {
+            ...prev,
+            step: { ...prev.step, completed: !prev.step.completed }
+          } : null);
+        }}
       />
 
       <div className="fixed top-1/4 -right-64 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>

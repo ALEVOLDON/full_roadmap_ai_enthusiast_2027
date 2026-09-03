@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/language';
 
-const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep }) => {
+const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep, onOpenLesson }) => {
   const { lang, t } = useLanguage();
 
   const getColorClasses = (color) => {
@@ -74,18 +74,34 @@ const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep }) => {
                       {step.label[lang] || step.label}
                     </span>
                   </div>
-                  {step.url && (
-                    <a
-                      href={step.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-slate-500 hover:text-secondary opacity-75 sm:opacity-0 sm:group-hover/step:opacity-100 transition-opacity flex items-center p-1.5"
-                      title={t('studyMaterial')}
-                    >
-                      <span className="material-symbols-outlined text-xs" data-icon="open_in_new">open_in_new</span>
-                    </a>
-                  )}
+                  <div className="flex items-center gap-1.5">
+                    {step.lesson && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenLesson(step, path.id);
+                        }}
+                        className="px-2 py-0.5 rounded-md bg-primary/10 hover:bg-primary/25 text-primary border border-primary/30 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer"
+                        title={lang === 'ru' ? 'Открыть интерактивный мини-урок' : 'Open Hands-on Lesson'}
+                      >
+                        <span>📖</span>
+                        <span>{lang === 'ru' ? 'Урок' : 'Lesson'}</span>
+                      </button>
+                    )}
+                    {step.url && (
+                      <a
+                        href={step.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-slate-500 hover:text-secondary opacity-75 sm:opacity-0 sm:group-hover/step:opacity-100 transition-opacity flex items-center p-1.5"
+                        title={t('studyMaterial')}
+                      >
+                        <span className="material-symbols-outlined text-xs" data-icon="open_in_new">open_in_new</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
