@@ -1,29 +1,29 @@
-# Project #4: Multi-Agent Orchestrator (Planner + Executor + Reviewer)
+# Project #4: Autonomous Multi-Agent Orchestrator
 
 🇷🇺 [Русская версия](#русская-версия) | 🇺🇸 English version above
 
-Build a autonomous multi-agent orchestration loop where 3 specialized LLM agents collaborate to break down, execute, and verify complex technical tasks.
+Production-grade autonomous multi-agent state machine where three specialized LLM agents (**Planner**, **Executor**, and **Reviewer**) collaborate iteratively to decompose, draft, critique, and verify complex technical systems.
 
-## Success Criteria
+## Key Features & Production Engineering
 
-- **Planner Agent:** Decomposes user goal into clear step-by-step sub-tasks.
-- **Executor Agent:** Executes sub-tasks and produces draft output/code.
-- **Reviewer Agent:** Validates output against safety & quality criteria, requesting revisions if necessary.
-- Autonomous feedback loop until quality threshold is met.
+- **Dynamic Goal Decomposition**: The Planner analyzes arbitrary input goals and formulates a 4-milestone roadmap tailored specifically to the project's technical domain.
+- **Strict Multi-Criteria Review**: The Reviewer audits drafts against 4 engineering dimensions: Functional Completeness, Fault-Tolerance/Retries, Security Guardrails, and Observability/Telemetry.
+- **Autonomous Feedback Loop**: If gaps are detected, actionable remediation items are passed back to the Executor for dynamic revision in the next iteration.
+- **Dual-Mode Execution**: Supports live OpenAI API calls (using structured JSON outputs) or an intelligent dynamic offline heuristic engine when no API keys are configured.
 
 ## Architecture
 
 ```
-User Task ---> [ Planner Agent ]
+User Goal ---> [ Planner Agent ] (Decomposes goal into strategic milestones)
                      |
                      v
              [ Executor Agent ] <---+
-                     |              | (Revisions)
-                     v              |
+                     |              | Actionable Remediations
+                     v              | (Iteration N+1)
              [ Reviewer Agent ] ----+
-                     | (Passed)
+                     | (Score >= 0.85 & Passed)
                      v
-             Final Verified Output
+             Verified Production Output
 ```
 
 ## Quick Start
@@ -41,20 +41,24 @@ source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 
-python orchestrator.py "Build a production RAG pipeline architecture for legal document processing"
+# Run orchestrator with any custom goal
+python orchestrator.py "Build an automated crypto trading bot with risk limits"
+
+# Or another goal
+python orchestrator.py "Build a B2B SaaS legal document generator with Stripe"
 ```
 
 ---
 
 ## Русская версия
 
-Создайте автономную мультиагентную систему оркестрации, где 3 специализированных ИИ-агента (**Планировщик**, **Исполнитель**, **Ревьюер**) взаимодействуют в цикле для решения сложных инженерных задач.
+Автономная мультиагентная система оркестрации, где 3 специализированных ИИ-агента (**Планировщик**, **Исполнитель**, **Ревьюер**) взаимодействуют в цикле с обратной связью для решения сложных инженерных задач.
 
-### Критерии успеха
-- **Планировщик:** Разбивает глобальную задачу на подзадачи.
-- **Исполнитель:** Генерирует варианты решений и код.
-- **Ревьюер:** Проверяет качество и отправляет на доработку при ошибках.
-- Автономный цикл обратной связи до прохождения рецензии.
+### Ключевые возможности
+- **Динамическая декомпозиция цели**: Планировщик анализирует любую переданную цель и формирует адаптированный пошаговый план.
+- **Многокритериальная оценка**: Ревьюер проверяет решение по 4 критериям (функциональность, отказоустойчивость и ретраи, безопасность, наблюдаемость и метрики).
+- **Цикл доработки (Feedback Loop)**: Замечания ревьюера динамически передаются исполнителю для исправления в следующей итерации.
+- **Двойной режим работы**: Поддержка как боевого OpenAI API с JSON Schema, так и динамического эвристического офлайн-движка.
 
 ### Быстрый старт
 ```bash
@@ -63,5 +67,7 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env
-python orchestrator.py "Спроектировать RAG-конвейер для юристов"
+
+# Запуск с произвольной целью
+python orchestrator.py "Спроектировать систему автоматического криптотрейдинга с контролем рисков"
 ```

@@ -99,20 +99,28 @@ export const paths = [
 
 export const coreStack = [
   {
-    category: { en: 'AI Core', ru: 'Ядро ИИ' },
-    tools: ['Claude Fable 5 / Opus 4.8', 'Claude Sonnet 4.6 / Haiku 4.5', 'GPT-5.5 / o3-mini', 'Gemini 3.5 Pro / Flash', 'DeepSeek-V4 Pro', 'Llama 4'],
+    category: { en: 'Frontier Reasoning', ru: 'Рассуждающие модели' },
+    tools: ['Claude 3.7 Sonnet (Hybrid)', 'OpenAI o3 / o3-mini', 'Gemini 3.8 / 3.7 Flash', 'DeepSeek-R1'],
+  },
+  {
+    category: { en: 'Autonomous CLI Agents', ru: 'Терминальные агенты' },
+    tools: ['Claude Code CLI', 'Cursor Agent', 'Antigravity', 'Qwen 2.5 Coder'],
+  },
+  {
+    category: { en: 'Fast & High-Throughput', ru: 'Быстрые модели' },
+    tools: ['Gemini 2.5 Flash', 'GPT-4o-mini', 'Llama 3.3 70B (Groq)', 'Phi-4'],
+  },
+  {
+    category: { en: 'Orchestration & MCP', ru: 'Оркестрация и MCP' },
+    tools: ['Model Context Protocol (MCP 2.0)', 'PydanticAI', 'LangGraph'],
   },
   {
     category: { en: 'Backend & Data', ru: 'Бэкенд и Данные' },
-    tools: ['Python 3.12 / Node', 'FastAPI', 'pgvector (Supabase)'],
+    tools: ['Python 3.12 / FastAPI', 'pgvector (Supabase)', 'Qdrant'],
   },
   {
-    category: { en: 'Orchestration', ru: 'Оркестрация' },
-    tools: ['MCP', 'LangGraph', 'PydanticAI'],
-  },
-  {
-    category: { en: 'Frontend', ru: 'Фронтенд' },
-    tools: ['Next.js 15+', 'Tailwind v4', 'Vercel AI SDK'],
+    category: { en: 'Frontend & UI', ru: 'Фронтенд' },
+    tools: ['Next.js 15+', 'Tailwind v4', 'Vercel AI SDK 4+'],
   },
 ];
 
@@ -121,8 +129,8 @@ export const initialProjects = [
     id: 1,
     title: { en: 'Smart Content Factory', ru: 'Умная фабрика контента' },
     description: {
-      en: 'Turn a single idea into 5 publish-ready formats: summary, Twitter thread, LinkedIn post, newsletter, and video script.',
-      ru: 'Превратите одну идею в 5 готовых форматов: резюме, тред в Twitter, пост в LinkedIn, рассылку и сценарий видео.',
+      en: 'Turn a single idea into 5 publish-ready formats using OpenAI, Claude 3.7, or Gemini 2.5 with tone presets.',
+      ru: 'Превратите идею в 5 готовых форматов контента на базе OpenAI, Claude 3.7 или Gemini 2.5 с пресетами тона.',
     },
     xp: 300,
     completed: false,
@@ -161,6 +169,17 @@ export const initialProjects = [
     completed: false,
     url: `${REPO_BASE}/tree/main/projects/04-multi-agent-orchestrator`,
   },
+  {
+    id: 5,
+    title: { en: 'Autonomous CLI Coding Agent', ru: 'Автономный CLI-агент кодинга' },
+    description: {
+      en: 'Terminal engineering agent featuring ReAct loop, thinking budget control, tool execution, and self-correction.',
+      ru: 'Терминальный агент с циклом ReAct, адаптивным бюджетом размышлений, вызовом инструментов и самокоррекцией.',
+    },
+    xp: 2000,
+    completed: false,
+    url: `${REPO_BASE}/tree/main/projects/05-autonomous-agent-cli`,
+  },
 ];
 
 export const timelineStages = [
@@ -168,15 +187,15 @@ export const timelineStages = [
     id: 'q1',
     title: { en: 'Q1: Reasoning & Agents', ru: 'Q1: Рассуждения и Агенты' },
     description: {
-      en: 'Master GPT-5.5 and Claude Fable 5 / Opus 4.8 reasoning patterns, MCP, and autonomous tool-use loops.',
-      ru: 'Освойте паттерны рассуждения GPT-5.5 и Claude Fable 5 / Opus 4.8, MCP и автономные циклы работы с инструментами.',
+      en: 'Master Claude 3.7 Sonnet, OpenAI o3-mini/o1 reasoning patterns, MCP, and autonomous tool-use loops.',
+      ru: 'Освойте паттерны рассуждения Claude 3.7 Sonnet, OpenAI o3-mini/o1, MCP и автономные циклы работы с инструментами.',
     },
     color: 'primary',
     active: true,
     tasks: [
       {
         id: 'q1-1',
-        label: { en: 'Study reasoning models (GPT-5.5, Opus 4.8)', ru: 'Изучить рассуждающие модели (GPT-5.5, Opus 4.8)' },
+        label: { en: 'Study reasoning models (Claude 3.7 Sonnet, o3-mini)', ru: 'Изучить рассуждающие модели (Claude 3.7 Sonnet, o3-mini)' },
         completed: false,
       },
       {
@@ -283,8 +302,8 @@ export const timelineStages = [
 export const faqs = {
   en: [
     {
-      question: 'Is this roadmap updated for the latest GPT-5.5 and Claude Fable 5 / Opus 4.8 releases?',
-      answer: 'Yes. The GPT-5.5, Claude Fable 5, and Claude Opus 4.8 orchestration modules are reflected in Level 02 (Developer) and Level 03 (Money).',
+      question: 'Is this roadmap updated for the latest frontier reasoning models (Claude 3.7 Sonnet, o3-mini)?',
+      answer: 'Yes. Hybrid reasoning patterns (Claude 3.7 Sonnet, OpenAI o3-mini / o1) and MCP orchestration are reflected in Level 02 (Developer) and Level 03 (Money).',
     },
     {
       question: 'Do I need a GPU to complete Level 02?',
@@ -297,8 +316,8 @@ export const faqs = {
   ],
   ru: [
     {
-      question: 'Обновлена ли эта дорожная карта под последние релизы GPT-5.5 и Claude Fable 5 / Opus 4.8?',
-      answer: 'Да. Модули оркестрации под GPT-5.5, Claude Fable 5 и Claude Opus 4.8 отражены на уровне Разработчика (Level 02) и Монетизации (Level 03).',
+      question: 'Обновлена ли эта дорожная карта под последние релизы рассуждающих моделей (Claude 3.7 Sonnet, o3-mini)?',
+      answer: 'Да. Модули гибридного рассуждения (Claude 3.7 Sonnet, OpenAI o3-mini / o1) и оркестрация MCP отражены на уровне Разработчика (Level 02) и Монетизации (Level 03).',
     },
     {
       question: 'Нужен ли мне GPU для прохождения Уровня 02?',
@@ -330,7 +349,7 @@ def read_file(path: str) -> str:
     {
       title: 'Reasoning System Prompting',
       icon: '🧠',
-      description: 'System prompting for System 2 reasoning models (GPT-5.5 / Claude Opus 4.8).',
+      description: 'System prompting for reasoning models (Claude 3.7 Sonnet / OpenAI o3-mini).',
       code: `SYSTEM_PROMPT = """Think step-by-step before producing your final answer.
 Break down complex logic into explicit sub-tasks.
 State assumptions clearly."""`,
@@ -339,9 +358,28 @@ State assumptions clearly."""`,
       title: 'Semantic Routing & Caching',
       icon: '⚡',
       description: 'Route cheap queries to fast models and cache semantically similar prompts.',
-      code: `# Vector Similarity Caching Pattern
+      code: `// Vector Similarity Caching Pattern
 if cosine_similarity(query_emb, cached_emb) > 0.95:
     return cached_response`,
+    },
+    {
+      title: 'Thinking Budget & Test-Time Compute',
+      icon: '⚙️',
+      description: 'Configure reasoning depth dynamically across frontier reasoning models.',
+      code: `// Claude 3.7 Sonnet (Anthropic API)
+response = client.messages.create(
+    model="claude-3-7-sonnet-20250219",
+    thinking={"type": "enabled", "budget_tokens": 4096},
+    max_tokens=8192,
+    messages=[{"role": "user", "content": prompt}]
+)
+
+// OpenAI o3-mini (Reasoning Effort)
+response = client.chat.completions.create(
+    model="o3-mini",
+    reasoning_effort="high", # low | medium | high
+    messages=[{"role": "user", "content": prompt}]
+)`,
     },
   ],
   ru: [
@@ -360,7 +398,7 @@ def read_file(path: str) -> str:
     {
       title: 'Промптинг рассуждающих моделей',
       icon: '🧠',
-      description: 'Системные промпты для моделей с рассуждениями (GPT-5.5 / Claude Opus 4.8).',
+      description: 'Системные промпты для моделей с рассуждениями (Claude 3.7 Sonnet / OpenAI o3-mini).',
       code: `SYSTEM_PROMPT = """Рассуждайте пошагово перед итоговым ответом.
 Разбивайте сложную логику на подзадачи.
 Явно указывайте допущения."""`,
@@ -372,6 +410,25 @@ def read_file(path: str) -> str:
       code: `# Паттерн семантического кэша
 if cosine_similarity(query_emb, cached_emb) > 0.95:
     return cached_response`,
+    },
+    {
+      title: 'Управление бюджетом мышления',
+      icon: '⚙️',
+      description: 'Динамическая настройка глубины рассуждения для фронтирных моделей.',
+      code: `# Claude 3.7 Sonnet (Anthropic API)
+response = client.messages.create(
+    model="claude-3-7-sonnet-20250219",
+    thinking={"type": "enabled", "budget_tokens": 4096},
+    max_tokens=8192,
+    messages=[{"role": "user", "content": prompt}]
+)
+
+# OpenAI o3-mini (Reasoning Effort)
+response = client.chat.completions.create(
+    model="o3-mini",
+    reasoning_effort="high",  # low | medium | high
+    messages=[{"role": "user", "content": prompt}]
+)`,
     },
   ],
 };

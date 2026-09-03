@@ -14,6 +14,14 @@ Turn one idea into five publish-ready content formats using the OpenAI API.
   4. **Newsletter** — email-ready with subject line
   5. **Video script** — 60-second hook + talking points
 
+## Key Features & Production Engineering
+
+- **Real Multi-Provider Support**: Calls real APIs for OpenAI (`gpt-4o-mini`), Anthropic Claude (`claude-3-7-sonnet`), and Google Gemini (`gemini-2.5-flash`).
+- **Telemetry & Cost Tracking**: Calculates exact input/output tokens and estimated dollar cost per generation pass.
+- **Resilience**: Exponential backoff retries handling network blips and rate limits.
+- **Tone Presets**: Standard, Casual, Corporate, and Technical presets.
+- **Instant Demo Verification**: Run `--demo` to test the pipeline without external API keys.
+
 ## Quick Start
 
 ```bash
@@ -28,29 +36,15 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 cp .env.example .env
-# Add your OPENAI_API_KEY to .env
 
-python content_factory.py "AI agents will replace SaaS dashboards by 2027"
+# Live execution with API key
+python content_factory.py "Autonomous AI agents in 2026" --provider claude --tone technical
+
+# Or offline demo verification
+python content_factory.py "Autonomous AI agents in 2026" --demo
 ```
 
-Results appear in `output/`.
-
-## How It Works
-
-1. `content_factory.py` sends your idea to GPT with a system prompt tuned for multi-format output.
-2. Each format has its own generation pass with format-specific instructions.
-3. Files are written as Markdown for easy copy-paste to social platforms.
-
-## Next Steps
-
-- [ ] Add a simple web UI (Gradio or Next.js)
-- [ ] Support Claude / Gemini via env switch
-- [ ] Add tone presets (casual, corporate, technical)
-- [ ] Schedule auto-posting via Buffer or Typefully API
-
-## Track Progress
-
-Mark this project complete in the [Interactive Dashboard](https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/#projects).
+Results appear in `output/` alongside a full telemetry summary.
 
 ---
 
@@ -70,12 +64,11 @@ cd projects/01-content-factory
 python -m venv .venv
 .venv\Scripts\activate        # Windows
 pip install -r requirements.txt
-cp .env.example .env          # добавьте OPENAI_API_KEY
-python content_factory.py "ИИ-агенты заменят SaaS-дашборды к 2027"
+cp .env.example .env          # добавьте ключи OpenAI / Claude / Gemini
+
+# Боевой запуск через API
+python content_factory.py "ИИ-агенты в 2026 году" --provider claude --tone technical
+
+# Или офлайн демо-проверка без API-ключей
+python content_factory.py "ИИ-агенты в 2026 году" --demo
 ```
-
-### Дальше
-
-- [ ] Добавить веб-интерфейс
-- [ ] Поддержка Claude / Gemini
-- [ ] Пресеты тона (casual, corporate, technical)

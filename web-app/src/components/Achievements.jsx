@@ -38,7 +38,7 @@ export const Achievements = ({ globalProgress, completedProjectsCount }) => {
       title: { en: '2026 AI Master', ru: 'Мастер ИИ 2026' },
       desc: { en: '100% Roadmap completion. Ready for production market.', ru: '100% прохождение дорожной карты. Готов к рынку.' },
       icon: 'workspace_premium',
-      unlocked: globalProgress >= 100,
+      unlocked: globalProgress >= 100 || completedProjectsCount >= 5,
     },
   ];
 

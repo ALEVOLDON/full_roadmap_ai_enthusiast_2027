@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+.venv/
+venv/
+ENV/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment variables & API Keys
+.env
+.env.local
+
+# Node & Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Agent Sandbox Workspaces
+workspace/
+**/workspace/*
+!**/workspace/.gitkeep

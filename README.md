@@ -28,7 +28,7 @@ Don't know where to begin? Eliminate analysis paralysis:
 ### Step 1: AI Literacy
 - **LLM Basics:** How tokens, context windows, and temperature work.
 - **Prompt Engineering & System Prompting:** Understanding reasoning models (system prompts, managing Extended Thinking, contextual prompting).
-- **Tools:** ChatGPT (GPT-5.5 / o3-mini), Claude (Fable 5 / Opus 4.8 / Sonnet 4.6, Artifacts / Claude Code CLI), Gemini (Gemini 3.5 Flash / Google AI Studio), v0.dev.
+- **Tools:** ChatGPT (o3-mini / GPT-4o / GPT-5), Claude (Claude 3.7 Sonnet / 3.5 Haiku, Artifacts / Claude Code CLI), Gemini (Gemini 2.5 Flash / Google AI Studio), v0.dev.
 
 ### 🧪 PROJECT #1: "Smart Content Factory"
 **Why it matters:** 👉 This is the foundation for automating marketing, SMM, and content agencies.
@@ -78,12 +78,19 @@ Don't know where to begin? Eliminate analysis paralysis:
 
 📁 **Starter template:** [`projects/04-multi-agent-orchestrator/`](projects/04-multi-agent-orchestrator/)
 
+### 🧪 PROJECT #5: "Autonomous CLI Coding & Research Agent"
+**Why it matters:** 👉 Software engineering in 2026 transitioned to autonomous CLI agents (Claude Code / Antigravity / Cursor Agent) that write, test, and self-correct code.
+**Task description:** An autonomous CLI agent featuring a ReAct loop, thinking budget control, terminal command execution, and test-driven self-correction.
+*Success criteria: The agent takes a goal, plans milestones, writes implementation code, runs unit tests, and verifies completion.*
+
+📁 **Starter template:** [`projects/05-autonomous-agent-cli/`](projects/05-autonomous-agent-cli/)
+
 ---
 
 ## 🎯 RESULT
 If you reach the end:
-- You will have **3+ market-ready projects** in your portfolio.
-- You will understand how to build complex AI systems (Agents, RAG, MCP).
+- You will have **5 market-ready projects** in your portfolio.
+- You will understand how to build complex AI systems (Agents, RAG, MCP, Test-Time Compute).
 - You can launch your own product over a single weekend.
 - You will be ready to take freelance orders or join an AI startup.
 
@@ -102,9 +109,11 @@ In 2026, those who build faster win over those who just know more. You do not ne
 ---
 
 ## 🔥 CORE STACK 2026
-- **Models:** Claude Fable 5 / Opus 4.8 / Sonnet 4.6 (Claude Code), OpenAI GPT-5.5 & o3-mini, Gemini 3.5 Pro & Flash, DeepSeek-V4 Pro, Llama 4.
-- **Protocols:** Model Context Protocol (MCP).
-- **Orchestration:** LangGraph / PydanticAI / Vercel AI SDK.
+- **Frontier Reasoning:** Claude 3.7 Sonnet (Hybrid Extended Thinking), OpenAI o3 / o3-mini (High Reasoning Effort), Gemini 3.8 / 3.7 Flash Thinking, DeepSeek-R1.
+- **Fast & Throughput:** Gemini 2.5 Flash, GPT-4o-mini, Llama 3.3 70B (Groq LPU).
+- **Autonomous CLI Agents:** Claude Code CLI, Cursor Agent, Antigravity, Qwen 2.5 Coder.
+- **Protocols:** Model Context Protocol (MCP 2.0).
+- **Orchestration:** LangGraph / PydanticAI / Vercel AI SDK 4+.
 - **Frontend:** Next.js 15+ + Tailwind v4 + Shadcn UI.
 - **Database:** Supabase (pgvector) / Pinecone.
 

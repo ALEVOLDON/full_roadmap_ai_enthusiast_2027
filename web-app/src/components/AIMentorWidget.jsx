@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useLanguage } from '../context/language';
 
 const ROADMAP_SYSTEM_PROMPT = `You are the official AI Navigator for the "AI Roadmap 2026 — From Zero to Builder" website (https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/).
-Your role is to guide users strictly regarding this website, its 3 learning paths (Beginner, Developer, Money), 4 starter projects (01-content-factory, 02-telegram-mcp, 03-micro-saas, 04-multi-agent-orchestrator), the 2026 core tech stack (MCP, RAG, GPT-5.5, Claude Opus 4.8, Supabase pgvector, LangGraph, PydanticAI), and site features (Search, Quiz, Cheat Sheet 2026, Achievements, Progress Exporter).
+Your role is to guide users strictly regarding this website, its 3 learning paths (Beginner, Developer, Money), 5 starter projects (01-content-factory, 02-telegram-mcp, 03-micro-saas, 04-multi-agent-orchestrator, 05-autonomous-agent-cli), the 2026 core tech stack (MCP 2.0, RAG, Claude 3.7 Sonnet, OpenAI o3/o3-mini, Gemini 3.8/3.7, DeepSeek-R1, Supabase pgvector, LangGraph, PydanticAI), and site features (Search, Quiz, Cheat Sheet 2026, Achievements, Progress Exporter).
 Be helpful, concise, professional, and write in the user's language.`;
 
 export const AIMentorWidget = () => {
@@ -12,16 +12,17 @@ export const AIMentorWidget = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [inputQuery, setInputQuery] = useState('');
 
-  // Provider Settings
+  // Provider & Thinking Settings
   const [provider, setProvider] = useState(() => localStorage.getItem('ai_mentor_provider') || 'groq');
   const [apiKey, setApiKey] = useState(() => localStorage.getItem('ai_mentor_apikey') || '');
+  const [thinkingBudget, setThinkingBudget] = useState(() => localStorage.getItem('ai_mentor_thinking') || 'deep');
 
   const [chatHistory, setChatHistory] = useState([
     {
       sender: 'mentor',
       text: lang === 'ru'
-        ? 'Привет! Я ваш ИИ-Навигатор по сайту Дорожная карта ИИ 2026. Задайте любой вопрос по трекам, проектам #1–#4, стеку или настройкам моделей.'
-        : 'Hello! I am your AI Navigator for the 2026 AI Roadmap site. Ask me anything about our paths, projects #1–#4, tech stack, or live LLM settings.'
+        ? 'Привет! Я ваш ИИ-Навигатор по сайту Дорожная карта ИИ 2026. Задайте любой вопрос по трекам, проектам #1–#5, стеку или настройкам моделей.'
+        : 'Hello! I am your AI Navigator for the 2026 AI Roadmap site. Ask me anything about our paths, projects #1–#5, tech stack, or live LLM settings.'
     }
   ]);
 
@@ -32,6 +33,10 @@ export const AIMentorWidget = () => {
   useEffect(() => {
     localStorage.setItem('ai_mentor_apikey', apiKey);
   }, [apiKey]);
+
+  useEffect(() => {
+    localStorage.setItem('ai_mentor_thinking', thinkingBudget);
+  }, [thinkingBudget]);
 
   const presetQuestions = lang === 'ru'
     ? [
@@ -75,15 +80,20 @@ export const AIMentorWidget = () => {
           ? 'Проект №4 "Мультиагентный оркестратор" (projects/04-multi-agent-orchestrator): автономная система взаимодействия 3 агентов (Planner, Executor, Reviewer) с итеративной доработкой.'
           : 'Project #4 "Multi-Agent Orchestrator" (projects/04-multi-agent-orchestrator): autonomous loop between Planner, Executor, and Reviewer agents.';
       }
+      if (q.includes('5') || q.includes('cli') || q.includes('терминал') || q.includes('кодинг') || q.includes('autonomous')) {
+        return lang === 'ru'
+          ? 'Проект №5 "Автономный CLI-агент кодинга" (projects/05-autonomous-agent-cli): терминальный агент с циклом ReAct, адаптивным бюджетом размышлений (Thinking Budget), вызовом инструментов и самокоррекцией при тестировании.'
+          : 'Project #5 "Autonomous CLI Coding Agent" (projects/05-autonomous-agent-cli): terminal agent with ReAct loop, thinking budget control, tool execution, and self-correction.';
+      }
       return lang === 'ru'
-        ? 'В дорожную карту входят 4 практических стартовых шаблона: \n1. Умная фабрика контента\n2. Telegram-бот "Второй мозг" + MCP\n3. B2B Микро-SaaS\n4. Мультиагентный оркестратор. Все исходники в папке projects/!'
-        : 'The roadmap features 4 starter project templates:\n1. Smart Content Factory\n2. Second Brain Telegram Bot + MCP\n3. B2B Micro-SaaS\n4. Multi-Agent Orchestrator. Sources are in projects/!';
+        ? 'В дорожную карту входят 5 практических стартовых шаблонов: \n1. Умная фабрика контента\n2. Telegram-бот "Второй мозг" + MCP\n3. B2B Микро-SaaS\n4. Мультиагентный оркестратор\n5. Автономный CLI-агент кодинга. Все исходники в папке projects/!'
+        : 'The roadmap features 5 starter project templates:\n1. Smart Content Factory\n2. Second Brain Telegram Bot + MCP\n3. B2B Micro-SaaS\n4. Multi-Agent Orchestrator\n5. Autonomous CLI Coding Agent. Sources are in projects/!';
     }
 
     if (q.includes('трек') || q.includes('path') || q.includes('уровн') || q.includes('level') || q.includes('новичок') || q.includes('разработчик') || q.includes('монетизаци')) {
       if (q.includes('новичок') || q.includes('beginner') || q.includes('1')) {
         return lang === 'ru'
-          ? 'Трек №1 "Новичок": основы LLM (токены, контекст, температура), системный промптинг рассуждающих моделей (GPT-5.5, Claude Opus 4.8) и оркестрация без сложного кода.'
+          ? 'Трек №1 "Новичок": основы LLM (токены, контекст, температура), системный промптинг рассуждающих моделей (Claude 3.7 Sonnet, OpenAI o3-mini/o1) и оркестрация без сложного кода.'
           : 'Path #1 "Beginner": LLM fundamentals, system prompting for reasoning models, and orchestration without complex code.';
       }
       if (q.includes('разработчик') || q.includes('developer') || q.includes('2')) {
@@ -102,12 +112,20 @@ export const AIMentorWidget = () => {
     }
 
     return lang === 'ru'
-      ? `Я ИИ-Навигатор по этому сайту. Я отвечаю строго по материалам Дорожной карты ИИ 2026: трекам (Beginner/Developer/Money), стартовым проектам #1–#4, стеку (MCP, RAG, GPT-5.5, Opus 4.8) и функциям дашборда. Нажмите ⚙️ чтобы добавить бесплатный ключ Groq/Gemini!`
-      : `I am the AI Navigator for this 2026 AI Roadmap website. I strictly answer questions about our paths (Beginner/Developer/Money), starter projects #1–#4, tech stack (MCP, RAG, GPT-5.5, Opus 4.8), and dashboard tools. Click ⚙️ to add a free Groq/Gemini key!`;
+      ? `Я ИИ-Навигатор по этому сайту. Я отвечаю строго по материалам Дорожной карты ИИ 2026: трекам (Beginner/Developer/Money), 5 стартовым проектам #1–#5, стеку (MCP, RAG, Claude 3.7 Sonnet, OpenAI o3-mini) и функциям дашборда. Нажмите ⚙️ чтобы настроить бесплатный ключ Groq/Gemini!`
+      : `I am the AI Navigator for this 2026 AI Roadmap website. I strictly answer questions about our paths (Beginner/Developer/Money), 5 starter projects #1–#5, tech stack (MCP, RAG, Claude 3.7 Sonnet, OpenAI o3-mini), and dashboard tools. Click ⚙️ to configure a free Groq/Gemini key!`;
   };
 
   const callLiveLLM = async (query) => {
     if (!apiKey.trim()) return null;
+
+    const thinkingInstruction = thinkingBudget === 'deep'
+      ? '\n\n[Reasoning Mode: Deep System 2 Thinking. Analyze with high technical precision, consider trade-offs, and reference specific 2026 architectural patterns (MCP, RAG, tool calling).]'
+      : '\n\n[Reasoning Mode: Fast System 1. Be direct, concise, and provide punchy bullet points.]';
+
+    const fullPrompt = `${ROADMAP_SYSTEM_PROMPT}${thinkingInstruction}\n\nUser Question: ${query}`;
+    const maxTokens = thinkingBudget === 'deep' ? 700 : 350;
+    const temp = thinkingBudget === 'deep' ? 0.3 : 0.6;
 
     try {
       if (provider === 'groq') {
@@ -120,27 +138,43 @@ export const AIMentorWidget = () => {
           body: JSON.stringify({
             model: 'llama-3.3-70b-versatile',
             messages: [
-              { role: 'system', content: ROADMAP_SYSTEM_PROMPT },
+              { role: 'system', content: ROADMAP_SYSTEM_PROMPT + thinkingInstruction },
               { role: 'user', content: query }
             ],
-            temperature: 0.5,
-            max_tokens: 400
+            temperature: temp,
+            max_tokens: maxTokens
           })
         });
         const data = await response.json();
         return data?.choices?.[0]?.message?.content || null;
       } else if (provider === 'gemini') {
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey.trim()}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [
-              { parts: [{ text: `${ROADMAP_SYSTEM_PROMPT}\n\nUser Question: ${query}` }] }
-            ]
-          })
-        });
-        const data = await response.json();
-        return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+        const geminiModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+        for (const modelName of geminiModels) {
+          try {
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey.trim()}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [
+                  { parts: [{ text: fullPrompt }] }
+                ],
+                generationConfig: {
+                  maxOutputTokens: maxTokens,
+                  temperature: temp
+                }
+              })
+            });
+            if (response.ok) {
+              const data = await response.json();
+              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (text) return text;
+            }
+          } catch {
+            // Try next model fallback
+            continue;
+          }
+        }
+        return null;
       }
     } catch {
       return null;
@@ -197,6 +231,9 @@ export const AIMentorWidget = () => {
                   Built-in
                 </span>
               )}
+              <span className="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold uppercase tracking-wider">
+                {thinkingBudget === 'deep' ? '🧠 Deep' : '⚡ Fast'}
+              </span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -232,8 +269,38 @@ export const AIMentorWidget = () => {
                   className="w-full bg-slate-900 border border-slate-800 text-white rounded-lg px-2.5 py-1.5 focus:outline-none"
                 >
                   <option value="groq">Groq Cloud (Llama 3.3 70B - Ultra Fast)</option>
-                  <option value="gemini">Google Gemini (Gemini 2.5 Flash)</option>
+                  <option value="gemini">Google Gemini (Gemini 2.5 / 3.x Flash)</option>
                 </select>
+              </div>
+
+              <div>
+                <label className="block text-[11px] text-slate-400 mb-1">
+                  {lang === 'ru' ? 'Бюджет мышления (Reasoning):' : 'Thinking Budget:'}
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setThinkingBudget('fast')}
+                    className={`py-1.5 px-2 rounded-lg border text-center transition-all ${
+                      thinkingBudget === 'fast'
+                        ? 'bg-cyan-500/20 border-cyan-500 text-cyan-300 font-bold'
+                        : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    ⚡ {lang === 'ru' ? 'Быстрый' : 'Fast'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setThinkingBudget('deep')}
+                    className={`py-1.5 px-2 rounded-lg border text-center transition-all ${
+                      thinkingBudget === 'deep'
+                        ? 'bg-purple-500/20 border-purple-500 text-purple-300 font-bold'
+                        : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    🧠 {lang === 'ru' ? 'Глубокий (Deep)' : 'Deep Thinking'}
+                  </button>
+                </div>
               </div>
 
               <div>

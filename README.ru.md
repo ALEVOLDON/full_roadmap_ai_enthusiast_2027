@@ -28,7 +28,7 @@
 ### Шаг 1: ИИ-грамотность
 - **База LLM:** Как работают токены, контекстные окна и температура.
 - **Промпт-инжиниринг и системные промпты:** Понимание рассуждающих моделей (системные промпты, управление Extended Thinking, контекстное промптирование).
-- **Инструменты:** ChatGPT (GPT-5.5 / o3-mini), Claude (Fable 5 / Opus 4.8 / Sonnet 4.6, Artifacts / Claude Code CLI), Gemini (Gemini 3.5 Flash / Google AI Studio), v0.dev.
+- **Инструменты:** ChatGPT (o3-mini / GPT-4o / GPT-5), Claude (Claude 3.7 Sonnet / 3.5 Haiku, Artifacts / Claude Code CLI), Gemini (Gemini 2.5 Flash / Google AI Studio), v0.dev.
 
 ### 🧪 ПРОЕКТ №1: "Умная фабрика контента"
 **Почему это важно:** 👉 Это основа для автоматизации маркетинга, SMM и контент-агентств.
@@ -78,12 +78,19 @@
 
 📁 **Стартовый шаблон:** [`projects/04-multi-agent-orchestrator/`](projects/04-multi-agent-orchestrator/)
 
+### 🧪 ПРОЕКТ №5: "Автономный CLI-агент кодинга и исследований"
+**Почему это важно:** 👉 В 2026 году разработка перешла в руки терминальных агентов (Claude Code / Antigravity / Cursor Agent), способных писать, тестировать и исправлять код автономно.
+**Описание задачи:** Терминальный агент с циклом ReAct (Reasoning + Action), адаптивным бюджетом размышлений (Thinking Budget), выполнением shell-команд и самокоррекцией при падении тестов.
+*Критерий успеха: Агент получает задачу, планирует решение, создаёт код, прогоняет автотесты и добивается успешного прохождения.*
+
+📁 **Стартовый шаблон:** [`projects/05-autonomous-agent-cli/`](projects/05-autonomous-agent-cli/)
+
 ---
 
 ## 🎯 РЕЗУЛЬТАТ
 Если вы дойдете до конца:
-- В вашем портфолио будет **3+ готовых к рынку проекта**.
-- Вы поймете, как создавать сложные ИИ-системы (Агенты, RAG, MCP).
+- В вашем портфолио будет **5 готовых к рынку проектов**.
+- Вы поймете, как создавать сложные ИИ-системы (Агенты, RAG, MCP, Test-Time Compute).
 - Вы сможете запустить собственный продукт за одни выходные.
 - Вы будете готовы брать заказы на фрилансе или присоединиться к ИИ-стартапу.
 
@@ -102,9 +109,11 @@
 ---
 
 ## 🔥 ОСНОВНОЙ СТЕК 2026
-- **Модели:** Claude Fable 5 / Opus 4.8 / Sonnet 4.6 (Claude Code), OpenAI GPT-5.5 & o3-mini, Gemini 3.5 Pro & Flash, DeepSeek-V4 Pro, Llama 4.
-- **Протоколы:** Model Context Protocol (MCP).
-- **Оркестрация:** LangGraph / PydanticAI / Vercel AI SDK.
+- **Frontier Reasoning:** Claude 3.7 Sonnet (Hybrid Extended Thinking), OpenAI o3 / o3-mini (High Reasoning Effort), Gemini 3.8 / 3.7 Flash Thinking, DeepSeek-R1.
+- **Fast & Throughput:** Gemini 2.5 Flash, GPT-4o-mini, Llama 3.3 70B (Groq LPU).
+- **Терминальные агенты:** Claude Code CLI, Cursor Agent, Antigravity, Qwen 2.5 Coder.
+- **Протоколы:** Model Context Protocol (MCP 2.0).
+- **Оркестрация:** LangGraph / PydanticAI / Vercel AI SDK 4+.
 - **Фронтенд:** Next.js 15+ + Tailwind v4 + Shadcn UI.
 - **База данных:** Supabase (pgvector) / Pinecone.
 

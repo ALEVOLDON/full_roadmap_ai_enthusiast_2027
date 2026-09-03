@@ -36,13 +36,17 @@ cp .env.example .env
 # Edit .env with your TELEGRAM_BOT_TOKEN and OPENAI_API_KEY
 ```
 
-### 1. Run MCP Server
+### 1. Verify FastMCP Server in CLI mode
 ```bash
-python mcp_server.py
+python mcp_server.py --cli
 ```
 
-### 2. Run Telegram Bot
+### 2. Run Telegram Bot (or Interactive CLI RAG)
 ```bash
+# Interactive CLI RAG verification
+python bot.py "What is Model Context Protocol?"
+
+# Or with full Telegram Long Polling (set TELEGRAM_BOT_TOKEN in .env)
 python bot.py
 ```
 
@@ -64,6 +68,13 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env   # настройте TELEGRAM_BOT_TOKEN и OPENAI_API_KEY
-python mcp_server.py   # запуск MCP сервера
-python bot.py          # запуск бота
+
+# Проверка FastMCP сервера и векторного поиска:
+python mcp_server.py --cli
+
+# Проверка RAG бота в интерактивном режиме:
+python bot.py "Что такое Model Context Protocol?"
+
+# Запуск постоянного Telegram бота (требует TELEGRAM_BOT_TOKEN):
+python bot.py
 ```
