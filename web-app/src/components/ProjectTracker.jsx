@@ -67,7 +67,9 @@ const ProjectTracker = ({ projects, onToggle }) => {
               </span>
               <button
                 onClick={() => onToggle(project.id)}
-                className={`w-8 h-8 rounded border-2 transition-all flex items-center justify-center ${
+                aria-label={`Toggle completion of project ${project.id}`}
+                aria-pressed={project.completed}
+                className={`w-8 h-8 rounded border-2 transition-all flex items-center justify-center cursor-pointer ${
                   project.completed 
                     ? getCheckColor(index) + ' border-transparent' 
                     : 'border-white/10 hover:border-white/30'

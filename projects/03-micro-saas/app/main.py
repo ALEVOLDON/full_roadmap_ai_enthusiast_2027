@@ -166,7 +166,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -383,11 +383,14 @@ async def stripe_webhook(request: Request, stripe_signature: Optional[str] = Hea
         except Exception as e:
             raise HTTPException(status_code=400, detail=f"Stripe Webhook signature verification failed: {e}")
     else:
-        # Development / test mode fallback
+        # Require signature verification in production environment
+        if os.getenv("ENVIRONMENT") == "production":
+            raise HTTPException(status_code=500, detail="STRIPE_WEBHOOK_SECRET is required in production environment.")
+        print("[SECURITY WARNING] Stripe webhook received without signature verification. Permitted ONLY in local test/dev mode.")
         try:
             event = json.loads(payload.decode("utf-8"))
         except Exception:
-            raise HTTPException(status_code=400, detail="Invalid payload")
+            raise HTTPException(status_code=400, detail="Invalid JSON payload")
 
     event_type = event.get("type", "unknown")
 

@@ -7,13 +7,27 @@ const ProgressDashboard = ({ progress, onExport }) => {
   const getProgressMessage = () => {
     if (progress === 0) {
       return lang === 'ru'
-        ? 'Выберите трек и отметьте свою первую задачу, чтобы начать отслеживать прогресс.'
-        : 'Select a path and check your first task to start tracking your progress.';
+        ? 'Выберите трек и отметьте первую задачу, чтобы начать практический путь билдера.'
+        : 'Select a path and check your first task to start your builder journey.';
     }
-    const percent = Math.min(99, Math.round(10 + progress * 0.85));
+    if (progress < 25) {
+      return lang === 'ru'
+        ? 'Отличный старт! Первые фундаментальные блоки и шаблоны уже в работе.'
+        : 'Solid start! Fundamental concepts and starter templates are underway.';
+    }
+    if (progress < 75) {
+      return lang === 'ru'
+        ? 'Уверенный прогресс в освоении RAG, FastMCP и агентных архитектур.'
+        : 'Steady progress across RAG, FastMCP, and autonomous agent patterns.';
+    }
+    if (progress < 100) {
+      return lang === 'ru'
+        ? 'Финальный рубеж! Вы завершаете сборку всех 5 практических проектов.'
+        : 'Final stretch! Completing production engineering across all 5 projects.';
+    }
     return lang === 'ru'
-      ? `Вы на данный момент опережаете ${percent}% энтузиастов на этом пути.`
-      : `You are currently outperforming ${percent}% of enthusiasts on this path.`;
+      ? '🎉 Все этапы и практические проекты дорожной карты успешно закрыты!'
+      : '🎉 All roadmap stages and practical projects are successfully completed!';
   };
 
   return (

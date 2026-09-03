@@ -158,10 +158,25 @@ def list_documents() -> List[Dict[str, Any]]:
     return results
 
 
+def resolve_safe_doc_path(relative_path: str) -> Path:
+    """Strictly resolve path inside DOCS_DIR to prevent directory traversal attacks."""
+    clean = relative_path.strip().lstrip("/\\")
+    resolved = (DOCS_DIR / clean).resolve()
+    try:
+        resolved.relative_to(DOCS_DIR.resolve())
+    except ValueError:
+        raise PermissionError(f"Access Denied: Path '{relative_path}' attempts traversal outside knowledge base.")
+    return resolved
+
+
 @mcp.tool()
 def read_document(relative_path: str) -> str:
     """Read the complete contents of a specific document from the knowledge base."""
-    target = DOCS_DIR / relative_path
+    try:
+        target = resolve_safe_doc_path(relative_path)
+    except PermissionError as pe:
+        return str(pe)
+
     if not target.exists() or not target.is_file():
         return f"Error: document '{relative_path}' not found."
     return target.read_text(encoding="utf-8")

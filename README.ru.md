@@ -108,14 +108,21 @@
 
 ---
 
-## 🔥 ОСНОВНОЙ СТЕК 2026
-- **Frontier Reasoning:** Claude 3.7 Sonnet (Hybrid Extended Thinking), OpenAI o3 / o3-mini (High Reasoning Effort), Gemini 3.8 / 3.7 Flash Thinking, DeepSeek-R1.
+## ⚖️ АРХИТЕКТУРНЫЕ РЕЖИМЫ ШАБЛОНОВ
+Каждый из 5 стартовых проектов спроектирован по двухслойному принципу:
+- **⚡ Live LLM Mode (Боевой запуск):** Использует реальные вызовы frontier API (OpenAI, Claude, Gemini), tool-calling и вебхуки. Требует указания ключей в `.env`.
+- **🧪 Guided Sandbox Demo (Интерактивная песочница):** Работает из коробки без API-ключей (`--demo`). Демонстрирует архитектурную петлю, работу инструментов, проверку тестов и Git. Семантический поиск в офлайн-режиме использует TF-IDF косинусное сходство — это позволяет новичку наглядно понять векторную математику без скачивания гигабайтных моделей.
+
+---
+
+## 🔥 ОСНОВНОЙ СТЕК 2026 (АКТУАЛИЗАЦИЯ: СЕНТЯБРЬ 2026)
+- **Frontier Reasoning:** OpenAI GPT-5 / o3, Anthropic Claude 3.7 / 4 Sonnet, Google Gemini 3.8 / 3.7 Flash Thinking, DeepSeek-R1.
 - **Fast & Throughput:** Gemini 2.5 Flash, GPT-4o-mini, Llama 3.3 70B (Groq LPU).
-- **Терминальные агенты:** Claude Code CLI, Cursor Agent, Antigravity, Qwen 2.5 Coder.
+- **Терминальные агенты:** Claude Code CLI, Cursor Agent, Antigravity, OpenHands, Qwen 2.5 Coder.
 - **Протоколы:** Model Context Protocol (MCP 2.0).
-- **Оркестрация:** LangGraph / PydanticAI / Vercel AI SDK 4+.
-- **Фронтенд:** Next.js 15+ + Tailwind v4 + Shadcn UI.
-- **База данных:** Supabase (pgvector) / Pinecone.
+- **Оркестрация и AI SDK:** LangGraph / PydanticAI / Vercel AI SDK 4+.
+- **Бэкенд и векторные базы:** Python 3.12 / FastAPI, pgvector (Supabase), Qdrant.
+- **Фронтенд:** React 19 / Next.js + Tailwind v4.
 
 ---
 

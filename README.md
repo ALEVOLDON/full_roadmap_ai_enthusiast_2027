@@ -108,14 +108,21 @@ In 2026, those who build faster win over those who just know more. You do not ne
 
 ---
 
-## 🔥 CORE STACK 2026
-- **Frontier Reasoning:** Claude 3.7 Sonnet (Hybrid Extended Thinking), OpenAI o3 / o3-mini (High Reasoning Effort), Gemini 3.8 / 3.7 Flash Thinking, DeepSeek-R1.
-- **Fast & Throughput:** Gemini 2.5 Flash, GPT-4o-mini, Llama 3.3 70B (Groq LPU).
-- **Autonomous CLI Agents:** Claude Code CLI, Cursor Agent, Antigravity, Qwen 2.5 Coder.
+## ⚖️ ARCHITECTURAL TIERS EXPLAINED
+Each of the 5 starter projects is designed with a dual-tier execution architecture:
+- **⚡ Live LLM Mode (Production API):** Connects to live frontier LLMs (OpenAI, Claude, Gemini), tool-calling APIs, and Stripe webhooks. Requires API keys in `.env`.
+- **🧪 Guided Sandbox Demo (Zero-Dependency Walkthrough):** Runs locally without any API keys (`--demo`). Demonstrates agent loops, tool dispatch, test verification, and Git commits. Semantic search in demo mode uses TF-IDF cosine vector similarity to demonstrate mathematical principles cleanly without requiring gigabytes of dense neural model downloads.
+
+---
+
+## 🔥 CORE STACK 2026 (VERIFIED: SEPTEMBER 2026)
+- **Frontier Reasoning:** OpenAI GPT-5 / o3, Anthropic Claude 3.7 / 4 Sonnet, Google Gemini 3.8 / 3.7 Flash Thinking, DeepSeek-R1.
+- **Fast & High-Throughput:** Gemini 2.5 Flash, GPT-4o-mini, Llama 3.3 70B (Groq LPU).
+- **Autonomous CLI Agents:** Claude Code CLI, Cursor Agent, Antigravity, OpenHands, Qwen 2.5 Coder.
 - **Protocols:** Model Context Protocol (MCP 2.0).
-- **Orchestration:** LangGraph / PydanticAI / Vercel AI SDK 4+.
-- **Frontend:** Next.js 15+ + Tailwind v4 + Shadcn UI.
-- **Database:** Supabase (pgvector) / Pinecone.
+- **Orchestration & AI SDK:** LangGraph / PydanticAI / Vercel AI SDK 4+.
+- **Backend & Vector Stores:** Python 3.12 / FastAPI, pgvector (Supabase), Qdrant.
+- **Frontend:** React 19 / Next.js + Tailwind v4.
 
 ---
 

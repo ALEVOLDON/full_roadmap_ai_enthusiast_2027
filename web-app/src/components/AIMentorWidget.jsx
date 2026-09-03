@@ -14,7 +14,10 @@ export const AIMentorWidget = () => {
 
   // Provider & Thinking Settings
   const [provider, setProvider] = useState(() => localStorage.getItem('ai_mentor_provider') || 'groq');
-  const [apiKey, setApiKey] = useState(() => localStorage.getItem('ai_mentor_apikey') || '');
+  const [apiKey, setApiKey] = useState(() => {
+    localStorage.removeItem('ai_mentor_apikey'); // Clean legacy persistent storage
+    return sessionStorage.getItem('ai_mentor_apikey') || '';
+  });
   const [thinkingBudget, setThinkingBudget] = useState(() => localStorage.getItem('ai_mentor_thinking') || 'deep');
 
   const [chatHistory, setChatHistory] = useState([
@@ -31,7 +34,7 @@ export const AIMentorWidget = () => {
   }, [provider]);
 
   useEffect(() => {
-    localStorage.setItem('ai_mentor_apikey', apiKey);
+    sessionStorage.setItem('ai_mentor_apikey', apiKey);
   }, [apiKey]);
 
   useEffect(() => {
@@ -213,7 +216,7 @@ export const AIMentorWidget = () => {
           className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-full shadow-[0_0_25px_rgba(168,85,247,0.4)] hover:scale-105 transition-all cursor-pointer"
         >
           <span className="material-symbols-outlined text-2xl">smart_toy</span>
-          <span className="hidden sm:inline text-sm">ИИ-Навигатор</span>
+          <span className="hidden sm:inline text-sm">{lang === 'ru' ? 'ИИ-Навигатор' : 'AI Navigator'}</span>
         </button>
       ) : (
         <div className="bg-slate-900 border border-slate-800 rounded-2xl w-80 sm:w-96 shadow-2xl overflow-hidden flex flex-col max-h-[520px]">
@@ -221,7 +224,7 @@ export const AIMentorWidget = () => {
           <div className="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-secondary">smart_toy</span>
-              <span className="font-bold text-white text-sm">ИИ-Навигатор</span>
+              <span className="font-bold text-white text-sm">{lang === 'ru' ? 'ИИ-Навигатор' : 'AI Navigator'}</span>
               {apiKey.trim() ? (
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
                   Live {provider.toUpperCase()}

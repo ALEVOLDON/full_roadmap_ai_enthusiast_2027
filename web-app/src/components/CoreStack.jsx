@@ -6,24 +6,32 @@ const CoreStack = ({ stack }) => {
 
   const getIcon = (categoryEn) => {
     switch (categoryEn) {
-      case 'AI Core': return '🧠';
+      case 'Frontier Reasoning': return '🧠';
+      case 'Autonomous CLI Agents': return '🤖';
+      case 'Fast & High-Throughput': return '⚡';
+      case 'Orchestration & MCP': return '🧩';
       case 'Backend & Data': return '⚙️';
-      case 'Orchestration': return '🧩';
-      case 'Frontend': return '🎨';
+      case 'Frontend & UI': return '🎨';
       default: return '🛠';
     }
   };
 
   const getBorderClass = (categoryEn) => {
+    if (categoryEn === 'Frontier Reasoning') return 'glow-border-purple';
+    if (categoryEn === 'Autonomous CLI Agents') return 'glow-border-blue';
+    if (categoryEn === 'Fast & High-Throughput') return 'glow-border-amber';
     if (categoryEn === 'Backend & Data') return 'glow-border-cyan';
-    if (categoryEn === 'Frontend') return 'glow-border-emerald';
+    if (categoryEn === 'Frontend & UI') return 'glow-border-emerald';
     return '';
   };
 
   const getBadgeClass = (categoryEn) => {
-    if (categoryEn === 'AI Core') return 'bg-primary/10 border-primary/30 text-primary';
+    if (categoryEn === 'Frontier Reasoning') return 'bg-primary/10 border-primary/30 text-primary';
+    if (categoryEn === 'Autonomous CLI Agents') return 'bg-blue-500/10 border-blue-500/30 text-blue-400';
+    if (categoryEn === 'Fast & High-Throughput') return 'bg-amber-500/10 border-amber-500/30 text-amber-400';
+    if (categoryEn === 'Orchestration & MCP') return 'bg-purple-500/10 border-purple-500/30 text-purple-400';
     if (categoryEn === 'Backend & Data') return 'bg-secondary/10 border-secondary/30 text-secondary';
-    if (categoryEn === 'Frontend') return 'bg-tertiary/10 border-tertiary/30 text-tertiary';
+    if (categoryEn === 'Frontend & UI') return 'bg-tertiary/10 border-tertiary/30 text-tertiary';
     return 'bg-surface-container-high border-outline-variant text-on-surface-variant';
   };
 
@@ -35,11 +43,11 @@ const CoreStack = ({ stack }) => {
           <h2 className="text-3xl lg:text-4xl font-bold">{t('coreStackTitle')}</h2>
         </div>
         <div className="text-on-surface-variant font-body-md border-b border-outline-variant hidden sm:block">
-          {lang === 'ru' ? 'Последнее обновление: 19 июня' : 'Latest Update: June 19'}
+          {lang === 'ru' ? 'Актуализация: Сентябрь 2026' : 'Verified: September 2026'}
         </div>
       </div>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {stack.map((item, index) => {
           const catEn = item.category.en;
           const catName = item.category[lang] || item.category;
@@ -60,7 +68,7 @@ const CoreStack = ({ stack }) => {
                 {item.tools.map((tool) => (
                   <span
                     key={tool}
-                    className={`px-3 py-1 rounded border text-[10px] font-bold uppercase tracking-widest ${getBadgeClass(catEn)}`}
+                    className={`font-mono text-xs px-3 py-1.5 rounded-lg border ${getBadgeClass(catEn)} transition-all hover:scale-105`}
                   >
                     {tool}
                   </span>

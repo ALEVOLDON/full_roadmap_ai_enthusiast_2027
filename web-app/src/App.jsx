@@ -153,6 +153,13 @@ function App() {
     localStorage.removeItem('ai_roadmap_2026_timeline_state');
   };
 
+  const handleImportProgress = (importedData) => {
+    if (Array.isArray(importedData.projects)) setProjects(importedData.projects);
+    if (Array.isArray(importedData.pathsState)) setPathsState(importedData.pathsState);
+    if (Array.isArray(importedData.timelineState)) setTimelineState(importedData.timelineState);
+    if (importedData.selectedPath) setSelectedPath(importedData.selectedPath);
+  };
+
   const totalSteps = pathsState.reduce((acc, p) => acc + p.steps.length, 0);
   const completedSteps = pathsState.reduce((acc, p) => acc + p.steps.filter((s) => s.completed).length, 0);
   const totalTimelineTasks = timelineState.reduce((acc, s) => acc + s.tasks.length, 0);
@@ -256,6 +263,7 @@ function App() {
         overallProgress={globalProgress}
         pathProgresses={pathProgresses}
         onResetProgress={handleResetProgress}
+        onImportProgress={handleImportProgress}
       />
 
       <CheatSheetModal

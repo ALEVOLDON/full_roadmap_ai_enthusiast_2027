@@ -1,16 +1,42 @@
-# React + Vite
+# AI Roadmap 2026 — Interactive Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, responsive single-page web dashboard for tracking progress across the **Full AI Roadmap for Enthusiasts & Builders (2026 Edition)**.
 
-Currently, two official plugins are available:
+🌐 **Live Deployment:** [alevoldon.github.io/full_roadmap_ai_enthusiast_2026](https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **Framework:** React 19 + Vite 8
+- **Styling:** Tailwind CSS v4 + PostCSS
+- **Animations:** Framer Motion 12
+- **State & Persistence:** React Context + `localStorage` & `sessionStorage` (with JSON Export/Import)
+- **Deployment:** GitHub Pages via automated GitHub Actions workflow
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- **Interactive Path Selector:** Track progress across 3 learning pathways (Beginner, Developer, Money).
+- **Milestone Checkboxes:** Full keyboard accessibility (`Space`/`Enter`) and screen reader support.
+- **5 Starter Projects Tracker:** Directly jump to code templates in the repo with XP gain mechanics.
+- **2026 Core Tech Stack:** Verified model categories (Frontier Reasoning, Autonomous CLI, Fast Models, MCP 2.0).
+- **Progress Export & Import:** Full JSON backup and restore functionality.
+- **Bilingual Interface:** Instant seamless switching between English (`en`) and Russian (`ru`).
+- **AI Navigator Widget:** Built-in guidance with optional live API connection (Groq / Gemini) and thinking budget toggle.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Development & Build
+
+```bash
+# Install dependencies
+npm install
+
+# Start local dev server (default: http://localhost:5173/)
+npm run dev
+
+# Run ESLint validation
+npm run lint
+
+# Compile production bundle to dist/
+npm run build
+
+# Preview production build locally
+npm run preview
+```

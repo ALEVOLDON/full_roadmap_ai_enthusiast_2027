@@ -7,12 +7,12 @@ Turn one idea into five publish-ready content formats using the OpenAI API.
 ## Success Criteria
 
 - Input: a single topic or idea (CLI argument or prompt)
-- Output: 5 formats saved to `output/` — no manual editing required
-  1. **Summary** — 2–3 paragraph overview
-  2. **Twitter thread** — 5–7 tweets
-  3. **LinkedIn post** — professional tone, 150–300 words
-  4. **Newsletter** — email-ready with subject line
-  5. **Video script** — 60-second hook + talking points
+- Output: 5 formats saved to `output/` — ready to copy-paste:
+  1. **Executive Summary** (`01_summary.md`) — 3 actionable bullet takeaways
+  2. **Telegram Post** (`02_telegram_post.md`) — engaging post with emojis & call-to-action
+  3. **Twitter / X Thread** (`03_twitter_thread.md`) — 5-tweet punchy insight thread
+  4. **Newsletter Edition** (`04_newsletter.md`) — 300-word email with subject line
+  5. **Video Script** (`05_video_script.md`) — 60-second visual cues & hook
 
 ## Key Features & Production Engineering
 

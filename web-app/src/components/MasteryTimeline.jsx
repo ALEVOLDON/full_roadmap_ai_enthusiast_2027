@@ -67,8 +67,17 @@ const MasteryTimeline = ({ stages, onToggleTask }) => {
                     return (
                       <div
                         key={task.id}
+                        role="checkbox"
+                        aria-checked={task.completed}
+                        tabIndex={0}
                         onClick={() => onToggleTask(stage.id, task.id)}
-                        className="flex items-center justify-between group/task cursor-pointer max-w-xl"
+                        onKeyDown={(e) => {
+                          if (e.key === ' ' || e.key === 'Enter') {
+                            e.preventDefault();
+                            onToggleTask(stage.id, task.id);
+                          }
+                        }}
+                        className="flex items-center justify-between group/task cursor-pointer max-w-xl focus:outline-none focus:ring-1 focus:ring-secondary/50 rounded-lg p-1 -m-1"
                       >
                         <div className="flex items-center gap-3">
                           <div className={`w-3 h-3 rounded flex items-center justify-center transition-all ${getTaskCheckClass(stage.color, task.completed)}`}>

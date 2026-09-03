@@ -44,11 +44,21 @@ const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep }) => {
               {path.steps.map((step) => (
                 <div 
                   key={step.id} 
+                  role="checkbox"
+                  aria-checked={step.completed}
+                  tabIndex={0}
                   onClick={(e) => {
                     e.stopPropagation();
                     onToggleStep(path.id, step.id);
                   }}
-                  className="relative flex items-center justify-between group/step cursor-pointer"
+                  onKeyDown={(e) => {
+                    if (e.key === ' ' || e.key === 'Enter') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onToggleStep(path.id, step.id);
+                    }
+                  }}
+                  className="relative flex items-center justify-between group/step cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary/50 rounded-lg p-1 -m-1"
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-3 h-3 rounded flex items-center justify-center transition-all z-10 ${
