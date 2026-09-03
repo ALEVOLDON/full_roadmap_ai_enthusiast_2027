@@ -78,23 +78,23 @@ Don't know where to begin? Eliminate analysis paralysis:
 
 📁 **Starter template:** [`projects/04-multi-agent-orchestrator/`](projects/04-multi-agent-orchestrator/)
 
-### 🧪 PROJECT #5: "Autonomous CLI Coding & Research Agent"
-**Why it matters:** 👉 Software engineering in 2026 transitioned to autonomous CLI agents (Claude Code / Antigravity / Cursor Agent) that write, test, and self-correct code.
-**Task description:** An autonomous CLI agent featuring a ReAct loop, thinking budget control, terminal command execution, and test-driven self-correction.
-*Success criteria: The agent takes a goal, plans milestones, writes implementation code, runs unit tests, and verifies completion.*
+### 👑 FLAGSHIP PROJECT #5 (CAPSTONE): "Autonomous Sandboxed CLI Coding Agent"
+**Why it matters:** 👉 Software engineering in 2026 has transitioned to autonomous CLI agents (Claude Code / OpenHands / Antigravity) capable of repository navigation, test execution, bug self-correction, and Git commits.
+**Task description:** A complete engineering agent inside a sandboxed workspace: 6 tools (`list_dir`, `read_file`, `write_file`, `run_command`, `git_action`, `run_tests`), anti-path-traversal protection, self-correction on test failures, and session persistence to `execution_trace.json`.
+*Success criteria: The agent initializes Git, writes module code with unit tests, diagnoses failure tracebacks, applies self-correcting patches, verifies 100% test pass, and commits to Git.*
 
 📁 **Starter template:** [`projects/05-autonomous-agent-cli/`](projects/05-autonomous-agent-cli/)
 
 ---
 
 ## 🎯 RESULT
-If you reach the end:
-- You will have **5 market-ready projects** in your portfolio.
-- You will understand how to build complex AI systems (Agents, RAG, MCP, Test-Time Compute).
-- You can launch your own product over a single weekend.
-- You will be ready to take freelance orders or join an AI startup.
+If you complete this curriculum:
+- You will have **5 practical projects progressively engineered from working prototypes to production-ready grade**.
+- You will master the full lifecycle of modern AI engineering: from LLM generation and grounded RAG to FastMCP servers, vector-cached Micro-SaaS, and a flagship autonomous coding agent with Git and Pytest.
+- You will learn how to architect autonomous systems with self-correction, thinking budget controls, and telemetry budgeting.
+- You will be equipped to tackle real business challenges, take high-value client contracts, or build your own AI startup.
 
-**This is no longer just studying. This is entering the market.**
+**This is the journey of an AI Builder: from idea and sandbox to resilient production systems.**
 
 ---
 

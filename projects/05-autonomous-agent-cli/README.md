@@ -1,24 +1,59 @@
-# Project #5: Autonomous CLI Coding & Research Agent
+# Project #5: Autonomous Sandboxed Coding & Research Agent (Capstone Flagship)
 
 🇷🇺 [Русская версия](#русская-версия) | 🇺🇸 English version above
 
-Build an autonomous software engineering CLI agent capable of reading/writing files, executing shell commands, running tests, and self-correcting errors.
+Production-grade autonomous software engineering agent inspired by Claude Code, OpenHands, and Antigravity architecture.
 
----
+## Overview & Architecture
 
-## 🎯 Why It Matters
+```
+                 ┌───────────────────────────┐
+                 │    Frontier LLM Engine    │
+                 │ (OpenAI Tool Calling API) │
+                 └─────────────┬─────────────┘
+                               │ Structured Tool Calls
+                               ▼
+                 ┌───────────────────────────┐
+                 │    Agent Runtime Core     │
+                 │ (ReAct Loop + Telemetry)  │
+                 └─────────────┬─────────────┘
+                               │
+       ┌───────────────────────┼───────────────────────┐
+       ▼                       ▼                       ▼
+┌─────────────┐         ┌─────────────┐         ┌─────────────┐
+│ Filesystem  │         │ Shell Exec  │         │ Git Version │
+│ (Sandboxed) │         │ (Guardrails)│         │   Control   │
+└──────┬──────┘         └──────┬──────┘         └──────┬──────┘
+       │                       │                       │
+       └───────────────────────┼───────────────────────┘
+                               ▼
+                 ┌───────────────────────────┐
+                 │  Automated Test Discovery │
+                 │      (pytest / unit)      │
+                 └─────────────┬─────────────┘
+                               │ Structured Observation
+                               ▼
+                 ┌───────────────────────────┐
+                 │ Persistent Session Trace  │
+                 │  (execution_trace.json)   │
+                 └───────────────────────────┘
+```
 
-In 2026, the software development paradigm transitioned from conversational chat interfaces to **autonomous terminal agents** (Claude Code, Antigravity, Cursor Agent mode, OpenHands).
+## Key Engineering Features
 
-Key engineering patterns:
-1. **ReAct Loop**: Reasoning + Action + Observation cycle until the goal passes acceptance tests.
-2. **Test-Time Compute / Thinking Budget**: System 2 deep reasoning before taking irreversible actions.
-3. **Tool Manifest & MCP Readiness**: Sandboxed tools for file system access, terminal execution, and API calls.
-4. **Self-Correction**: Executing unit tests and automatically analyzing failures to revise solutions.
+- **Security & Sandbox Isolation**: Strict path resolution preventing `../` directory traversal outside `workspace/`. Destructive system shell commands are filtered via a security blocklist.
+- **6 Engineering Tools**:
+  1. `list_dir`: Directory inspection with file sizes and types.
+  2. `read_file`: Line-numbered safe file reading.
+  3. `write_file`: File creation and atomic modification.
+  4. `run_command`: Structured execution returning `exit_code`, `duration_ms`, `stdout`, and `stderr`.
+  5. `git_action`: Version control management (`init`, `status`, `diff`, `commit`).
+  6. `run_tests`: Test runner executing `pytest` or Python unit tests with structured failure reports.
+- **Self-Correction Loop**: The agent observes test execution failures (e.g. `ZeroDivisionError`), extracts the traceback, applies targeted code patches, re-verifies, and creates a Git commit upon success.
+- **Thinking Budget Control**: Supports `--thinking fast` (System 1) and `--thinking deep` (System 2 extended reasoning).
+- **Telemetry & Trace Persistence**: Tracks token usage, cost ($ USD), and persists complete execution logs into `workspace/execution_trace.json`.
 
----
-
-## ⚡ Quick Start
+## Quick Start
 
 ```bash
 cd projects/05-autonomous-agent-cli
@@ -32,59 +67,38 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 cp .env.example .env
-```
 
-### Run Demo Mode (No API keys needed)
-```bash
+# Run Full Autonomous Demo (Tests, Patch, Git Commit, Trace)
 python agent.py --demo --thinking deep
-```
 
-### Run with Live LLM (OpenAI or compatible endpoint)
-```bash
-# Add your OPENAI_API_KEY to .env
-python agent.py "Build a markdown to HTML converter with unit tests" --thinking deep
+# Run Live Mode with OpenAI API (Set OPENAI_API_KEY in .env)
+python agent.py "Create a math utilities package with 100% test coverage"
 ```
 
 ---
 
-## 📁 Architecture
+## Русская версия
 
-```
-projects/05-autonomous-agent-cli/
-├── agent.py               # Autonomous Agent loop with tool calling
-├── requirements.txt       # Dependencies (openai, python-dotenv)
-├── .env.example           # Environment configuration
-└── workspace/             # Sandboxed workspace where the agent creates and tests code
-```
+Флагманский проект-кульминация: автономный агент программной инженерии, работающий в изолированной песочнице с инструментами Git, тестирования и самокоррекции.
 
----
+### Ключевые возможности
+- **Изолированная песочница и безопасность**: защита от выхода за пределы рабочей директории через `../` (Path Traversal) и блокировка опасных системных shell-команд.
+- **6 инженерных инструментов**: `list_dir`, `read_file`, `write_file`, `run_command` (со структурированным JSON-выводом), `git_action` (init, status, diff, commit) и `run_tests` (запуск `pytest`).
+- **Петля самокоррекции**: обнаружение сбоя тестов, диагностика трейсбека, применение патча, повторная верификация и фиксация изменений коммитом в Git.
+- **Управление бюджетом мышления**: режимы `--thinking fast` (быстрый) и `--thinking deep` (глубокий архитектурный анализ).
+- **Телеметрия и сохранение сессии**: подсчет токенов и затрат в USD, сохранение полного отчета в `workspace/execution_trace.json`.
 
-## 🇷🇺 Русская версия
-
-## Проект №5: Автономный CLI-агент кодинга и исследований
-
-Создайте автономного терминального агента разработки, способного читать и писать файлы, запускать команды в шелле, прогонять тесты и самокорректироваться.
-
-### Почему это важно в 2026 году
-
-Эпоха простых чат-ботов завершилась. Фронтир 2026 года — это **автономные терминальные агенты** (Claude Code, Antigravity, Cursor Agent), которые:
-- Получают задачу на естественном языке;
-- Планируют шаги с использованием адаптивного бюджета размышлений (Extended Thinking);
-- Вызывают инструменты (чтение/запись кода, запуск тестов);
-- Проверяют вывод и вносят правки до успешного прохождения проверок.
-
-### Быстрый запуск
-
+### Быстрый старт
 ```bash
 cd projects/05-autonomous-agent-cli
 python -m venv .venv
-.venv\Scripts\activate        # Windows
+.venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env
 
-# Демо-режим без API-ключей:
+# Запуск демонстрационного цикла (тесты, исправление бага, коммит в Git):
 python agent.py --demo --thinking deep
 
-# Боевой режим с API-ключом:
-python agent.py "Создай скрипт парсинга JSON с автотестами"
+# Боевой запуск с OpenAI API:
+python agent.py "Создать модуль валидации email с юнит-тестами"
 ```

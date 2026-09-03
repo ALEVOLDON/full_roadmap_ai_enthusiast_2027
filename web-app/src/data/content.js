@@ -171,12 +171,12 @@ export const initialProjects = [
   },
   {
     id: 5,
-    title: { en: 'Autonomous CLI Coding Agent', ru: 'Автономный CLI-агент кодинга' },
+    title: { en: '👑 Flagship: Autonomous Coding Agent', ru: '👑 Флагман: Автономный Coding-агент' },
     description: {
-      en: 'Terminal engineering agent featuring ReAct loop, thinking budget control, tool execution, and self-correction.',
-      ru: 'Терминальный агент с циклом ReAct, адаптивным бюджетом размышлений, вызовом инструментов и самокоррекцией.',
+      en: 'Sandboxed engineering agent with 6 tools (Git, Pytest, Path Sandbox), test-driven self-correction, and session trace persistence.',
+      ru: 'Песочный агент разработки с 6 инструментами (Git, Pytest, Sandbox), автокоррекцией через тесты и сохранением сессии.',
     },
-    xp: 2000,
+    xp: 2500,
     completed: false,
     url: `${REPO_BASE}/tree/main/projects/05-autonomous-agent-cli`,
   },
