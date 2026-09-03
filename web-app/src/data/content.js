@@ -136,21 +136,115 @@ python content_factory.py "AI in 2026" --demo --tone technical`,
     steps: [
       {
         id: 'd1',
-        label: { en: 'API Setup', ru: 'Настройка API' },
+        label: { en: 'Frontier API & SSE Streaming', ru: 'Frontier API и SSE Стриминг' },
         completed: false,
-        url: 'https://github.com/openai/openai-node',
+        url: `${REPO_BASE}/tree/main/lessons/02-developer/01_api_setup_streaming.md`,
+        lesson: {
+          title: { en: 'Frontier API Setup, SSE Streaming & Backoff', ru: 'Настройка Frontier API, SSE стриминг и ретраи' },
+          why: {
+            en: 'Waiting seconds for full responses creates a sluggish user experience. Server-Sent Events (SSE) deliver sub-400ms TTFT (Time-To-First-Token), while exponential backoff handles rate limits (HTTP 429).',
+            ru: 'Ожидание полного ответа модели делает сервис медленным. SSE-стриминг обеспечивает TTFT < 400 мс, а экспоненциальный бэкофф защищает от падений при превышении лимитов (HTTP 429).',
+          },
+          concept: {
+            en: 'Iterate over stream chunks (`delta.content`) in real-time. Use jittered exponential backoff (`base * 2 ** attempt + random_jitter`) for resilience.',
+            ru: 'Потоковая обработка кусочков ответа (`delta.content`) в реальном времени. Экспоненциальная задержка с рандомизацией при повторных попытках.',
+          },
+          exercise: {
+            en: 'Run a streaming script that logs live tokens to the console and calculates Time-To-First-Token (TTFT).',
+            ru: 'Запустите скрипт стриминга, выводящий токены в реальном времени и замеряющий время до первого токена (TTFT).',
+          },
+          snippet: `response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[{"role": "user", "content": "Explain SSE streaming in 2 sentences"}],
+    stream=True
+)
+for chunk in response:
+    content = chunk.choices[0].delta.content or ""
+    print(content, end="", flush=True)`,
+          checklist: [
+            { en: 'Tokens stream into terminal sequentially without multi-second lag', ru: 'Токены выводятся поочередно без многосекундной начальной задержки' },
+            { en: 'Measured TTFT and understood latency profiling', ru: 'Замерен TTFT и понят профиль задержки' },
+            { en: 'API error exceptions handled gracefully', ru: 'Ошибки сети корректно перехватываются через try/except' },
+          ],
+          nextStep: {
+            en: 'Proceed to Step 02: RAG Architecture & Vector Indexing.',
+            ru: 'Переходите к Шагу 02: Архитектура RAG и векторизация.',
+          },
+        },
       },
       {
         id: 'd2',
-        label: { en: 'RAG Logic & pgvector', ru: 'Логика RAG и pgvector' },
+        label: { en: 'RAG Architecture & Vector Search', ru: 'RAG-архитектура и Векторный поиск' },
         completed: false,
-        url: 'https://supabase.com/docs/guides/database/extensions/pgvector',
+        url: `${REPO_BASE}/tree/main/lessons/02-developer/02_rag_vector_indexing.md`,
+        lesson: {
+          title: { en: 'Production RAG: Chunking & Vector Similarity', ru: 'Production RAG: Чанкирование и векторный поиск' },
+          why: {
+            en: 'RAG prevents hallucinations by grounding LLM responses in private documents. Chunking with overlap preserves context, while vector similarity retrieves top relevant excerpts.',
+            ru: 'RAG устраняет галлюцинации моделей за счёт опоры на проверенные документы. Чанкирование с нахлёстом сохраняет контекст, а векторный поиск находит релевантные цитаты.',
+          },
+          concept: {
+            en: 'Chunks of 400-600 tokens with 50-token overlap. Cosine similarity compares query vector against document vectors. Grounded citations require strict attribution.',
+            ru: 'Чанки по 400–600 токенов с нахлёстом 50–100 токенов. Косинусное сходство находит близость векторов. Строгие цитаты требуют указания файла и номера чанка.',
+          },
+          exercise: {
+            en: 'Execute vector search in Project #2 CLI: `python projects/02-telegram-mcp/mcp_server.py --cli` and test `search: prompt injection guardrails`.',
+            ru: 'Запустите векторный поиск в CLI Проекта №2: `python projects/02-telegram-mcp/mcp_server.py --cli` и выполните `search: prompt injection guardrails`.',
+          },
+          snippet: `cd projects/02-telegram-mcp
+python mcp_server.py --cli
+# Enter query:
+search: semantic vector caching`,
+          checklist: [
+            { en: 'Vector search returns top-3 relevant chunks with scores >= 0.5', ru: 'Поиск возвращает топ-3 релевантных чанка со score >= 0.5' },
+            { en: 'Understand trade-offs between sparse TF-IDF and dense neural embeddings', ru: 'Понятна разница между легковесным TF-IDF и нейронными dense-эмбеддингами' },
+            { en: 'Each chunk identifies source document relative path', ru: 'Каждый результат содержит относительный путь к файлу источника' },
+          ],
+          nextStep: {
+            en: 'Proceed to Step 03: FastMCP Server Development.',
+            ru: 'Переходите к Шагу 03: Разработка FastMCP-сервера.',
+          },
+        },
       },
       {
         id: 'd3',
-        label: { en: 'MCP Server Development', ru: 'Разработка MCP-сервера' },
+        label: { en: 'FastMCP Server & Safe Tools', ru: 'Сервер FastMCP и Безопасные Tools' },
         completed: false,
-        url: 'https://modelcontextprotocol.io',
+        url: `${REPO_BASE}/tree/main/lessons/02-developer/03_fastmcp_server.md`,
+        lesson: {
+          title: { en: 'Model Context Protocol (MCP 2.0) & FastMCP', ru: 'Model Context Protocol (MCP 2.0) и FastMCP' },
+          why: {
+            en: 'MCP is the universal standard for connecting LLMs to tools, data, and APIs across Claude, Cursor, and autonomous agents with built-in path security.',
+            ru: 'MCP — индустриальный стандарт подключения моделей к инструментам и файлам для Claude, Cursor и терминальных агентов с контролем доступа к путям.',
+          },
+          concept: {
+            en: 'FastMCP registers Tools (`@mcp.tool`) and Resources (`@mcp.resource`). Stdio transport runs lightweight JSON-RPC over standard input/output.',
+            ru: 'FastMCP регистрирует Tools (`@mcp.tool`) и Resources (`@mcp.resource`). Stdio-транспорт передаёт JSON-RPC через стандартный ввод/вывод.',
+          },
+          exercise: {
+            en: 'Test tool listing and path traversal defense in Project #2: run `python projects/02-telegram-mcp/mcp_server.py --cli` and try `read: ../../README.md`.',
+            ru: 'Проверьте список инструментов и защиту от обхода директорий: запустите `python projects/02-telegram-mcp/mcp_server.py --cli` и вызовите `read: ../../README.md`.',
+          },
+          snippet: `from mcp.server.fastmcp import FastMCP
+mcp = FastMCP("ServiceMCP")
+
+@mcp.tool()
+def query_db(filter_tag: str) -> list:
+    """Safely query local knowledge base."""
+    return [{"tag": filter_tag, "status": "active"}]
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")`,
+          checklist: [
+            { en: 'FastMCP server boots and registers tools and resources', ru: 'Сервер FastMCP стартует и регистрирует инструменты и ресурсы' },
+            { en: 'Path traversal attempt ../ returns Access Denied', ru: 'Попытка чтения ../ возвращает Access Denied' },
+            { en: 'Ran Telegram bot demo: python bot.py --demo', ru: 'Протестирован Telegram-бот: python bot.py --demo' },
+          ],
+          nextStep: {
+            en: 'Congratulations! You mastered Developer level. Move to Level 03 & Project #3!',
+            ru: 'Поздравляем! Вы освоили уровень Разработчика. Переходите к Проекту №3 и Монетизации!',
+          },
+        },
       },
     ],
   },
@@ -228,10 +322,10 @@ export const initialProjects = [
   },
   {
     id: 2,
-    title: { en: 'Second Brain Telegram Bot + MCP', ru: "Telegram-бот 'Второй мозг' + MCP" },
+    title: { en: 'Second Brain Telegram Bot + FastMCP', ru: "Telegram-бот 'Второй мозг' + FastMCP" },
     description: {
-      en: 'RAG-powered Telegram bot that answers strictly from your PDFs and links, connected via a custom MCP server.',
-      ru: 'Telegram-бот с RAG, отвечающий строго по вашим PDF и ссылкам, подключённый через кастомный MCP-сервер.',
+      en: 'RAG-powered Telegram bot answering strictly from your Markdown knowledge base with citations, connected via FastMCP.',
+      ru: 'Telegram-бот с RAG, отвечающий строго по вашей Markdown-базе знаний с цитированием источников, на базе FastMCP.',
     },
     xp: 500,
     completed: false,
@@ -241,8 +335,8 @@ export const initialProjects = [
     id: 3,
     title: { en: 'Micro-SaaS for Business', ru: 'Микро-SaaS для бизнеса' },
     description: {
-      en: 'Full B2B web app with auth, semantic request caching, and Stripe payments (e.g. AI contract generator).',
-      ru: 'Полноценное B2B веб-приложение с авторизацией, семантическим кэшированием и оплатой через Stripe.',
+      en: 'B2B SaaS architecture with SQLite auth, cosine vector semantic caching, and Stripe payments (AI contract generator).',
+      ru: 'B2B SaaS-архитектура с SQLite-авторизацией, векторным семантическим кэшем и оплатой через Stripe (генератор договоров).',
     },
     xp: 1000,
     completed: false,
@@ -392,30 +486,30 @@ export const timelineStages = [
 export const faqs = {
   en: [
     {
-      question: 'Is this roadmap updated for the latest frontier reasoning models (Claude 3.7 Sonnet, o3-mini)?',
-      answer: 'Yes. Hybrid reasoning patterns (Claude 3.7 Sonnet, OpenAI o3-mini / o1) and MCP orchestration are reflected in Level 02 (Developer) and Level 03 (Money).',
+      question: 'Is this roadmap updated for current frontier reasoning models (GPT-5, o3, Claude 3.7 / 4, Gemini 3.8)?',
+      answer: 'Yes. Extended thinking patterns (OpenAI GPT-5 / o3, Claude 3.7 / 4 Sonnet, Gemini 3.8 Thinking) and FastMCP orchestration are reflected across Level 01 (Beginner), Level 02 (Developer), and the Capstone Autonomous Coding Agent.',
     },
     {
       question: 'Do I need a GPU to complete Level 02?',
-      answer: 'Most exercises use cloud APIs (OpenAI/Anthropic). For local LLM work in Q2, Ollama runs on CPU — a discrete GPU helps but is not required to start.',
+      answer: 'Most exercises use cloud APIs (OpenAI/Anthropic/Gemini) or zero-dependency offline sandbox demos. For local LLMs, Ollama runs on CPU — a GPU helps with speed but is not required.',
     },
     {
       question: 'Can I monetize my Level 03 project immediately?',
-      answer: 'The Money track is designed to help you launch a production-ready SaaS. It covers Stripe integration, token metering, and go-to-market basics for rapid growth.',
+      answer: 'The Money track provides an architectural foundation: SQLite token metering, semantic vector cache, and Stripe checkout webhooks with signature verification.',
     },
   ],
   ru: [
     {
-      question: 'Обновлена ли эта дорожная карта под последние релизы рассуждающих моделей (Claude 3.7 Sonnet, o3-mini)?',
-      answer: 'Да. Модули гибридного рассуждения (Claude 3.7 Sonnet, OpenAI o3-mini / o1) и оркестрация MCP отражены на уровне Разработчика (Level 02) и Монетизации (Level 03).',
+      question: 'Обновлена ли эта дорожная карта под современные фронтирные модели (GPT-5, o3, Claude 3.7 / 4, Gemini 3.8)?',
+      answer: 'Да. Паттерны расширенного рассуждения (OpenAI GPT-5 / o3, Claude 3.7 / 4 Sonnet, Gemini 3.8 Thinking) и FastMCP-оркестрация встроены в Уровень 01 (Новичок), Уровень 02 (Разработчик) и автономного CLI-агента.',
     },
     {
       question: 'Нужен ли мне GPU для прохождения Уровня 02?',
-      answer: 'Большинство упражнений используют облачные API (OpenAI/Anthropic). Для локальных LLM в Q2 Ollama работает на CPU — дискретная видеокарта помогает, но для старта не обязательна.',
+      answer: 'Большинство проектов используют облачные API либо интерактивные песочницы без внешних зависимостей. Для локальных LLM Ollama работает на обычном CPU — видеокарта ускоряет инференс, но не обязательна.',
     },
     {
       question: 'Могу ли я сразу монетизировать проект из Уровня 03?',
-      answer: 'Трек монетизации разработан для запуска готового к продакшену SaaS: интеграция Stripe, учёт токенов и основы выхода на рынок.',
+      answer: 'Трек монетизации даёт готовую архитектурную базу: биллинг токенов в SQLite, семантический векторный кэш и вебхуки Stripe с проверкой сигнатуры.',
     },
   ],
 };

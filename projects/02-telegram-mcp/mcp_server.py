@@ -184,7 +184,7 @@ def read_document(relative_path: str) -> str:
 
 @mcp.tool()
 def semantic_search(query: str, top_k: int = 3) -> List[Dict[str, Any]]:
-    """Perform real vector embedding similarity search across knowledge base chunks.
+    """Perform TF-IDF vector cosine similarity search across knowledge base chunks.
     
     Returns top ranked passages with relevance scores, source filenames, and chunk indices.
     """

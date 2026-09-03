@@ -4,6 +4,7 @@ import { useLanguage } from '../context/language';
 export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => {
   const { lang, t } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const [checkedItems, setCheckedItems] = useState(() => new Set());
 
   if (!isOpen || !step || !step.lesson) return null;
 
@@ -19,6 +20,15 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
     navigator.clipboard.writeText(lesson.snippet);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const toggleCheck = (idx) => {
+    setCheckedItems((prev) => {
+      const next = new Set(prev);
+      if (next.has(idx)) next.delete(idx);
+      else next.add(idx);
+      return next;
+    });
   };
 
   return (
@@ -92,19 +102,52 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
           {/* Section 4: Verify Checklist */}
           {lesson.checklist && lesson.checklist.length > 0 && (
             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
-              <h4 className="font-bold text-emerald-400 text-xs uppercase tracking-wider mb-3 flex items-center gap-2">
-                <span>📋</span>
-                {lang === 'ru' ? 'Проверь: Чеклист самопроверки' : 'Verify: Self-Checklist'}
-              </h4>
+              <div className="flex items-center justify-between mb-3">
+                <h4 className="font-bold text-emerald-400 text-xs uppercase tracking-wider flex items-center gap-2">
+                  <span>📋</span>
+                  {lang === 'ru' ? 'Проверь: Чеклист самопроверки' : 'Verify: Self-Checklist'}
+                </h4>
+                <span className="text-[11px] font-mono text-slate-400">
+                  {checkedItems.size} / {lesson.checklist.length}
+                </span>
+              </div>
               <div className="space-y-2">
-                {lesson.checklist.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                    <span className="w-4 h-4 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-[10px] mt-0.5 shrink-0">
-                      ✓
-                    </span>
-                    <span>{item[lang] || item.en}</span>
-                  </div>
-                ))}
+                {lesson.checklist.map((item, idx) => {
+                  const isChecked = checkedItems.has(idx);
+                  return (
+                    <div
+                      key={idx}
+                      role="checkbox"
+                      aria-checked={isChecked}
+                      tabIndex={0}
+                      onClick={() => toggleCheck(idx)}
+                      onKeyDown={(e) => {
+                        if (e.key === ' ' || e.key === 'Enter') {
+                          e.preventDefault();
+                          toggleCheck(idx);
+                        }
+                      }}
+                      className={`flex items-start gap-2.5 text-xs p-2 rounded-lg cursor-pointer transition-all border ${
+                        isChecked
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                          : 'bg-slate-900/50 border-slate-800/80 text-slate-300 hover:bg-slate-800/60 hover:text-white'
+                      }`}
+                    >
+                      <span
+                        className={`w-4 h-4 rounded border flex items-center justify-center text-[10px] mt-0.5 shrink-0 transition-colors ${
+                          isChecked
+                            ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-bold'
+                            : 'border-slate-600 bg-slate-800 text-transparent'
+                        }`}
+                      >
+                        ✓
+                      </span>
+                      <span className={isChecked ? 'line-through opacity-80' : ''}>
+                        {item[lang] || item.en}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

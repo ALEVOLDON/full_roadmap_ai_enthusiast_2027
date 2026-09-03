@@ -32,7 +32,7 @@ Don't know where to begin? Eliminate analysis paralysis:
 
 ### 🧪 PROJECT #1: "Smart Content Factory"
 **Why it matters:** 👉 This is the foundation for automating marketing, SMM, and content agencies.
-**Task description:** Build a system that takes a single idea and transforms it into 5 different content formats (Summary, Twitter thread, LinkedIn post, etc.).
+**Task description:** Build a system that takes a single idea and transforms it into 5 different content formats (Summary, Telegram post, Twitter thread, email newsletter, video script).
 *Success criteria: The system outputs ready-to-publish content that requires no manual editing.*
 
 📁 **Starter template:** [`projects/01-content-factory/`](projects/01-content-factory/)

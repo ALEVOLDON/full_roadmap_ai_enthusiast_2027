@@ -411,8 +411,6 @@ async def stripe_webhook(request: Request, stripe_signature: Optional[str] = Hea
 
     return {"status": "ignored", "event_type": event_type}
 
-    return {"status": "ignored", "event_type": event_type}
-
 
 # =====================================================================
 # Interactive Web Dashboard (Single Page App)

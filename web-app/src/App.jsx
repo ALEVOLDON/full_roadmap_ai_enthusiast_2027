@@ -36,9 +36,9 @@ function mergeTimelineState(saved) {
 }
 
 function App() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [selectedPath, setSelectedPath] = useState(() => {
-    return localStorage.getItem('ai_roadmap_2026_path') || 'developer';
+    return localStorage.getItem('ai_roadmap_2026_path') || 'beginner';
   });
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -156,10 +156,33 @@ function App() {
   };
 
   const handleImportProgress = (importedData) => {
-    if (Array.isArray(importedData.projects)) setProjects(importedData.projects);
-    if (Array.isArray(importedData.pathsState)) setPathsState(importedData.pathsState);
-    if (Array.isArray(importedData.timelineState)) setTimelineState(importedData.timelineState);
-    if (importedData.selectedPath) setSelectedPath(importedData.selectedPath);
+    if (Array.isArray(importedData.projects)) {
+      setProjects(initialProjects.map((p) => {
+        const match = importedData.projects.find((item) => item.id === p.id);
+        return match ? { ...p, completed: !!match.completed } : p;
+      }));
+    }
+    if (Array.isArray(importedData.pathsState)) {
+      setPathsState(paths.map((p) => {
+        const matchPath = importedData.pathsState.find((item) => item.id === p.id);
+        if (matchPath) {
+          const updatedSteps = p.steps.map((s) => {
+            const matchStep = matchPath.steps?.find((step) => step.id === s.id);
+            return matchStep ? { ...s, completed: !!matchStep.completed } : s;
+          });
+          const completedCount = updatedSteps.filter((s) => s.completed).length;
+          const progress = Math.round((completedCount / updatedSteps.length) * 100);
+          return { ...p, steps: updatedSteps, progress };
+        }
+        return p;
+      }));
+    }
+    if (Array.isArray(importedData.timelineState)) {
+      setTimelineState(mergeTimelineState(importedData.timelineState));
+    }
+    if (importedData.selectedPath) {
+      setSelectedPath(importedData.selectedPath);
+    }
   };
 
   const totalSteps = pathsState.reduce((acc, p) => acc + p.steps.length, 0);
@@ -261,7 +284,9 @@ function App() {
           ) : (
             <div className="glass-panel p-8 text-center text-slate-400 font-space-grotesk text-sm my-4">
               <span className="material-symbols-outlined text-3xl mb-2 text-slate-500 block">search_off</span>
-              Ничего не найдено по запросу &quot;{searchQuery}&quot;
+              {lang === 'ru'
+                ? `Ничего не найдено по запросу "${searchQuery}"`
+                : `No results found for "${searchQuery}"`}
             </div>
           )}
         </section>

@@ -1,0 +1,80 @@
+# Урок 03 (Разработчик): Разработка FastMCP-сервера
+
+🇷🇺 [Русская версия](#русская-версия) | 🇺🇸 [English Version](#english-version)
+
+---
+
+<a name="русская-версия"></a>
+## 🎯 Зачем это нужно знать в 2026 году
+Model Context Protocol (MCP 2.0) — общепринятый открытый стандарт взаимодействия между ИИ-клиентами (Claude Desktop, Cursor, Antigravity, терминальные агенты) и локальными данными.
+Вместо написания кастомных плагинов под каждого провайдера, вы пишете **один FastMCP-сервер**, и он мгновенно подключается к любому совместимому клиенту.
+
+### Архитектура FastMCP:
+- **Tools (`@mcp.tool()`):** Исполняемые функции (вызов API, запуск поиска, чтение базы данных).
+- **Resources (`@mcp.resource("uri://...")`):** Чтение данных в контекст модели по URI (файлы, системные метрики).
+- **Безопасность:** Обязательная валидация путей (Path Traversal Protection) при доступе к файловой системе.
+
+---
+
+## 🛠️ Собери: Практическое задание
+Создайте минимальный FastMCP-сервер на Python:
+
+```python
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("SystemHealthMCP")
+
+@mcp.tool()
+def get_system_status() -> dict:
+    """Return health status and uptime metrics."""
+    return {"status": "HEALTHY", "protocol_version": "2.0", "region": "local"}
+
+@mcp.resource("config://app")
+def get_config() -> str:
+    """Return application configuration."""
+    return "APP_ENV=production\nLOG_LEVEL=INFO"
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+```
+
+И проверьте его вызов через **[Проект №2: Telegram FastMCP](../../projects/02-telegram-mcp/)**:
+```bash
+python projects/02-telegram-mcp/mcp_server.py --cli
+```
+Протестируйте команды:
+- `tools` (список доступных инструментов сервера)
+- `read: rag_architecture_2026.md` (чтение документа)
+- `read: ../../README.md` (проверка срабатывания защиты `Access Denied`)
+
+---
+
+## 📋 Проверь: Чеклист самопроверки
+- [ ] Сервер корректно стартует и регистрирует декораторы `@mcp.tool()` и `@mcp.resource()`.
+- [ ] Инструмент `read_document` блокирует выход за пределы доверенной директории.
+- [ ] Вы протестировали запуск бота: `python bot.py --demo`.
+
+---
+
+## 🚀 Что дальше
+Поздравляем! Вы освоили фундамент разработчика. Переходите к **[Проекту №3: Микро-SaaS для бизнеса](../../projects/03-micro-saas/)** и треку Монетизации!
+
+---
+
+<a name="english-version"></a>
+## 🎯 Why This Matters in 2026
+Model Context Protocol (MCP 2.0) is the universal protocol connecting frontier LLMs to tools and data sources.
+
+## 🛠️ Build: Practical Exercise
+Test FastMCP tools and directory traversal protections:
+```bash
+python projects/02-telegram-mcp/mcp_server.py --cli
+```
+
+## 📋 Verify: Self-Checklist
+- [ ] `@mcp.tool()` and `@mcp.resource()` registered correctly.
+- [ ] Traversal attacks (`../../`) blocked with `Access Denied`.
+- [ ] Ran `python bot.py --demo`.
+
+## 🚀 Next Step
+Proceed to **Project #3: Micro-SaaS for Business** and the Money Track.
