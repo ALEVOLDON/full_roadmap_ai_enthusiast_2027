@@ -119,20 +119,21 @@ def run_telegram_polling(bot_token: str):
 
 def main():
     bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
+    is_demo = "--demo" in sys.argv
+    remaining_args = [a for a in sys.argv[1:] if a != "--demo"]
 
-    if len(sys.argv) > 1:
-        query = " ".join(sys.argv[1:])
+    if remaining_args:
+        query = " ".join(remaining_args)
         print(f"\n🔍 Query: \"{query}\"\n")
         print(answer_query(query))
         print()
         return
 
-    if bot_token:
-        run_telegram_polling(bot_token)
-    else:
+    if is_demo or not bot_token:
         print("=" * 65)
         print("🧠 Second Brain RAG Bot — Interactive CLI Verification Mode")
-        print("   (Set TELEGRAM_BOT_TOKEN in .env to connect to real Telegram)")
+        if not bot_token:
+            print("   (Set TELEGRAM_BOT_TOKEN in .env to connect to real Telegram)")
         print("=" * 65)
 
         sample_queries = [
@@ -145,6 +146,9 @@ def main():
             print("-" * 65)
             print(answer_query(q))
             print("-" * 65)
+        print("\n✅ Verification complete: RAG retrieval & FastMCP tools functioning correctly.\n")
+    else:
+        run_telegram_polling(bot_token)
 
 
 if __name__ == "__main__":

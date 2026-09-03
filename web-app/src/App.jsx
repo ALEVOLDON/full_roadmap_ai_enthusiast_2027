@@ -339,6 +339,7 @@ function App() {
       />
 
       <LessonModal
+        key={activeLesson?.step?.id || 'none'}
         isOpen={!!activeLesson}
         onClose={() => setActiveLesson(null)}
         step={activeLesson?.step}

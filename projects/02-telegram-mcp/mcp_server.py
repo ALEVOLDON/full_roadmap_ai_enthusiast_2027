@@ -209,19 +209,84 @@ def main():
     args = parser.parse_args()
 
     if args.cli or args.test_query:
-        print("[+] Second Brain FastMCP Server — CLI Verification Mode")
-        print(f"[*] Knowledge Base Directory: {DOCS_DIR}")
+        print("=" * 65)
+        print("🧠 Second Brain FastMCP Server — Interactive CLI REPL")
+        print("=" * 65)
+        print(f"[*] Knowledge Base: {DOCS_DIR}")
         docs = list_documents()
-        print(f"[*] Loaded {len(docs)} document(s): {[d['name'] for d in docs]}")
-        print(f"[*] Indexed {len(_vector_index.chunks)} semantic chunks for vector retrieval.")
+        print(f"[*] Loaded {len(docs)} document(s) & indexed {len(_vector_index.chunks)} semantic chunks.\n")
+        print("Available Commands:")
+        print("  • search: <query>       - Search knowledge base using vector cosine similarity")
+        print("  • read: <relative_path> - Safely read document (with Path Traversal defense)")
+        print("  • tools                 - List registered FastMCP tools & parameters")
+        print("  • list                  - List indexed files in knowledge base")
+        print("  • quit / exit           - Exit REPL\n")
 
-        query = args.test_query or "What is Model Context Protocol and how does it connect tools?"
-        print(f"\n[*] Testing Semantic Search for: \"{query}\"")
-        results = semantic_search(query, top_k=2)
-        for idx, res in enumerate(results, 1):
-            print(f"   [{idx}] Score: {res['relevance_score']} | Source: {res['doc']}#chunk_{res['chunk_id']}")
-            print(f"       \"{res['snippet'][:120]}...\"\n")
-        print("✅ FastMCP tools & vector search successfully verified!\n")
+        if args.test_query:
+            print(f"[*] One-off query: \"{args.test_query}\"")
+            results = semantic_search(args.test_query, top_k=2)
+            for idx, res in enumerate(results, 1):
+                print(f"   [{idx}] Score: {res['relevance_score']} | Source: {res['doc']}#chunk_{res['chunk_id']}")
+                print(f"       \"{res['snippet'][:140]}...\"\n")
+            return
+
+        while True:
+            try:
+                line = input("mcp> ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print("\n[+] Exiting FastMCP CLI.")
+                break
+
+            if not line:
+                continue
+
+            cmd_lower = line.lower()
+            if cmd_lower in ("quit", "exit", "q"):
+                print("[+] Exiting FastMCP CLI.")
+                break
+
+            if cmd_lower == "tools":
+                print("\n🛠️  Registered FastMCP Tools:")
+                print("  • list_documents() -> List all markdown files in knowledge base")
+                print("  • read_document(relative_path: str) -> Read document with safe sandbox check")
+                print("  • semantic_search(query: str, top_k: int = 3) -> Cosine similarity vector search\n")
+            elif cmd_lower == "list":
+                print("\n📁 Files in Knowledge Base:")
+                for d in list_documents():
+                    print(f"  • {d['path']} ({d['size_bytes']} bytes)")
+                print()
+            elif cmd_lower.startswith("search:"):
+                query = line[7:].strip()
+                if not query:
+                    print("⚠️ Usage: search: <query>")
+                    continue
+                results = semantic_search(query, top_k=3)
+                if not results or results[0]["relevance_score"] == 0:
+                    print(f"ℹ️ No relevant passages found for '{query}'.\n")
+                else:
+                    print(f"\n🔍 Top matches for '{query}':")
+                    for idx, res in enumerate(results, 1):
+                        print(f"  [{idx}] Score: {res['relevance_score']} | {res['doc']} (chunk #{res['chunk_id']})")
+                        print(f"      \"{res['snippet']}\"\n")
+            elif cmd_lower.startswith("read:"):
+                target = line[5:].strip()
+                if not target:
+                    print("⚠️ Usage: read: <relative_path>")
+                    continue
+                content = read_document(target)
+                print(f"\n📄 Content of '{target}':\n")
+                if len(content) > 600:
+                    print(content[:600] + f"\n... [truncated {len(content) - 600} chars]")
+                else:
+                    print(content)
+                print()
+            else:
+                # Direct query fallback
+                results = semantic_search(line, top_k=2)
+                print(f"\n🔍 Results for '{line}':")
+                for idx, res in enumerate(results, 1):
+                    print(f"  [{idx}] Score: {res['relevance_score']} | {res['doc']} (chunk #{res['chunk_id']})")
+                    print(f"      \"{res['snippet'][:140]}...\"\n")
     else:
         # Standard MCP Stdio protocol runner
         mcp.run()

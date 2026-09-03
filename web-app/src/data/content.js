@@ -284,11 +284,11 @@ if __name__ == "__main__":
 export const coreStack = [
   {
     category: { en: 'Frontier Reasoning', ru: 'Рассуждающие модели' },
-    tools: ['Claude 3.7 Sonnet (Hybrid)', 'OpenAI o3 / o3-mini', 'Gemini 3.8 / 3.7 Flash', 'DeepSeek-R1'],
+    tools: ['OpenAI GPT-5 / o3', 'Claude 3.7 / 4 Sonnet', 'Gemini 3.8 Thinking', 'DeepSeek-R1'],
   },
   {
     category: { en: 'Autonomous CLI Agents', ru: 'Терминальные агенты' },
-    tools: ['Claude Code CLI', 'Cursor Agent', 'Antigravity', 'Qwen 2.5 Coder'],
+    tools: ['Claude Code CLI', 'Cursor Agent', 'Antigravity', 'OpenHands'],
   },
   {
     category: { en: 'Fast & High-Throughput', ru: 'Быстрые модели' },
@@ -304,7 +304,7 @@ export const coreStack = [
   },
   {
     category: { en: 'Frontend & UI', ru: 'Фронтенд' },
-    tools: ['Next.js 15+', 'Tailwind v4', 'Vercel AI SDK 4+'],
+    tools: ['React 19 / Next.js', 'Tailwind v4', 'Vercel AI SDK 4+'],
   },
 ];
 
@@ -346,8 +346,8 @@ export const initialProjects = [
     id: 4,
     title: { en: 'Multi-Agent Orchestrator', ru: 'Мультиагентный оркестратор' },
     description: {
-      en: 'Autonomous collaboration loop between Planner, Executor, and Reviewer agents with revision feedback.',
-      ru: 'Автономный цикл взаимодействия агентов Планировщика, Исполнителя и Ревьюера с проверкой качества.',
+      en: 'Multi-agent orchestration loop (Planner, Executor, Reviewer) with quality scoring. [Live API + Sandbox Demo]',
+      ru: 'Оркестрация агентов (Планировщик, Исполнитель, Ревьюер) с проверкой качества кода. [Live API + Офлайн-демо]',
     },
     xp: 1500,
     completed: false,
@@ -357,8 +357,8 @@ export const initialProjects = [
     id: 5,
     title: { en: '👑 Flagship: Autonomous Coding Agent', ru: '👑 Флагман: Автономный Coding-агент' },
     description: {
-      en: 'Sandboxed engineering agent with 6 tools (Git, Pytest, Path Sandbox), test-driven self-correction, and session trace persistence.',
-      ru: 'Песочный агент разработки с 6 инструментами (Git, Pytest, Sandbox), автокоррекцией через тесты и сохранением сессии.',
+      en: 'Flagship CLI coding agent with 6 tools (Git, Pytest, Path Sandbox), test-driven self-correction, and session trace. [Live API + Sandbox Demo]',
+      ru: 'Флагманский CLI-агент разработки с 6 инструментами (Git, Pytest, Sandbox), автокоррекцией по тестам и трассировкой. [Live API + Офлайн-демо]',
     },
     xp: 2500,
     completed: false,
@@ -371,15 +371,15 @@ export const timelineStages = [
     id: 'q1',
     title: { en: 'Q1: Reasoning & Agents', ru: 'Q1: Рассуждения и Агенты' },
     description: {
-      en: 'Master Claude 3.7 Sonnet, OpenAI o3-mini/o1 reasoning patterns, MCP, and autonomous tool-use loops.',
-      ru: 'Освойте паттерны рассуждения Claude 3.7 Sonnet, OpenAI o3-mini/o1, MCP и автономные циклы работы с инструментами.',
+      en: 'Master OpenAI o3/GPT-5, Claude 3.7/4 reasoning patterns, FastMCP 2.0, and autonomous tool-use loops.',
+      ru: 'Освойте паттерны рассуждения OpenAI o3/GPT-5, Claude 3.7/4, FastMCP 2.0 и автономные циклы работы с инструментами.',
     },
     color: 'primary',
     active: true,
     tasks: [
       {
         id: 'q1-1',
-        label: { en: 'Study reasoning models (Claude 3.7 Sonnet, o3-mini)', ru: 'Изучить рассуждающие модели (Claude 3.7 Sonnet, o3-mini)' },
+        label: { en: 'Study reasoning models (OpenAI o3/GPT-5, Claude 3.7/4)', ru: 'Изучить рассуждающие модели (OpenAI o3/GPT-5, Claude 3.7/4)' },
         completed: false,
       },
       {
@@ -519,16 +519,21 @@ export const LIVE_DASHBOARD_URL = 'https://alevoldon.github.io/full_roadmap_ai_e
 export const cheatSheets = {
   en: [
     {
-      title: 'Model Context Protocol (MCP)',
+      title: 'Model Context Protocol (MCP 2.0)',
       icon: '🔌',
       description: 'Open standard for connecting AI models to local files, tools, and DBs safely.',
-      code: `// FastMCP Server Example (Python)
+      code: `# FastMCP Server with Safe Path Traversal Defense
+from pathlib import Path
 from mcp.server.fastmcp import FastMCP
-mcp = FastMCP("My Server")
+
+mcp = FastMCP("SafeDocsServer")
+SAFE_DIR = Path("./knowledge_base").resolve()
 
 @mcp.tool()
-def read_file(path: str) -> str:
-    return open(path).read()`,
+def read_doc(relative_path: str) -> str:
+    target = (SAFE_DIR / relative_path.lstrip("/\\\\")).resolve()
+    target.relative_to(SAFE_DIR)  # Throws ValueError on traversal
+    return target.read_text(encoding="utf-8")`,
     },
     {
       title: 'Reasoning System Prompting',
@@ -568,16 +573,21 @@ response = client.chat.completions.create(
   ],
   ru: [
     {
-      title: 'Model Context Protocol (MCP)',
+      title: 'Model Context Protocol (MCP 2.0)',
       icon: '🔌',
-      description: 'Открытый стандарт безопасного подключения ИИ к локальным файлам и БД.',
-      code: `# Пример FastMCP сервера (Python)
+      description: 'Открытый стандарт безопасного подключения ИИ к локальным файлам и инструментам.',
+      code: `# Сервер FastMCP с защитой от Path Traversal
+from pathlib import Path
 from mcp.server.fastmcp import FastMCP
-mcp = FastMCP("My Server")
+
+mcp = FastMCP("SafeDocsServer")
+SAFE_DIR = Path("./knowledge_base").resolve()
 
 @mcp.tool()
-def read_file(path: str) -> str:
-    return open(path).read()`,
+def read_doc(relative_path: str) -> str:
+    target = (SAFE_DIR / relative_path.lstrip("/\\\\")).resolve()
+    target.relative_to(SAFE_DIR)  # Вызовет ValueError при попытке выхода
+    return target.read_text(encoding="utf-8")`,
     },
     {
       title: 'Промптинг рассуждающих моделей',
