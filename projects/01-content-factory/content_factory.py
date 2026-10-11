@@ -70,7 +70,7 @@ Tone guidance: {tone_guidance}"""
 MODEL_PRICING = {
     "openai": {"model": os.getenv("OPENAI_MODEL", "gpt-4o-mini"), "in_cost": 0.15, "out_cost": 0.60},
     "claude": {"model": os.getenv("ANTHROPIC_MODEL", "claude-3-7-sonnet-20250219"), "in_cost": 3.00, "out_cost": 15.00},
-    "gemini": {"model": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"), "in_cost": 0.10, "out_cost": 0.40},
+    "gemini": {"model": os.getenv("GEMINI_MODEL", "gemini-3.6-flash"), "in_cost": 0.75, "out_cost": 3.75},
 }
 
 

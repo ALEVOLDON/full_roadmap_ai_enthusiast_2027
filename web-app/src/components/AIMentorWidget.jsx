@@ -151,7 +151,7 @@ export const AIMentorWidget = () => {
         const data = await response.json();
         return data?.choices?.[0]?.message?.content || null;
       } else if (provider === 'gemini') {
-        const geminiModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+        const geminiModels = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
         for (const modelName of geminiModels) {
           try {
             const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey.trim()}`, {
