@@ -10,7 +10,7 @@ A practical, project-driven curriculum for building production AI systems: from 
 
 ## Quick Start
 
-- **[Interactive Dashboard](https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/)** — track steps, projects, XP, and cheatsheets
+- **[Interactive Dashboard](https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/)** — track steps, projects, XP, and cheatsheets
 - **New to LLMs?** Start with [Track 1: Foundations](#1-foundations-context-engineering--tools)
 - **Software developer?** Jump to [Track 2: Agents & Data](#2-developer-agents-rag--mcp)
 - **Shipping a product?** Go to [Track 3: Production & Monetization](#3-production-evals-security--monetization)

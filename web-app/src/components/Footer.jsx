@@ -12,7 +12,7 @@ const Footer = () => {
         </div>
         
         <div className="flex flex-wrap justify-center gap-8">
-          <a className="text-slate-400 hover:text-primary transition-colors flex items-center gap-2 group" href="https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2026" target="_blank" rel="noopener noreferrer">
+          <a className="text-slate-400 hover:text-primary transition-colors flex items-center gap-2 group" href="https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2027" target="_blank" rel="noopener noreferrer">
             <span className="material-symbols-outlined text-lg" data-icon="terminal">terminal</span>
             <span className="text-xs font-bold uppercase tracking-widest">GitHub</span>
           </a>

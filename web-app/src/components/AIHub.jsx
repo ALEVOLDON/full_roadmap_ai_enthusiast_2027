@@ -57,7 +57,7 @@ const AIHub = () => {
             <p className="text-on-surface-variant mb-8 font-body-md">{t.discussText}</p>
           </div>
           <a
-            href="https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2026"
+            href="https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2027"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-4 bg-primary text-on-primary-container font-bold rounded-lg shadow-[0_0_20px_rgba(168,85,247,0.4)] group-hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] transition-all uppercase tracking-widest text-xs text-center"
@@ -109,7 +109,7 @@ const AIHub = () => {
           <div className="mt-4 flex justify-between items-center">
             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">{t.merged}</span>
             <a
-              href="https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2026"
+              href="https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2027"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[10px] text-tertiary font-bold uppercase tracking-widest hover:underline"

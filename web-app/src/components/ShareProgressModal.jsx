@@ -21,7 +21,7 @@ export const ShareProgressModal = ({
     `• Beginner Path: ${pathProgresses.beginner || 0}%\n` +
     `• Developer Path: ${pathProgresses.developer || 0}%\n` +
     `• Money Path: ${pathProgresses.money || 0}%\n\n` +
-    `Track your AI journey: https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/`;
+    `Track your AI journey: https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(markdownText);

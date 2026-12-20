@@ -2,7 +2,7 @@
 
 Interactive React dashboard for tracking progress across **AI Roadmap 2027 — From Zero to Builder**.
 
-Live deployment: https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/
+Live deployment: https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/
 
 ## Tech Stack
 
@@ -24,7 +24,7 @@ Live deployment: https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/
 
 ```bash
 npm install
-npm run dev      # Local dev server (http://localhost:5173/full_roadmap_ai_enthusiast_2026/)
+npm run dev      # Local dev server (http://localhost:5173/full_roadmap_ai_enthusiast_2027/)
 npm run lint     # ESLint validation
 npm run build    # Production build to dist/
 npm run preview  # Preview production build locally

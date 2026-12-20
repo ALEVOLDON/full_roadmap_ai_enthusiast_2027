@@ -1,4 +1,4 @@
-const REPO_BASE = 'https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2026';
+const REPO_BASE = 'https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2027';
 
 export const paths = [
   {
@@ -615,7 +615,7 @@ export const faqs = {
   ],
 };
 
-export const LIVE_DASHBOARD_URL = 'https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/';
+export const LIVE_DASHBOARD_URL = 'https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/';
 
 export const cheatSheets = {
   en: [

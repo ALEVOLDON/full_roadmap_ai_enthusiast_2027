@@ -46,7 +46,7 @@ const Sidebar = () => {
         <div className="flex flex-col gap-2">
           <a
             className="flex items-center gap-4 text-slate-500 hover:text-secondary font-space-grotesk text-xs uppercase tracking-widest transition-all"
-            href="https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2026/blob/main/README.md"
+            href="https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2027/blob/main/README.md"
             target="_blank"
             rel="noopener noreferrer"
           >
