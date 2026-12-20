@@ -20,8 +20,8 @@ export const paths = [
         lesson: {
           title: { en: 'LLM Basics: Tokens, Context & Sampling', ru: 'База LLM: Токены, контекст и сэмплирование' },
           why: {
-            en: 'LLMs in 2026 process tokens, not raw words. Understanding token limits, attention drift in 1M+ context windows, and deterministic temperature (<=0.2) is critical for building reliable AI software.',
-            ru: 'В 2026 году модели оперируют токенами, а не словами. Понимание токенизации, затухания внимания в длинных контекстах и детерминизма (temperature <= 0.2) — основа надежной ИИ-разработки.',
+            en: 'Modern LLMs process tokens, not raw words. Understanding token limits, attention drift in 1M+ context windows, and deterministic temperature (<=0.2) is critical for building reliable AI software.',
+            ru: 'Современные модели оперируют токенами, а не словами. Понимание токенизации, затухания внимания в длинных контекстах и детерминизма (temperature <= 0.2) — основа надёжной ИИ-разработки.',
           },
           concept: {
             en: '1 token ≈ 4 characters in English (~1-2 in Cyrillic). Prompt tokens cost 2–4x less than Completion tokens. Temperature 0.0 forces greedy deterministic token selection.',
@@ -93,22 +93,22 @@ Rules:
         lesson: {
           title: { en: 'Prompt Engineering & Project #1 Content Factory', ru: 'Промпт-инжиниринг и Проект #1 Фабрика контента' },
           why: {
-            en: 'Prompt engineering in 2026 centers on controlling reasoning effort (test-time compute) and connecting function calling to real code execution.',
-            ru: 'Промпт-инжиниринг в 2026 году — это управление бюджетом размышлений (Test-Time Compute) и связка вызова функций с реальным кодом.',
+            en: 'Context engineering centers on controlling reasoning effort (test-time compute), modular Agent Skills (SKILL.md), and connecting function calling to real code execution.',
+            ru: 'Context Engineering строится вокруг управления бюджетом размышлений (Test-Time Compute), модульных навыков (SKILL.md) и связки tool calling с реальным кодом.',
           },
           concept: {
             en: 'Dynamic model selection: use fast models (gpt-6-luna, gemini-3.6-flash) for transformation, and frontier reasoning models for complex synthesis.',
             ru: 'Динамический выбор модели: быстрые модели (gpt-6-luna, gemini-3.6-flash) для трансформации, и reasoning-модели для глубокого синтеза.',
           },
           exercise: {
-            en: 'Run Project #1 in your terminal: `python content_factory.py "AI Agents 2026" --demo --tone technical` and inspect the 5 generated formats.',
-            ru: 'Запустите Проект №1 в терминале: `python content_factory.py "ИИ-агенты 2026" --demo --tone technical` и проверьте 5 сгенерированных форматов.',
+            en: 'Run Project #1 in your terminal: `python content_factory.py "AI Agents 2027" --demo --tone technical` and inspect the 5 generated formats.',
+            ru: 'Запустите Проект №1 в терминале: `python content_factory.py "AI Agents 2027" --demo --tone technical` и проверьте 5 сгенерированных форматов.',
           },
           snippet: `cd projects/01-content-factory
 python -m venv .venv
 .venv\\Scripts\\activate
 pip install -r requirements.txt
-python content_factory.py "AI in 2026" --demo --tone technical`,
+python content_factory.py "AI Agents 2027" --demo --tone technical`,
           checklist: [
             { en: '5 distinct markdown formats generated in output/', ru: 'В папке output/ создано 5 готовых форматов' },
             { en: 'Terminal telemetry displays token metrics and estimated cost', ru: 'В терминале отобразилась телеметрия токенов и расчет затрат' },
@@ -340,8 +340,8 @@ python eval_runner.py`,
             ru: 'Никогда не доверяйте редиректу (?paid=true). Проверяйте `Stripe-Signature` в вебхуке `checkout.session.completed` и используйте Next.js 16 + Vercel AI SDK 7.',
           },
           exercise: {
-            en: 'Inspect Stripe webhook verification and `/api/stats` metering in `projects/03-micro-saas/app/main.py`, then test Bonus Project #6.',
-            ru: 'Изучите проверку вебхуков Stripe и `/api/stats` в `projects/03-micro-saas/app/main.py`, затем протестируйте Бонус-проект №6.',
+            en: 'Inspect Stripe webhook verification and `/api/user/status` metering in `projects/03-micro-saas/app/main.py`, then test Bonus Project #6.',
+            ru: 'Изучите проверку вебхуков Stripe и `/api/user/status` в `projects/03-micro-saas/app/main.py`, затем протестируйте Бонус-проект №6.',
           },
           snippet: `event = stripe.Webhook.construct_event(
     payload=raw_body,

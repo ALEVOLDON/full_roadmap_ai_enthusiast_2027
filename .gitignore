@@ -28,8 +28,12 @@ dist-ssr/
 .idea/
 .DS_Store
 Thumbs.db
+.pytest_cache/
+.agents/
+.qodo/
 
-# Agent Sandbox Workspaces
+# Generated demo outputs & agent workspaces
+projects/*/output/
 workspace/
 **/workspace/*
 !**/workspace/.gitkeep

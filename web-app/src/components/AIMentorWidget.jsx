@@ -128,7 +128,7 @@ export const AIMentorWidget = () => {
     if (!apiKey.trim()) return null;
 
     const thinkingInstruction = thinkingBudget === 'deep'
-      ? '\n\n[Reasoning Mode: Deep System 2 Thinking. Analyze with high technical precision, consider trade-offs, and reference specific 2026 architectural patterns (MCP, RAG, tool calling).]'
+      ? '\n\n[Reasoning Mode: Deep System 2 Thinking. Analyze with high technical precision, consider trade-offs, and reference specific 2027 architectural patterns (Context Engineering, MCP 2026-07, RAG, Evals, tool calling).]'
       : '\n\n[Reasoning Mode: Fast System 1. Be direct, concise, and provide punchy bullet points.]';
 
     const fullPrompt = `${ROADMAP_SYSTEM_PROMPT}${thinkingInstruction}\n\nUser Question: ${query}`;
