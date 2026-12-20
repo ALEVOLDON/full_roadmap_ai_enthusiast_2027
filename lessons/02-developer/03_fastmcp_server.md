@@ -5,14 +5,15 @@
 ---
 
 <a name="русская-версия"></a>
-## 🎯 Зачем это нужно знать в 2026 году
-Model Context Protocol (MCP 2.0) — общепринятый открытый стандарт взаимодействия между ИИ-клиентами (Claude Desktop, Cursor, Antigravity, терминальные агенты) и локальными данными.
+## 🎯 Зачем это нужно знать в 2027 году
+Model Context Protocol (**MCP 2026-07**) — общепринятый открытый стандарт взаимодействия между ИИ-клиентами (Claude Desktop, Cursor, Antigravity, терминальные агенты) и внешними данными.
 Вместо написания кастомных плагинов под каждого провайдера, вы пишете **один FastMCP-сервер**, и он мгновенно подключается к любому совместимому клиенту.
 
-### Архитектура FastMCP:
+### Архитектура FastMCP и транспорты:
 - **Tools (`@mcp.tool()`):** Исполняемые функции (вызов API, запуск поиска, чтение базы данных).
 - **Resources (`@mcp.resource("uri://...")`):** Чтение данных в контекст модели по URI (файлы, системные метрики).
-- **Безопасность:** Обязательная валидация путей (Path Traversal Protection) при доступе к файловой системе.
+- **Транспорты (`stdio` vs Streamable HTTP):** Локальные инструменты работают через `stdio`, а облачные / серверные (Next.js, FastAPI) используют **Streamable HTTP** с проверкой Bearer/OAuth-токенов (стандарт MCP 2026-07).
+- **Безопасность (Agentic Security):** Обязательная валидация путей (Path Traversal Protection), защита от **Indirect Prompt Injection** (текст из внешних документов считается данными, а не инструкциями) и Human-in-the-Loop подтверждение для деструктивных операций.
 
 ---
 
@@ -35,6 +36,8 @@ def get_config() -> str:
     return "APP_ENV=production\nLOG_LEVEL=INFO"
 
 if __name__ == "__main__":
+    # Локальный режим: transport="stdio"
+    # Удалённый production-режим (MCP 2026-07): transport="streamable-http"
     mcp.run(transport="stdio")
 ```
 
@@ -62,8 +65,8 @@ python projects/02-telegram-mcp/mcp_server.py --cli
 ---
 
 <a name="english-version"></a>
-## 🎯 Why This Matters in 2026
-Model Context Protocol (MCP 2.0) is the universal protocol connecting frontier LLMs to tools and data sources.
+## 🎯 Why This Matters in 2027
+Model Context Protocol (MCP 2026-07) is the universal protocol connecting frontier LLMs to local (`stdio`) and remote (`streamable-http` + OAuth/Bearer) tools and data sources with strict path-traversal and indirect prompt-injection defenses.
 
 ## 🛠️ Build: Practical Exercise
 Test FastMCP tools and directory traversal protections:

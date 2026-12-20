@@ -1,14 +1,15 @@
-# Урок 03: Промпт-инжиниринг и инструменты (Test-Time Compute, Tools)
+# Урок 03: Context Engineering, Agent Skills и инструменты (2027)
 
 🇷🇺 [Русская версия](#русская-версия) | 🇺🇸 [English Version](#english-version)
 
 ---
 
 <a name="русская-версия"></a>
-## 🎯 Зачем это нужно знать в 2026 году
-Промпт-инжиниринг 2026 года — это не подбор «магических заклинаний». Это управление двумя механизмами:
-1. **Бюджет рассуждений (Reasoning Budget):** Модели вроде OpenAI o3 / Claude 3.7 Sonnet могут рассуждать до того, как дать ответ. Вы настраиваете, сколько токенов модель может потратить на размышления (`thinking: { type: "enabled", budget_tokens: 2048 }`). Для простых задач это выключают (экономия времени и денег), для архитектурных задач — включают на максимум.
-2. **Вызов инструментов (Function / Tool Calling):** Модель сама понимает, когда ей не хватает данных, и генерирует аргументы для вашей функции (например, получение курса валют, чтение файла, поиск в базе данных).
+## 🎯 Зачем это нужно знать в 2027 году
+Классический «промпт-инжиниринг» эволюционировал в **Context Engineering** — системную инженерию контекста и инструментов:
+1. **Бюджет рассуждений (Reasoning Budget):** Модели вроде OpenAI GPT-6 / Claude Sonnet 5.5 / Gemini 4 могут рассуждать до того, как дать ответ. Вы настраиваете глубину размышлений (`thinking: { type: "enabled", budget_tokens: 2048 }` или `reasoning_effort`). Для простых задач его снижают (экономия времени и денег), для архитектурных — повышают.
+2. **Context Engineering & Agent Skills (`SKILL.md`):** Вместо гигантских промптов-простыней инструкции разбиваются на переиспользуемые модульные навыки (Skills), загружаемые агентом по требованию, плюс компактное сжатие истории диалога и **Structured Outputs** (гарантированный JSON по Pydantic/Zod-схеме).
+3. **Вызов инструментов (Function / Tool Calling):** Модель сама понимает, когда ей не хватает данных, и генерирует аргументы для вашей функции (получение курса валют, чтение файла, поиск в базе данных).
 
 ---
 
@@ -39,8 +40,8 @@ python content_factory.py "ИИ-агенты в 2026 году" --demo --tone tec
 ---
 
 <a name="english-version"></a>
-## 🎯 Why This Matters in 2026
-Modern prompt engineering is about tool calling and test-time compute budget allocation.
+## 🎯 Why This Matters in 2027
+Modern prompt engineering has evolved into **Context Engineering**: managing test-time compute budgets, modular Agent Skills (`SKILL.md`), Structured Outputs, and reliable tool calling.
 
 ## 🛠️ Build: Practical Exercise
 Run Project #1:
