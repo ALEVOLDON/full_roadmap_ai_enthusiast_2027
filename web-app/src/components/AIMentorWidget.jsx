@@ -218,10 +218,11 @@ export const AIMentorWidget = () => {
       {!isOpen ? (
         <button
           onClick={() => setIsOpen(true)}
-          className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-full shadow-[0_0_25px_rgba(168,85,247,0.4)] hover:scale-105 transition-all cursor-pointer"
+          className="flex items-center gap-2.5 px-4 py-2.5 bg-slate-900/90 hover:bg-slate-800/95 text-slate-100 font-semibold rounded-full border border-secondary/40 shadow-[0_8px_30px_rgba(2,6,23,0.65),0_0_20px_rgba(76,215,246,0.18)] hover:border-secondary/70 hover:-translate-y-0.5 backdrop-blur-xl transition-all cursor-pointer"
         >
-          <span className="material-symbols-outlined text-2xl">smart_toy</span>
-          <span className="hidden sm:inline text-sm">{lang === 'ru' ? 'ИИ-Навигатор' : 'AI Navigator'}</span>
+          <span className="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+          <span className="material-symbols-outlined text-lg text-secondary">smart_toy</span>
+          <span className="hidden sm:inline text-xs tracking-wide">{lang === 'ru' ? 'ИИ-Навигатор' : 'AI Navigator'}</span>
         </button>
       ) : (
         <div className="bg-slate-900 border border-slate-800 rounded-2xl w-80 sm:w-96 shadow-2xl overflow-hidden flex flex-col max-h-[520px]">

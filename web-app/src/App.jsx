@@ -22,6 +22,7 @@ import AIMentorWidget from './components/AIMentorWidget';
 import Achievements from './components/Achievements';
 import PathQuizModal from './components/PathQuizModal';
 import LessonModal from './components/LessonModal';
+import Hero3DScene from './components/Hero3DScene';
 
 function mergeTimelineState(saved) {
   return timelineStages.map((stage) => {
@@ -277,33 +278,46 @@ function App() {
       />
       <Sidebar />
 
-      <main className="lg:ml-64 pt-24 sm:pt-32 px-4 sm:px-6 lg:px-12 pb-24 max-w-7xl mx-auto">
+      <main className="lg:ml-64 pt-24 sm:pt-28 px-4 sm:px-6 lg:px-12 pb-24 max-w-7xl mx-auto">
         <section className="mb-section-gap">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
-            <div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-slate-300 mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                <span>{lang === 'ru' ? '3 трека · 9 уроков · 6 практических проектов' : '3 Tracks · 9 Lessons · 6 Hands-on Projects'}</span>
+              </div>
+
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-3xl sm:text-5xl lg:text-7xl font-bold text-on-surface mb-4 leading-tight font-space-grotesk"
+                className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-50 mb-4 leading-[1.08] font-space-grotesk"
               >
-                {t('forgeYour')} <span className="text-primary">{t('intelligence')}</span>
+                {t('forgeYour')}{' '}
+                <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
+                  {t('intelligence')}
+                </span>
               </motion.h1>
+
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="text-lg lg:text-xl text-on-surface-variant max-w-2xl font-body-lg"
+                transition={{ delay: 0.08 }}
+                className="text-base sm:text-lg text-slate-300/90 max-w-xl mb-6 leading-relaxed"
               >
                 {t('heroSubtitle')}
               </motion.p>
+
+              <div className="max-w-md">
+                <SearchFilter
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  inputRef={searchInputRef}
+                />
+              </div>
             </div>
-            
-            <div className="w-full md:w-auto">
-              <SearchFilter
-                searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
-                inputRef={searchInputRef}
-              />
+
+            <div className="lg:col-span-5">
+              <Hero3DScene />
             </div>
           </div>
 

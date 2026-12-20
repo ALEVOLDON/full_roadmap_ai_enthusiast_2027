@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
+import { BookOpen } from 'lucide-react';
 import { useLanguage } from '../context/language';
+import TiltCard from './TiltCard';
 
 const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep, onOpenLesson }) => {
   const { lang, t } = useLanguage();
@@ -20,12 +22,11 @@ const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep, onOpenLesso
         const isActive = selectedPath === path.id;
         
         return (
-          <motion.div
+          <TiltCard
             key={path.id}
-            whileHover={{ y: -4 }}
             onClick={() => onSelect(path.id)}
-            className={`glass-panel p-8 cursor-pointer transition-all ${
-              isActive ? `border-b-0 border-r-0 border-l-0 ${colors.glow} shadow-[0_10px_30px_-10px_rgba(76,215,246,0.3)]` : ''
+            className={`glass-panel p-7 cursor-pointer ${
+              isActive ? `${colors.glow}` : 'hover:border-white/15'
             }`}
           >
             <div className="flex justify-between items-center mb-4">
@@ -82,10 +83,10 @@ const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep, onOpenLesso
                           e.stopPropagation();
                           onOpenLesson(step, path.id);
                         }}
-                        className="px-2 py-0.5 rounded-md bg-primary/10 hover:bg-primary/25 text-primary border border-primary/30 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer"
+                        className="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-primary/20 text-slate-200 hover:text-primary border border-white/10 hover:border-primary/30 text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer"
                         title={lang === 'ru' ? 'Открыть интерактивный мини-урок' : 'Open Hands-on Lesson'}
                       >
-                        <span>📖</span>
+                        <BookOpen className="w-3 h-3 text-primary" />
                         <span>{lang === 'ru' ? 'Урок' : 'Lesson'}</span>
                       </button>
                     )}
@@ -114,7 +115,7 @@ const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep, onOpenLesso
                 className={`h-full ${colors.bg} shadow-[0_0_10px_rgba(168,85,247,0.5)]`}
               ></motion.div>
             </div>
-          </motion.div>
+          </TiltCard>
         );
       })}
     </div>
