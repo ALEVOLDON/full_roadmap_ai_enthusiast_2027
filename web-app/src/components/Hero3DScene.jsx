@@ -62,7 +62,6 @@ export const Hero3DScene = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const outer = createIcosahedron(112);
     const inner = createIcosahedron(56);
 
@@ -105,6 +104,23 @@ export const Hero3DScene = () => {
     let targetMouseY = 0;
     let mouseX = 0;
     let mouseY = 0;
+    let isDragging = false;
+    let lastPtrX = 0;
+    let lastPtrY = 0;
+    let dragRotX = 0;
+    let dragRotY = 0;
+    let velX = 0;
+    let velY = 0;
+
+    const handlePointerDown = (e) => {
+      isDragging = true;
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
+    };
+
+    const handlePointerUp = () => {
+      isDragging = false;
+    };
 
     const handlePointerMove = (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -112,13 +128,27 @@ export const Hero3DScene = () => {
       const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
       targetMouseX = Math.max(-1, Math.min(1, nx));
       targetMouseY = Math.max(-1, Math.min(1, ny));
+
+      if (isDragging) {
+        const dx = e.clientX - lastPtrX;
+        const dy = e.clientY - lastPtrY;
+        velY = dx * 0.012;
+        velX = dy * 0.012;
+        dragRotY += velY;
+        dragRotX += velX;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+      }
     };
 
     const handlePointerLeave = () => {
+      isDragging = false;
       targetMouseX = 0;
       targetMouseY = 0;
     };
 
+    canvas.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('pointerup', handlePointerUp);
     canvas.addEventListener('pointermove', handlePointerMove);
     canvas.addEventListener('pointerleave', handlePointerLeave);
 
@@ -141,11 +171,18 @@ export const Hero3DScene = () => {
       const cx = width / 2;
       const cy = height / 2 + Math.sin(t * 0.022) * 7;
 
-      mouseX += (targetMouseX - mouseX) * 0.07;
-      mouseY += (targetMouseY - mouseY) * 0.07;
+      mouseX += (targetMouseX - mouseX) * 0.08;
+      mouseY += (targetMouseY - mouseY) * 0.08;
 
-      const rx = t * 0.0075 + mouseY * 0.65;
-      const ry = t * 0.011 + mouseX * 0.75;
+      if (!isDragging) {
+        dragRotX += velX;
+        dragRotY += velY;
+        velX *= 0.94;
+        velY *= 0.94;
+      }
+
+      const rx = t * 0.008 + mouseY * 0.7 + dragRotX;
+      const ry = t * 0.012 + mouseX * 0.85 + dragRotY;
 
       // Soft ambient glow behind the 3D lattice
       const grad = ctx.createRadialGradient(cx, cy, 12, cx, cy, 175);
@@ -246,12 +283,10 @@ export const Hero3DScene = () => {
 
       // Draw animated 3D signal packets with glowing comet trails along edges
       for (const pulse of pulses) {
-        if (!prefersReduced) {
-          pulse.progress += pulse.speed * 1.4;
-          if (pulse.progress >= 1) {
-            pulse.progress = 0;
-            pulse.edgeIdx = (pulse.edgeIdx + 5) % outer.edges.length;
-          }
+        pulse.progress += pulse.speed * 1.4;
+        if (pulse.progress >= 1) {
+          pulse.progress = 0;
+          pulse.edgeIdx = (pulse.edgeIdx + 5) % outer.edges.length;
         }
         const [a, b] = outer.edges[pulse.edgeIdx];
         const p1 = outerProj[a];
@@ -291,10 +326,8 @@ export const Hero3DScene = () => {
         ctx.restore();
       }
 
-      if (!prefersReduced) {
-        t += 1;
-        rafId = requestAnimationFrame(drawFrame);
-      }
+      t += 1;
+      rafId = requestAnimationFrame(drawFrame);
     };
 
     drawFrame();
@@ -302,6 +335,8 @@ export const Hero3DScene = () => {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      canvas.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointerup', handlePointerUp);
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
     };
