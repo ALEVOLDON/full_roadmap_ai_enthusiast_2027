@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
 import { Trophy } from 'lucide-react';
 import { useLanguage } from '../context/language';
+import TiltCard from './TiltCard';
 
 export const Achievements = ({ globalProgress, completedProjectsCount }) => {
   const { lang } = useLanguage();
@@ -61,13 +61,13 @@ export const Achievements = ({ globalProgress, completedProjectsCount }) => {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         {achievements.map((badge) => (
-          <motion.div
+          <TiltCard
             key={badge.id}
-            whileHover={{ y: -3 }}
+            maxTilt={7}
             className={`p-4 rounded-2xl border transition-all ${
               badge.unlocked
                 ? 'bg-slate-900/90 border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.15)] text-white'
-                : 'bg-slate-950/40 border-slate-800/60 opacity-50 grayscale text-slate-500'
+                : 'bg-slate-950/40 border-slate-800/60 opacity-60 grayscale text-slate-500'
             }`}
           >
             <div className="flex items-center justify-between mb-3">
@@ -85,7 +85,7 @@ export const Achievements = ({ globalProgress, completedProjectsCount }) => {
 
             <h4 className="font-bold text-sm mb-1">{badge.title[lang] || badge.title.en}</h4>
             <p className="text-xs text-slate-400 line-clamp-2">{badge.desc[lang] || badge.desc.en}</p>
-          </motion.div>
+          </TiltCard>
         ))}
       </div>
     </section>

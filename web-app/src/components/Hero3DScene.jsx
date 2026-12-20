@@ -71,6 +71,14 @@ export const Hero3DScene = () => {
       };
     });
 
+    // Signal packets flowing along outer 3D edges
+    const pulses = Array.from({ length: 10 }, (_, i) => ({
+      edgeIdx: (i * 3) % outer.edges.length,
+      progress: (i * 0.17) % 1,
+      speed: 0.007 + (i % 3) * 0.0025,
+      color: NODE_COLORS[i % 3],
+    }));
+
     let width = 360;
     let height = 320;
     const resize = () => {
@@ -139,14 +147,25 @@ export const Hero3DScene = () => {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
-      // Subtle orbital ring
+      // Dual subtle 3D orbital rings
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(mouseX * 0.2 - 0.25);
+      ctx.rotate(mouseX * 0.2 - 0.25 + Math.sin(t * 0.005) * 0.08);
       ctx.scale(1, 0.36);
       ctx.beginPath();
       ctx.arc(0, 0, 152, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(76, 215, 246, 0.16)';
+      ctx.strokeStyle = 'rgba(76, 215, 246, 0.18)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-mouseY * 0.18 + 0.55 - Math.cos(t * 0.004) * 0.08);
+      ctx.scale(1, 0.32);
+      ctx.beginPath();
+      ctx.arc(0, 0, 138, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(221, 183, 255, 0.15)';
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.restore();
@@ -201,6 +220,25 @@ export const Hero3DScene = () => {
         const p = project(rotatePoint(rawPt, mouseY * 0.25, mouseX * 0.25), cx, cy);
         nodes.push({ ...p, r: 2.1 * p.scale, color: o.color, glow: false });
       });
+
+      // Draw animated 3D signal packets traveling along mesh edges
+      for (const pulse of pulses) {
+        if (!prefersReduced) {
+          pulse.progress += pulse.speed;
+          if (pulse.progress >= 1) {
+            pulse.progress = 0;
+            pulse.edgeIdx = (pulse.edgeIdx + 5) % outer.edges.length;
+          }
+        }
+        const [a, b] = outer.edges[pulse.edgeIdx];
+        const p1 = outerProj[a];
+        const p2 = outerProj[b];
+        const px = p1.x + (p2.x - p1.x) * pulse.progress;
+        const py = p1.y + (p2.y - p1.y) * pulse.progress;
+        const pz = p1.z + (p2.z - p1.z) * pulse.progress;
+        const pScale = (p1.scale + p2.scale) / 2;
+        nodes.push({ x: px, y: py, z: pz, scale: pScale, r: 2.6 * pScale, color: pulse.color, glow: true });
+      }
 
       nodes.sort((a, b) => b.z - a.z);
 

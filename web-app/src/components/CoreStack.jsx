@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { BrainCircuit, TerminalSquare, Zap, Plug, Server, Palette, Wrench } from 'lucide-react';
 import { useLanguage } from '../context/language';
+import TiltCard from './TiltCard';
 
 const CoreStack = ({ stack }) => {
   const { lang, t } = useLanguage();
@@ -72,24 +73,25 @@ const CoreStack = ({ stack }) => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.06 }}
-              className={`glass-panel p-6 ${getBorderClass(catEn)}`}
             >
-              <div className="flex items-center gap-3 mb-6">
-                <span className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${getIconWrapClass(catEn)}`}>
-                  {renderIcon(catEn)}
-                </span>
-                <h4 className="text-xl font-bold text-on-surface">{catName}</h4>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {item.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className={`font-mono text-xs px-3 py-1.5 rounded-lg border ${getBadgeClass(catEn)} transition-all hover:scale-105`}
-                  >
-                    {tool}
+              <TiltCard maxTilt={5} className={`glass-panel p-6 h-full ${getBorderClass(catEn)}`}>
+                <div className="flex items-center gap-3 mb-6">
+                  <span className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${getIconWrapClass(catEn)}`}>
+                    {renderIcon(catEn)}
                   </span>
-                ))}
-              </div>
+                  <h4 className="text-xl font-bold text-on-surface">{catName}</h4>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {item.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className={`font-mono text-xs px-3 py-1.5 rounded-lg border ${getBadgeClass(catEn)} transition-all hover:scale-105`}
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </TiltCard>
             </motion.div>
           );
         })}

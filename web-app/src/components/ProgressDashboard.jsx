@@ -54,28 +54,40 @@ const ProgressDashboard = ({ progress, earnedXp = 0, totalXp = 0, onExport }) =>
           </div>
         </div>
 
-        <div className="relative w-64 h-64 flex items-center justify-center">
-          <svg className="w-full h-full transform -rotate-90">
-            <circle className="text-surface-container-highest" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" strokeWidth="8"></circle>
-            <motion.circle
-              initial={{ strokeDashoffset: 691 }}
-              animate={{ strokeDashoffset: 691 - (691 * progress) / 100 }}
-              transition={{ duration: 1.5, ease: 'easeOut' }}
-              className="text-primary drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]"
-              cx="128"
-              cy="128"
-              fill="transparent"
-              r="110"
-              stroke="currentColor"
-              strokeDasharray="691"
-              strokeWidth="8"
-              strokeLinecap="round"
-            ></motion.circle>
-          </svg>
-          <div className="absolute flex flex-col items-center">
-            <span className="text-4xl text-on-surface font-bold font-space-grotesk">{progress}%</span>
-            <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">{t('overallCompletion')}</span>
-          </div>
+        <div className="relative w-64 h-64 flex items-center justify-center group [perspective:900px]">
+          <motion.div
+            animate={{ rotateZ: 360 }}
+            transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+            className="pointer-events-none absolute inset-1 rounded-full border border-dashed border-secondary/20"
+            style={{ transform: 'rotateX(62deg)' }}
+          />
+          <motion.div
+            whileHover={{ rotateX: 8, rotateY: -8, scale: 1.03 }}
+            transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+            className="relative w-full h-full flex items-center justify-center"
+          >
+            <svg className="w-full h-full transform -rotate-90">
+              <circle className="text-surface-container-highest" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" strokeWidth="8"></circle>
+              <motion.circle
+                initial={{ strokeDashoffset: 691 }}
+                animate={{ strokeDashoffset: 691 - (691 * progress) / 100 }}
+                transition={{ duration: 1.5, ease: 'easeOut' }}
+                className="text-primary drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]"
+                cx="128"
+                cy="128"
+                fill="transparent"
+                r="110"
+                stroke="currentColor"
+                strokeDasharray="691"
+                strokeWidth="8"
+                strokeLinecap="round"
+              ></motion.circle>
+            </svg>
+            <div className="absolute flex flex-col items-center">
+              <span className="text-4xl text-on-surface font-bold font-space-grotesk">{progress}%</span>
+              <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">{t('overallCompletion')}</span>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

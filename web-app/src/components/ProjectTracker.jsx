@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Crown, Mic } from 'lucide-react';
 import { useLanguage } from '../context/language';
+import TiltCard from './TiltCard';
 
 const ProjectTracker = ({ projects, onToggle }) => {
   const { lang, t } = useLanguage();
@@ -45,9 +46,12 @@ const ProjectTracker = ({ projects, onToggle }) => {
             key={project.id}
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: index * 0.1 }}
-            className={`glass-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 ${getBorderColor(index)}`}
+            transition={{ delay: index * 0.06 }}
           >
+            <TiltCard
+              maxTilt={2.5}
+              className={`glass-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 ${getBorderColor(index)}`}
+            >
             <div className="flex items-start sm:items-center gap-4 sm:gap-6">
               <div className={`w-12 h-12 shrink-0 rounded flex items-center justify-center font-bold font-space-grotesk ${getBadgeColor(index)} border`}>
                 0{index + 1}
@@ -115,6 +119,7 @@ const ProjectTracker = ({ projects, onToggle }) => {
                 )}
               </button>
             </div>
+            </TiltCard>
           </motion.div>
         ))}
       </div>
