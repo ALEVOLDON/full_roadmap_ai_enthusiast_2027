@@ -1,11 +1,11 @@
-# 🚀 Дорожная карта ИИ 2026 — От нуля до разработчика
+# 🚀 Дорожная карта ИИ 2026–2027 — От нуля до разработчика (2027 Edition)
 
 ![Обложка Дорожной карты ИИ 2026](assets/cover.jpg)
 
 🇷🇺 [Русская версия](README.ru.md) | 🇺🇸 [English version](README.md)
 
 🔥 **Хватит тратить время на бесполезные курсы по ИИ.**  
-Эта дорожная карта шаг за шагом показывает, как создавать реальные ИИ-продукты в 2026 году.
+Эта дорожная карта шаг за шагом показывает, как создавать реальные ИИ-продукты в 2026–2027 году.
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### Шаг 1: ИИ-грамотность
 - **База LLM:** Как работают токены, контекстные окна и температура.
-- **Промпт-инжиниринг и системные промпты:** Понимание рассуждающих моделей (системные промпты, управление Extended Thinking, контекстное промптирование).
+- **Context Engineering и Agent Skills:** Управление рассуждающими моделями (Thinking Budget, модульные навыки `SKILL.md`, Structured Outputs, tool calling).
 - **Инструменты:** ChatGPT (GPT-6 / GPT-6 Luna), Claude (Claude Sonnet 5.5, Artifacts / Claude Code CLI), Gemini (Gemini 3.6 Flash / Gemini 4 / Google AI Studio), v0.dev.
 
 ### 🧪 ПРОЕКТ №1: "Умная фабрика контента"
@@ -44,7 +44,7 @@
 
 ### Шаг 1: API и фреймворки
 - **Бэкенд:** Python (FastAPI) или Node.js.
-- **ИИ-фреймворки и протоколы:** PydanticAI, LangGraph, OpenAI SDK, **Model Context Protocol (MCP)**.
+- **ИИ-фреймворки и протоколы:** PydanticAI, LangGraph, OpenAI SDK, **Model Context Protocol (MCP 2026-07: локальный `stdio` и удалённый Streamable HTTP)**.
 - **RAG и векторный поиск:** Векторные базы данных (Pinecone/Qdrant), pgvector (Supabase), гибридный поиск.
 
 ### 🧪 ПРОЕКТ №2: "Telegram-бот 'Второй мозг' + MCP-сервер"
@@ -61,8 +61,10 @@
 
 ### Шаг 1: Архитектура SaaS
 - **Интеграция UI и ИИ:** Next.js 16 + Tailwind v4 + v0.dev + **Vercel AI SDK 7**.
-- **Оптимизация и маршрутизация:** Быстрая маршрутизация (Semantic Routing) и кэширование промптов для оптимизации затрат на API.
-- **Платежи и авторизация:** Stripe + Clerk.
+- **Оптимизация и маршрутизация:** Semantic Routing, provider prompt caching и векторный кэш для защиты маржинальности SaaS.
+- **Evals, Observability и Agentic Security:** Golden datasets, LLM-as-a-Judge, трассировка OpenTelemetry/Langfuse, песочницы (Docker/E2B) и Human-in-the-Loop подтверждения.
+- **Платежи и авторизация:** Stripe Webhooks + Clerk / учёт токенов.
+- 📚 **Уроки Трека №3:** [`lessons/03-monetization/`](lessons/03-monetization/)
 
 ### 🧪 ПРОЕКТ №3: "Микро-SaaS для бизнеса"
 **Почему это важно:** 👉 Это ваш первый работающий B2B-продукт в облаке.
@@ -83,7 +85,14 @@
 **Описание задачи:** Полноценный агент разработки в изолированной песочнице: 6 инструментов (`list_dir`, `read_file`, `write_file`, `run_command`, `git_action`, `run_tests`), защита от Path Traversal, самокоррекция при падении тестов и сохранение сессии в `execution_trace.json`.
 *Критерий успеха: Агент инициализирует Git, создает код с тестами, отлавливает падение тестов, самостоятельно устраняет дефект, подтверждает прохождение тестов и делает Git-коммит.*
 
-📁 **Стартовый шаблон:** [`projects/05-autonomous-agent-cli/`](projects/05-autonomous-agent-cli/)
+📁 **Стартовый шаблон:** [`projects/05-autonomous-agent-cli/`](projects/05-autonomous-agent-cli/) *(включает авто-оценку [`eval_runner.py`](projects/05-autonomous-agent-cli/eval_runner.py))*
+
+### 🎙️ БОНУС-ПРОЕКТ №6: "Realtime мультимодальный Voice & Vision агент"
+**Почему это важно:** 👉 В 2027 году продакшен-агенты выходят за рамки текста в голосовые и визуальные копайлоты с обязательным Human-in-the-Loop (HITL) контролем опасных действий.
+**Описание задачи:** Мультимодальный операционный агент, обрабатывающий голос и экран, вызывающий безопасные read-only инструменты и блокирующий деструктивные действия (`deploy_release`, `send_invoice`) до подтверждения человеком.
+*Критерий успеха: Read-only инструменты выполняются автоматически, а high-impact действия останавливаются на HITL-шлюзе.*
+
+📁 **Стартовый шаблон:** [`projects/06-realtime-multimodal-agent/`](projects/06-realtime-multimodal-agent/)
 
 ---
 
@@ -115,7 +124,7 @@
 
 ---
 
-## 🔥 ОСНОВНОЙ СТЕК 2026 (АКТУАЛИЗАЦИЯ: ДЕКАБРЬ 2026)
+## 🔥 ОСНОВНОЙ СТЕК 2027 EDITION (АКТУАЛИЗАЦИЯ: ДЕКАБРЬ 2026)
 - **Frontier Reasoning:** OpenAI GPT-6 / GPT-6.3, Anthropic Claude Sonnet 5.5 / Opus 5.5, Google Gemini 4 / 3.8 Flash, DeepSeek-V4.1-Flash.
 - **Fast & Throughput:** Gemini 3.6 Flash, GPT-6 Luna, Llama 4 (Scout / Maverick), Qwen4.
 - **Терминальные агенты:** Claude Code CLI, Cursor Agent, Antigravity, OpenHands.

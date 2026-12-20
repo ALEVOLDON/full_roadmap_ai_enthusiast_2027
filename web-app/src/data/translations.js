@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     // Header & Navigation
-    title: "AI Enthusiast Roadmap 2026",
+    title: "AI Enthusiast Roadmap 2027",
     pathways: "Pathways",
     stack: "Stack",
     projects: "Projects",
@@ -16,7 +16,7 @@ export const translations = {
     // Hero & Pathways
     forgeYour: "Forge Your",
     intelligence: "Intelligence.",
-    heroSubtitle: "Navigate the complexities of the 2026 AI landscape with a precision-engineered curriculum designed for creators, not just consumers.",
+    heroSubtitle: "Navigate the 2026–2027 AI engineering landscape with a hands-on curriculum built for creators: Context Engineering, MCP, Evals, and Autonomous Agents.",
     active: "Active",
     studyMaterial: "Study material",
     level: "Level",
@@ -30,7 +30,7 @@ export const translations = {
     exportProgress: "Export Progress",
 
     // Core Stack
-    coreStackTitle: "The 2026 Core Stack",
+    coreStackTitle: "The 2027 Core Stack",
     coreStackSubtitle: "The tools, frameworks, and models defining the current frontier.",
 
     // Project Tracker
@@ -40,7 +40,7 @@ export const translations = {
     studyProjectMaterial: "Study project materials",
 
     // Mastery Timeline
-    masteryRoadmap: "2026 Mastery Roadmap",
+    masteryRoadmap: "2027 Mastery Roadmap",
     timeline: "Timeline",
 
     // FAQ
@@ -55,13 +55,13 @@ export const translations = {
 
     // Footer
     footerSubtitle: "Build > Learn",
-    rightsReserved: "© 2026 Synthetic Horizon. No rights reserved. Just code.",
+    rightsReserved: "© 2026–2027 Synthetic Horizon. No rights reserved. Just code.",
 
     // New Interactive Features
     searchPlaceholder: "Search models, tools, MCP, RAG...",
     shareProgress: "Share Progress",
     resetProgress: "Reset Progress",
-    cheatSheet: "Cheat Sheet 2026",
+    cheatSheet: "Cheat Sheet 2027",
     copyMarkdown: "Copy Markdown Card",
     exportJson: "Export JSON",
     importJson: "Import JSON",
@@ -69,7 +69,7 @@ export const translations = {
   },
   ru: {
     // Header & Navigation
-    title: "Дорожная карта ИИ 2026",
+    title: "Дорожная карта ИИ 2027",
     pathways: "Треки",
     stack: "Стек",
     projects: "Проекты",
@@ -84,7 +84,7 @@ export const translations = {
     // Hero & Pathways
     forgeYour: "Создайте свой",
     intelligence: "Интеллект.",
-    heroSubtitle: "Ориентируйтесь в сложностях ИИ-ландшафта 2026 года с помощью точно разработанной программы обучения, созданной для создателей, а не просто потребителей.",
+    heroSubtitle: "Освойте ИИ-инженерию 2026–2027 через практику: Context Engineering, MCP, Evals, безопасность агентов и монетизация.",
     active: "Активен",
     studyMaterial: "Изучить материал",
     level: "Уровень",
@@ -98,7 +98,7 @@ export const translations = {
     exportProgress: "Экспорт прогресса",
 
     // Core Stack
-    coreStackTitle: "Основной стек 2026",
+    coreStackTitle: "Основной стек 2027",
     coreStackSubtitle: "Инструменты, фреймворки и модели, определяющие современные рубежи.",
 
     // Project Tracker
@@ -108,7 +108,7 @@ export const translations = {
     studyProjectMaterial: "Изучить проектные материалы",
 
     // Mastery Timeline
-    masteryRoadmap: "Дорожная карта мастерства 2026",
+    masteryRoadmap: "Дорожная карта мастерства 2027",
     timeline: "Хронология",
 
     // FAQ
@@ -123,13 +123,13 @@ export const translations = {
 
     // Footer
     footerSubtitle: "Сначала собирайте, потом изучайте",
-    rightsReserved: "© 2026 Synthetic Horizon. Права не защищены. Только код.",
+    rightsReserved: "© 2026–2027 Synthetic Horizon. Права не защищены. Только код.",
 
     // New Interactive Features
     searchPlaceholder: "Поиск моделей, инструментов, MCP, RAG...",
     shareProgress: "Поделиться прогрессом",
     resetProgress: "Сбросить прогресс",
-    cheatSheet: "Шпаргалка 2026",
+    cheatSheet: "Шпаргалка 2027",
     copyMarkdown: "Скопировать карточку",
     exportJson: "Экспорт JSON",
     importJson: "Импорт JSON",

@@ -1,11 +1,11 @@
-# 🚀 AI Roadmap 2026 — From Zero to Builder
+# 🚀 AI Roadmap 2026–2027 — From Zero to Builder (2027 Edition)
 
 ![AI Roadmap 2026 Cover](assets/cover.jpg)
 
 🇷🇺 [Русская версия](README.ru.md) | 🇺🇸 [English version](README.md)
 
 🔥 **Stop wasting time on useless AI courses.**  
-This roadmap shows how to build real AI products in 2026 — step by step.
+This roadmap shows how to build real AI products in 2026–2027 — step by step.
 
 ---
 
@@ -27,7 +27,7 @@ Don't know where to begin? Eliminate analysis paralysis:
 
 ### Step 1: AI Literacy
 - **LLM Basics:** How tokens, context windows, and temperature work.
-- **Prompt Engineering & System Prompting:** Understanding reasoning models (system prompts, managing Extended Thinking, contextual prompting).
+- **Context Engineering & Agent Skills:** Understanding reasoning models (Thinking Budget, modular `SKILL.md` skills, Structured Outputs, tool calling).
 - **Tools:** ChatGPT (GPT-6 / GPT-6 Luna), Claude (Claude Sonnet 5.5, Artifacts / Claude Code CLI), Gemini (Gemini 3.6 Flash / Gemini 4 / Google AI Studio), v0.dev.
 
 ### 🧪 PROJECT #1: "Smart Content Factory"
@@ -44,7 +44,7 @@ Don't know where to begin? Eliminate analysis paralysis:
 
 ### Step 1: API & Frameworks
 - **Backend:** Python (FastAPI) or Node.js.
-- **AI Frameworks & Protocols:** PydanticAI, LangGraph, OpenAI SDK, **Model Context Protocol (MCP)**.
+- **AI Frameworks & Protocols:** PydanticAI, LangGraph, OpenAI SDK, **Model Context Protocol (MCP 2026-07: local `stdio` & remote Streamable HTTP)**.
 - **RAG & Vector Search:** Vector Databases (Pinecone/Qdrant), pgvector (Supabase), hybrid search.
 
 ### 🧪 PROJECT #2: "Second Brain Telegram Bot + MCP Server"
@@ -61,8 +61,10 @@ Don't know where to begin? Eliminate analysis paralysis:
 
 ### Step 1: SaaS Architecture
 - **UI & AI Integration:** Next.js 16 + Tailwind v4 + v0.dev + **Vercel AI SDK 7**.
-- **Optimization & Routing:** Outperforming routing (Semantic Routing) and prompt caching to optimize API costs.
-- **Payments & Auth:** Stripe + Clerk.
+- **Optimization & Routing:** Semantic Routing, provider prompt caching, and backend vector cache to protect SaaS margins.
+- **Evals, Observability & Agentic Security:** Golden datasets, LLM-as-a-Judge, OpenTelemetry/Langfuse tracing, sandboxed execution (Docker/E2B), and Human-in-the-Loop approval gates.
+- **Payments & Auth:** Stripe Webhooks + Clerk / SQLite token metering.
+- 📚 **Track 3 Lessons:** [`lessons/03-monetization/`](lessons/03-monetization/)
 
 ### 🧪 PROJECT #3: "Micro-SaaS for Business"
 **Why it matters:** 👉 This is your first working business in the cloud.
@@ -83,7 +85,14 @@ Don't know where to begin? Eliminate analysis paralysis:
 **Task description:** A complete engineering agent inside a sandboxed workspace: 6 tools (`list_dir`, `read_file`, `write_file`, `run_command`, `git_action`, `run_tests`), anti-path-traversal protection, self-correction on test failures, and session persistence to `execution_trace.json`.
 *Success criteria: The agent initializes Git, writes module code with unit tests, diagnoses failure tracebacks, applies self-correcting patches, verifies 100% test pass, and commits to Git.*
 
-📁 **Starter template:** [`projects/05-autonomous-agent-cli/`](projects/05-autonomous-agent-cli/)
+📁 **Starter template:** [`projects/05-autonomous-agent-cli/`](projects/05-autonomous-agent-cli/) *(includes automated [`eval_runner.py`](projects/05-autonomous-agent-cli/eval_runner.py))*
+
+### 🎙️ BONUS PROJECT #6: "Realtime Multimodal Voice & Vision Agent"
+**Why it matters:** 👉 In 2027, production agents go beyond text into real-time voice/vision copilots guarded by Human-in-the-Loop (HITL) approval policies.
+**Task description:** A multimodal operations copilot handling voice/screen inputs, safe read-only telemetry tools, and HITL approval gates for high-impact actions (`deploy_release`, `send_invoice`).
+*Success criteria: Safe read-only tools execute automatically while destructive actions pause for explicit human approval.*
+
+📁 **Starter template:** [`projects/06-realtime-multimodal-agent/`](projects/06-realtime-multimodal-agent/)
 
 ---
 
@@ -115,7 +124,7 @@ Each of the 5 starter projects is designed with a dual-tier execution architectu
 
 ---
 
-## 🔥 CORE STACK 2026 (VERIFIED: DECEMBER 2026)
+## 🔥 CORE STACK 2027 EDITION (VERIFIED: DECEMBER 2026)
 - **Frontier Reasoning:** OpenAI GPT-6 / GPT-6.3, Anthropic Claude Sonnet 5.5 / Opus 5.5, Google Gemini 4 / 3.8 Flash, DeepSeek-V4.1-Flash.
 - **Fast & High-Throughput:** Gemini 3.6 Flash, GPT-6 Luna, Llama 4 (Scout / Maverick), Qwen4.
 - **Autonomous CLI Agents:** Claude Code CLI, Cursor Agent, Antigravity, OpenHands.

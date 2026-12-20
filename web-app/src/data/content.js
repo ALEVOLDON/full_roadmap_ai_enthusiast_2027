@@ -261,21 +261,103 @@ if __name__ == "__main__":
     steps: [
       {
         id: 'm1',
-        label: { en: 'Micro-SaaS Launch', ru: 'Запуск микро-SaaS' },
+        label: { en: 'LLM Economics & Semantic Cache', ru: 'Экономика LLM и семантический кэш' },
         completed: false,
-        url: 'https://nextjs.org/docs',
+        url: `${REPO_BASE}/tree/main/lessons/03-monetization/01_llm_economics_semantic_cache.md`,
+        lesson: {
+          title: { en: 'LLM Unit Economics, Routing & Semantic Cache', ru: 'Экономика LLM, маршрутизация и семантический кэш' },
+          why: {
+            en: 'Healthy SaaS margins depend on routing 80% of traffic to fast models (gpt-6-luna / gemini-3.6-flash), provider prompt caching, and backend semantic caching.',
+            ru: 'Маржинальность SaaS держится на маршрутизации 80% трафика на быстрые модели (gpt-6-luna / gemini-3.6-flash), provider prompt caching и векторном кэше.',
+          },
+          concept: {
+            en: 'If a new prompt matches a cached embedding with cosine >= 0.90, serve it in <5ms for $0.00 instead of calling a frontier API.',
+            ru: 'Если новый запрос совпадает с кэшированным по косинусному сходству >= 0.90, ответ отдаётся за <5 мс и $0.00 без вызова API.',
+          },
+          exercise: {
+            en: 'Start Project #3 (`uvicorn app.main:app --reload`) and send two semantically similar NDA requests to trigger `cached: true`.',
+            ru: 'Запустите Проект №3 (`uvicorn app.main:app --reload`) и отправьте два похожих NDA-запроса, чтобы получить `cached: true`.',
+          },
+          snippet: `def pick_model(complexity: str) -> str:
+    return "claude-sonnet-5-5" if complexity == "high" else "gpt-6-luna"`,
+          checklist: [
+            { en: 'Understand Provider Prompt Caching vs. Backend Semantic Vector Cache', ru: 'Понимаю разницу между Prompt Caching и Semantic Vector Cache' },
+            { en: 'Observed a semantic cache hit in Project #3', ru: 'Проверил попадание в семантический кэш в Проекте №3' },
+            { en: 'Calculated per-request unit economics vs. SaaS pricing', ru: 'Посчитал юнит-экономику генерации vs цену подписки' },
+          ],
+          nextStep: {
+            en: 'Proceed to Step 02: Evals, Observability & Agentic Security.',
+            ru: 'Переходите к Шагу 02: Evals, Observability и безопасность агентов.',
+          },
+        },
       },
       {
         id: 'm2',
-        label: { en: 'Semantic Routing', ru: 'Семантическая маршрутизация' },
+        label: { en: 'Evals, Observability & Security', ru: 'Evals, Observability и безопасность' },
         completed: false,
-        url: 'https://sdk.vercel.ai/docs/introduction',
+        url: `${REPO_BASE}/tree/main/lessons/03-monetization/02_evals_observability_guardrails.md`,
+        lesson: {
+          title: { en: 'Agent Evals, Tracing & Guardrails', ru: 'Оценка качества (Evals), трассировка и безопасность' },
+          why: {
+            en: 'Without automated evals, golden datasets, and security guardrails, prompt or model updates silently break production agents.',
+            ru: 'Без авто-оценки (Evals), golden datasets и защитных ограничений любое обновление промпта или модели может незаметно сломать продакшен.',
+          },
+          concept: {
+            en: 'Combine deterministic checks (pytest, JSON schema, cost limits) with LLM-as-a-Judge rubrics, OpenTelemetry traces, and Human-in-the-Loop approval gates.',
+            ru: 'Сочетайте детерминированные проверки (pytest, JSON-схема, лимит бюджета) с LLM-as-a-Judge, трассировкой OpenTelemetry и Human-in-the-Loop подтверждениями.',
+          },
+          exercise: {
+            en: 'Run Project #5 (`python agent.py --demo`) followed by `python eval_runner.py` to score the execution trace.',
+            ru: 'Запустите Проект №5 (`python agent.py --demo`), а затем `python eval_runner.py` для автоматической оценки трассировки.',
+          },
+          snippet: `cd projects/05-autonomous-agent-cli
+python agent.py --demo
+python eval_runner.py`,
+          checklist: [
+            { en: 'Generated workspace/execution_trace.json via agent.py --demo', ru: 'Сгенерировал workspace/execution_trace.json через agent.py --demo' },
+            { en: 'Achieved 100% pass score in eval_runner.py', ru: 'Получил 100% в eval_runner.py' },
+            { en: 'Identified high-impact tools requiring HITL approval', ru: 'Определил опасные инструменты, требующие HITL-подтверждения' },
+          ],
+          nextStep: {
+            en: 'Proceed to Step 03: Production Billing & Stripe Webhooks.',
+            ru: 'Переходите к Шагу 03: Production-деплой и Stripe-биллинг.',
+          },
+        },
       },
       {
         id: 'm3',
-        label: { en: 'Payments & Auth', ru: 'Платежи и авторизация' },
+        label: { en: 'Production Billing & Deploy', ru: 'Биллинг Stripe и деплой' },
         completed: false,
-        url: 'https://stripe.com/docs',
+        url: `${REPO_BASE}/tree/main/lessons/03-monetization/03_production_billing_deploy.md`,
+        lesson: {
+          title: { en: 'Stripe Webhooks, Auth & Production Deploy', ru: 'Stripe Webhooks, авторизация и деплой' },
+          why: {
+            en: 'Real AI businesses require per-user token metering, rate limits, and cryptographically verified Stripe webhooks before unlocking paid tiers.',
+            ru: 'Коммерческий ИИ-сервис требует учёта токенов на пользователя, rate limiting и криптографически проверенных вебхуков Stripe.',
+          },
+          concept: {
+            en: 'Never trust frontend redirects (?paid=true). Verify `Stripe-Signature` on `checkout.session.completed` and pair with Next.js 16 + Vercel AI SDK 7.',
+            ru: 'Никогда не доверяйте редиректу (?paid=true). Проверяйте `Stripe-Signature` в вебхуке `checkout.session.completed` и используйте Next.js 16 + Vercel AI SDK 7.',
+          },
+          exercise: {
+            en: 'Inspect Stripe webhook verification and `/api/stats` metering in `projects/03-micro-saas/app/main.py`, then test Bonus Project #6.',
+            ru: 'Изучите проверку вебхуков Stripe и `/api/stats` в `projects/03-micro-saas/app/main.py`, затем протестируйте Бонус-проект №6.',
+          },
+          snippet: `event = stripe.Webhook.construct_event(
+    payload=raw_body,
+    sig_header=stripe_signature,
+    secret=STRIPE_WEBHOOK_SECRET,
+)`,
+          checklist: [
+            { en: 'Understand signed Stripe webhook verification', ru: 'Понимаю проверку подписи Stripe Webhook' },
+            { en: 'Reviewed token metering and quota stats in Project #3', ru: 'Проверил учёт токенов и квот в Проекте №3' },
+            { en: 'Tested Bonus Project #6: python agent_live.py --demo', ru: 'Протестировал Бонус-проект №6: python agent_live.py --demo' },
+          ],
+          nextStep: {
+            en: 'Congratulations! You completed all 3 tracks of the 2027 AI Roadmap!',
+            ru: 'Поздравляем! Вы прошли все 3 трека Дорожной карты ИИ 2027!',
+          },
+        },
       },
     ],
   },
@@ -355,41 +437,52 @@ export const initialProjects = [
   },
   {
     id: 5,
-    title: { en: '👑 Flagship: Autonomous Coding Agent', ru: '👑 Флагман: Автономный Coding-агент' },
+    title: { en: '👑 Flagship: Autonomous Coding Agent + Evals', ru: '👑 Флагман: Автономный Coding-агент + Evals' },
     description: {
-      en: 'Flagship CLI coding agent with 6 tools (Git, Pytest, Path Sandbox), test-driven self-correction, and session trace. [Live API + Sandbox Demo]',
-      ru: 'Флагманский CLI-агент разработки с 6 инструментами (Git, Pytest, Sandbox), автокоррекцией по тестам и трассировкой. [Live API + Офлайн-демо]',
+      en: 'Flagship CLI coding agent with 6 tools (Git, Pytest, Path Sandbox), test-driven self-correction, session trace, and automated eval_runner.py. [Live API + Sandbox Demo]',
+      ru: 'Флагманский CLI-агент разработки с 6 инструментами (Git, Pytest, Sandbox), автокоррекцией по тестам, трассировкой и авто-оценкой eval_runner.py. [Live API + Офлайн-демо]',
     },
     xp: 2500,
     completed: false,
     url: `${REPO_BASE}/tree/main/projects/05-autonomous-agent-cli`,
+  },
+  {
+    id: 6,
+    title: { en: '🎙️ Bonus: Realtime Multimodal Voice & Vision Agent', ru: '🎙️ Бонус: Realtime мультимодальный Voice & Vision агент' },
+    description: {
+      en: 'Multimodal voice & screen-frame copilot with read-only telemetry tools and Human-in-the-Loop (HITL) approval gates for high-impact actions. [Live Gemini + Sandbox Demo]',
+      ru: 'Мультимодальный голосовой и визуальный копайлот с безопасными read-only инструментами и Human-in-the-Loop (HITL) подтверждением опасных действий. [Live Gemini + Офлайн-демо]',
+    },
+    xp: 2000,
+    completed: false,
+    url: `${REPO_BASE}/tree/main/projects/06-realtime-multimodal-agent`,
   },
 ];
 
 export const timelineStages = [
   {
     id: 'q1',
-    title: { en: 'Q1: Reasoning & Agents', ru: 'Q1: Рассуждения и Агенты' },
+    title: { en: 'Q1 2027: Context Engineering & MCP', ru: 'Q1 2027: Context Engineering и MCP' },
     description: {
-      en: 'Master OpenAI GPT-6, Claude Sonnet 5.5 reasoning patterns, FastMCP, and autonomous tool-use loops.',
-      ru: 'Освойте паттерны рассуждения OpenAI GPT-6, Claude Sonnet 5.5, FastMCP и автономные циклы работы с инструментами.',
+      en: 'Master Context Engineering, modular Agent Skills (SKILL.md), GPT-6 / Claude 5.5 / Gemini 4 reasoning budgets, and Remote MCP (Streamable HTTP).',
+      ru: 'Освойте Context Engineering, модульные навыки (SKILL.md), бюджеты рассуждения GPT-6 / Claude 5.5 / Gemini 4 и удалённый MCP (Streamable HTTP).',
     },
     color: 'primary',
     active: true,
     tasks: [
       {
         id: 'q1-1',
-        label: { en: 'Study reasoning models (OpenAI GPT-6, Claude Sonnet 5.5, Gemini 4)', ru: 'Изучить рассуждающие модели (OpenAI GPT-6, Claude Sonnet 5.5, Gemini 4)' },
+        label: { en: 'Master Context Engineering & Agent Skills', ru: 'Освоить Context Engineering и Agent Skills' },
         completed: false,
       },
       {
         id: 'q1-2',
-        label: { en: 'Understand System 1 vs System 2 thinking', ru: 'Понять разницу System 1 vs System 2' },
+        label: { en: 'Understand System 1 vs System 2 thinking budgets', ru: 'Понять бюджеты мышления System 1 vs System 2' },
         completed: false,
       },
       {
         id: 'q1-3',
-        label: { en: 'Build first MCP tool-use loop', ru: 'Собрать первый цикл MCP + инструменты' },
+        label: { en: 'Build local & Streamable HTTP MCP server', ru: 'Собрать локальный и Streamable HTTP MCP-сервер' },
         completed: false,
         url: 'https://modelcontextprotocol.io',
       },
@@ -397,38 +490,38 @@ export const timelineStages = [
   },
   {
     id: 'q2',
-    title: { en: 'Q2: Local AI & NPU', ru: 'Q2: Локальный ИИ и NPU' },
+    title: { en: 'Q2 2027: Evals, Observability & Security', ru: 'Q2 2027: Evals, Observability и безопасность' },
     description: {
-      en: 'Run Llama 4 and Phi-4 on edge NPU hardware. Set up local MCP servers and offline RAG with Ollama and Exo.',
-      ru: 'Запустите Llama 4 и Phi-4 на edge NPU. Настройте локальные MCP-серверы и офлайн RAG через Ollama и Exo.',
+      en: 'Build automated eval pipelines (golden datasets, LLM-as-a-Judge), OpenTelemetry tracing, sandboxed execution, and HITL approval gates.',
+      ru: 'Постройте авто-оценку (golden datasets, LLM-as-a-Judge), трассировку OpenTelemetry, песочницы и HITL-подтверждения.',
     },
     color: 'secondary',
     active: true,
     tasks: [
       {
         id: 'q2-1',
-        label: { en: 'Install Ollama + OpenWebUI', ru: 'Установить Ollama + OpenWebUI' },
+        label: { en: 'Run automated trace evals (eval_runner.py)', ru: 'Запустить авто-оценку трассировки (eval_runner.py)' },
         completed: false,
-        url: 'https://ollama.com',
       },
       {
         id: 'q2-2',
-        label: { en: 'Set up personal RAG pipeline', ru: 'Настроить персональный RAG-конвейер' },
+        label: { en: 'Add indirect prompt-injection & path guardrails', ru: 'Внедрить защиту от indirect prompt injection' },
         completed: false,
       },
       {
         id: 'q2-3',
-        label: { en: 'Quantize SLMs for local inference', ru: 'Квантовать SLM для локального инференса' },
+        label: { en: 'Run local Llama 4 / DeepSeek-V4.1 with Ollama', ru: 'Запустить локальные Llama 4 / DeepSeek-V4.1 через Ollama' },
         completed: false,
+        url: 'https://ollama.com',
       },
     ],
   },
   {
     id: 'q3',
-    title: { en: 'Q3: AI-Native Engineering', ru: 'Q3: AI-Native разработка' },
+    title: { en: 'Q3 2027: Multi-Agent & Coding Agents', ru: 'Q3 2027: Мультиагенты и Coding-агенты' },
     description: {
-      en: 'Deep agentic workflows with PydanticAI, LangGraph, and Vercel AI SDK. Ship production code with Claude Code.',
-      ru: 'Глубокие агентные воркфлоу на PydanticAI, LangGraph и Vercel AI SDK. Продакшен-код с Claude Code.',
+      en: 'Deep agentic workflows with PydanticAI, LangGraph, and Vercel AI SDK 7. Ship production code with Claude Code & Antigravity.',
+      ru: 'Глубокие агентные воркфлоу на PydanticAI, LangGraph и Vercel AI SDK 7. Продакшен-код с Claude Code и Antigravity.',
     },
     color: 'tertiary',
     active: true,
@@ -436,28 +529,28 @@ export const timelineStages = [
     tasks: [
       {
         id: 'q3-1',
-        label: { en: 'Master agentic coding tools', ru: 'Освоить агентные инструменты кодинга' },
+        label: { en: 'Master autonomous CLI coding agents', ru: 'Освоить автономных CLI-агентов кодинга' },
         completed: false,
       },
       {
         id: 'q3-2',
-        label: { en: 'Build multi-agent orchestration', ru: 'Собрать мультиагентную оркестрацию' },
+        label: { en: 'Build multi-agent orchestration loops', ru: 'Собрать мультиагентную оркестрацию' },
         completed: false,
         url: 'https://ai.pydantic.dev',
       },
       {
         id: 'q3-3',
-        label: { en: 'Deploy first production agent', ru: 'Задеплоить первого продакшен-агента' },
+        label: { en: 'Deploy first production agent with CI evals', ru: 'Задеплоить продакшен-агента с CI evals' },
         completed: false,
       },
     ],
   },
   {
     id: 'q4',
-    title: { en: 'Q4: Cost-Efficient Scaling', ru: 'Q4: Эффективное масштабирование' },
+    title: { en: 'Q4 2027: Multimodal Realtime & Profitable SaaS', ru: 'Q4 2027: Мультимодальность и прибыльный SaaS' },
     description: {
-      en: 'Launch multi-agent micro-SaaS with semantic routing, prompt caching, and Llama Guard safety rails.',
-      ru: 'Запустите мультиагентный микро-SaaS с семантической маршрутизацией, кэшированием промптов и Llama Guard.',
+      en: 'Launch voice/vision Realtime agents and B2B Micro-SaaS with semantic routing, prompt caching, and verified Stripe webhooks.',
+      ru: 'Запустите голосовых/визуальных Realtime-агентов и B2B Micro-SaaS с семантической маршрутизацией, кэшированием и Stripe.',
     },
     color: 'outline',
     active: true,
@@ -465,7 +558,7 @@ export const timelineStages = [
     tasks: [
       {
         id: 'q4-1',
-        label: { en: 'Launch product with monitoring', ru: 'Запустить продукт с мониторингом' },
+        label: { en: 'Build Realtime Voice & Vision agent (Project #6)', ru: 'Собрать Realtime Voice & Vision агента (Проект №6)' },
         completed: false,
       },
       {
@@ -475,7 +568,7 @@ export const timelineStages = [
       },
       {
         id: 'q4-3',
-        label: { en: 'Contribute to open source', ru: 'Внести вклад в open source' },
+        label: { en: 'Ship monetized product & contribute to OSS', ru: 'Запустить монетизацию и внести вклад в open source' },
         completed: false,
         url: REPO_BASE,
       },
