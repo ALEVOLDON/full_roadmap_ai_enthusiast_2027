@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/language';
 
-const ProgressDashboard = ({ progress, onExport }) => {
+const ProgressDashboard = ({ progress, earnedXp = 0, totalXp = 0, onExport }) => {
   const { t, lang } = useLanguage();
 
   const getProgressMessage = () => {
@@ -22,8 +22,8 @@ const ProgressDashboard = ({ progress, onExport }) => {
     }
     if (progress < 100) {
       return lang === 'ru'
-        ? 'Финальный рубеж! Вы завершаете сборку всех 5 практических проектов.'
-        : 'Final stretch! Completing production engineering across all 5 projects.';
+        ? 'Финальный рубеж! Вы завершаете сборку всех 6 практических проектов.'
+        : 'Final stretch! Completing production engineering across all 6 projects.';
     }
     return lang === 'ru'
       ? '🎉 Все этапы и практические проекты дорожной карты успешно закрыты!'
@@ -39,13 +39,19 @@ const ProgressDashboard = ({ progress, onExport }) => {
           <p className="text-lg text-on-surface-variant mb-6 max-w-md font-body-lg">
             {getProgressMessage()}
           </p>
-          <button
-            onClick={onExport}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-secondary/40 bg-secondary/10 text-secondary hover:bg-secondary/20 transition-all text-xs font-bold uppercase tracking-widest"
-          >
-            <span className="material-symbols-outlined text-sm" data-icon="download">download</span>
-            {t('exportProgress')}
-          </button>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <button
+              onClick={onExport}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-secondary/40 bg-secondary/10 text-secondary hover:bg-secondary/20 transition-all text-xs font-bold uppercase tracking-widest cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-sm" data-icon="download">download</span>
+              {t('exportProgress')}
+            </button>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-bold font-space-grotesk tracking-wider">
+              <span className="material-symbols-outlined text-sm">bolt</span>
+              {earnedXp.toLocaleString()} / {totalXp.toLocaleString()} {t('xp')}
+            </div>
+          </div>
         </div>
 
         <div className="relative w-64 h-64 flex items-center justify-center">

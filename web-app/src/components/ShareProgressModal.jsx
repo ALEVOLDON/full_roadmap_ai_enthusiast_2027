@@ -16,7 +16,7 @@ export const ShareProgressModal = ({
 
   if (!isOpen) return null;
 
-  const markdownText = `🚀 **My AI Roadmap 2026 Progress**\n` +
+  const markdownText = `🚀 **My AI Roadmap 2027 Progress**\n` +
     `Overall Completion: ${overallProgress}%\n` +
     `• Beginner Path: ${pathProgresses.beginner || 0}%\n` +
     `• Developer Path: ${pathProgresses.developer || 0}%\n` +
@@ -31,7 +31,7 @@ export const ShareProgressModal = ({
 
   const handleExportJson = () => {
     const exportState = {
-      version: "2026.1",
+      version: "2027.1",
       exportedAt: new Date().toISOString(),
       projects: JSON.parse(localStorage.getItem('ai_roadmap_2026_projects') || '[]'),
       pathsState: JSON.parse(localStorage.getItem('ai_roadmap_2026_paths_state') || '[]'),

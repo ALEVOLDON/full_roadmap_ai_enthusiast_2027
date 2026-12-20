@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '../context/language';
 
-const ROADMAP_SYSTEM_PROMPT = `You are the official AI Navigator for the "AI Roadmap 2026 — From Zero to Builder" website (https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/).
-Your role is to guide users strictly regarding this website, its 3 learning paths (Beginner, Developer, Money), 5 starter projects (01-content-factory, 02-telegram-mcp, 03-micro-saas, 04-multi-agent-orchestrator, 05-autonomous-agent-cli), the 2026 core tech stack (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6 / GPT-6 Luna, Gemini 4 / 3.6 Flash, DeepSeek-V4.1-Flash, Supabase pgvector, LangGraph, PydanticAI), and site features (Search, Quiz, Cheat Sheet 2026, Achievements, Progress Exporter).
+const ROADMAP_SYSTEM_PROMPT = `You are the official AI Navigator for the "AI Roadmap 2027 — From Zero to Builder" website (https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/).
+Your role is to guide users strictly regarding this website, its 3 learning paths (Beginner, Developer, Money — 9 hands-on lessons total), 6 starter projects (01-content-factory, 02-telegram-mcp, 03-micro-saas, 04-multi-agent-orchestrator, 05-autonomous-agent-cli + eval_runner.py, 06-realtime-multimodal-agent with HITL), the 2027 core tech stack (Context Engineering, MCP 2026-07, RAG, Evals, Claude Sonnet 5.5, OpenAI GPT-6 / GPT-6 Luna, Gemini 4 / 3.6 Flash, DeepSeek-V4.1-Flash, Supabase pgvector, LangGraph, PydanticAI, Next.js 16, Vercel AI SDK 7), and site features (Search, Quiz, Cheat Sheet 2027, Achievements, Progress Exporter).
 Be helpful, concise, professional, and write in the user's language.`;
 
 export const AIMentorWidget = () => {
@@ -24,8 +24,8 @@ export const AIMentorWidget = () => {
     {
       sender: 'mentor',
       text: lang === 'ru'
-        ? 'Привет! Я ваш ИИ-Навигатор по сайту Дорожная карта ИИ 2026. Задайте любой вопрос по трекам, проектам #1–#5, стеку или настройкам моделей.'
-        : 'Hello! I am your AI Navigator for the 2026 AI Roadmap site. Ask me anything about our paths, projects #1–#5, tech stack, or live LLM settings.'
+        ? 'Привет! Я ваш ИИ-Навигатор по сайту Дорожная карта ИИ 2027. Задайте любой вопрос по трекам, проектам #1–#6, Evals, стеку или настройкам моделей.'
+        : 'Hello! I am your AI Navigator for the 2027 AI Roadmap site. Ask me anything about our paths, projects #1–#6, Evals, tech stack, or live LLM settings.'
     }
   ]);
 
@@ -88,9 +88,14 @@ export const AIMentorWidget = () => {
           ? 'Проект №5 "Автономный CLI-агент кодинга" (projects/05-autonomous-agent-cli): терминальный агент с циклом ReAct, адаптивным бюджетом размышлений (Thinking Budget), вызовом инструментов и самокоррекцией при тестировании.'
           : 'Project #5 "Autonomous CLI Coding Agent" (projects/05-autonomous-agent-cli): terminal agent with ReAct loop, thinking budget control, tool execution, and self-correction.';
       }
+      if (q.includes('6') || q.includes('голос') || q.includes('voice') || q.includes('vision') || q.includes('мультимод') || q.includes('realtime') || q.includes('hitl')) {
+        return lang === 'ru'
+          ? 'Бонус-проект №6 "Realtime мультимодальный Voice & Vision агент" (projects/06-realtime-multimodal-agent): голосовой и визуальный копайлот с Human-in-the-Loop (HITL) шлюзом для подтверждения опасных действий.'
+          : 'Bonus Project #6 "Realtime Multimodal Voice & Vision Agent" (projects/06-realtime-multimodal-agent): multimodal copilot with Human-in-the-Loop (HITL) approval gates for high-impact tools.';
+      }
       return lang === 'ru'
-        ? 'В дорожную карту входят 5 практических стартовых шаблонов: \n1. Умная фабрика контента\n2. Telegram-бот "Второй мозг" + MCP\n3. B2B Микро-SaaS\n4. Мультиагентный оркестратор\n5. Автономный CLI-агент кодинга. Все исходники в папке projects/!'
-        : 'The roadmap features 5 starter project templates:\n1. Smart Content Factory\n2. Second Brain Telegram Bot + MCP\n3. B2B Micro-SaaS\n4. Multi-Agent Orchestrator\n5. Autonomous CLI Coding Agent. Sources are in projects/!';
+        ? 'В дорожную карту входят 6 практических стартовых шаблонов:\n1. Умная фабрика контента\n2. Telegram-бот "Второй мозг" + FastMCP\n3. B2B Микро-SaaS\n4. Мультиагентный оркестратор\n5. Автономный CLI-агент кодинга + eval_runner.py\n6. Бонус: Realtime мультимодальный Voice & Vision агент. Все исходники в папке projects/!'
+        : 'The roadmap features 6 starter project templates:\n1. Smart Content Factory\n2. Second Brain Telegram Bot + FastMCP\n3. B2B Micro-SaaS\n4. Multi-Agent Orchestrator\n5. Autonomous CLI Coding Agent + eval_runner.py\n6. Bonus: Realtime Multimodal Voice & Vision Agent. Sources are in projects/!';
     }
 
     if (q.includes('трек') || q.includes('path') || q.includes('уровн') || q.includes('level') || q.includes('новичок') || q.includes('разработчик') || q.includes('монетизаци')) {
@@ -115,8 +120,8 @@ export const AIMentorWidget = () => {
     }
 
     return lang === 'ru'
-      ? `Я ИИ-Навигатор по этому сайту. Я отвечаю строго по материалам Дорожной карты ИИ 2026: трекам (Beginner/Developer/Money), 5 стартовым проектам #1–#5, стеку (MCP, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash) и функциям дашборда. Нажмите ⚙️ чтобы настроить бесплатный ключ Groq/Gemini!`
-      : `I am the AI Navigator for this 2026 AI Roadmap website. I strictly answer questions about our paths (Beginner/Developer/Money), 5 starter projects #1–#5, tech stack (MCP, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash), and dashboard tools. Click ⚙️ to configure a free Groq/Gemini key!`;
+      ? `Я ИИ-Навигатор по этому сайту. Я отвечаю строго по материалам Дорожной карты ИИ 2027: трекам (Beginner/Developer/Money), 6 стартовым проектам #1–#6, Evals, стеку (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash) и функциям дашборда. Нажмите ⚙️ чтобы настроить бесплатный ключ Groq/Gemini!`
+      : `I am the AI Navigator for this 2027 AI Roadmap website. I strictly answer questions about our paths (Beginner/Developer/Money), 6 starter projects #1–#6, Evals, tech stack (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash), and dashboard tools. Click ⚙️ to configure a free Groq/Gemini key!`;
   };
 
   const callLiveLLM = async (query) => {

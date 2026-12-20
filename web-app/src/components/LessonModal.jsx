@@ -61,7 +61,7 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
           <div className="bg-primary/5 border border-primary/20 rounded-xl p-4">
             <h4 className="font-bold text-primary text-xs uppercase tracking-wider mb-2 flex items-center gap-2">
               <span>🎯</span>
-              {lang === 'ru' ? 'Зачем это нужно в 2026 году' : 'Why This Matters in 2026'}
+              {lang === 'ru' ? 'Зачем это нужно в 2027 году' : 'Why This Matters in 2027'}
             </h4>
             <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">{why}</p>
           </div>

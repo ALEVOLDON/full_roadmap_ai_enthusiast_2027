@@ -30,7 +30,7 @@ const Header = ({ onOpenCheatSheet, onOpenShare, onOpenQuiz }) => {
           </button>
 
           <a href="#" className="font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent truncate min-w-0">
-            <span className="sm:hidden text-base tracking-tight whitespace-nowrap">AI Roadmap 2026</span>
+            <span className="sm:hidden text-base tracking-tight whitespace-nowrap">AI Roadmap 2027</span>
             <span className="hidden sm:inline text-xl">{t('title')}</span>
           </a>
 

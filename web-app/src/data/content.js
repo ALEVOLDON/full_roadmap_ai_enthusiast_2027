@@ -401,6 +401,7 @@ export const initialProjects = [
     xp: 300,
     completed: false,
     url: `${REPO_BASE}/tree/main/projects/01-content-factory`,
+    demoCmd: 'python projects/01-content-factory/content_factory.py "AI Agents 2027" --demo --tone technical',
   },
   {
     id: 2,
@@ -412,6 +413,7 @@ export const initialProjects = [
     xp: 500,
     completed: false,
     url: `${REPO_BASE}/tree/main/projects/02-telegram-mcp`,
+    demoCmd: 'python projects/02-telegram-mcp/bot.py --demo "What is RAG?"',
   },
   {
     id: 3,
@@ -423,6 +425,7 @@ export const initialProjects = [
     xp: 1000,
     completed: false,
     url: `${REPO_BASE}/tree/main/projects/03-micro-saas`,
+    demoCmd: 'uvicorn app.main:app --app-dir projects/03-micro-saas --reload',
   },
   {
     id: 4,
@@ -434,6 +437,7 @@ export const initialProjects = [
     xp: 1500,
     completed: false,
     url: `${REPO_BASE}/tree/main/projects/04-multi-agent-orchestrator`,
+    demoCmd: 'python projects/04-multi-agent-orchestrator/orchestrator.py "Build a RAG pipeline"',
   },
   {
     id: 5,
@@ -445,6 +449,7 @@ export const initialProjects = [
     xp: 2500,
     completed: false,
     url: `${REPO_BASE}/tree/main/projects/05-autonomous-agent-cli`,
+    demoCmd: 'python projects/05-autonomous-agent-cli/agent.py --demo && python projects/05-autonomous-agent-cli/eval_runner.py',
   },
   {
     id: 6,
@@ -456,6 +461,7 @@ export const initialProjects = [
     xp: 2000,
     completed: false,
     url: `${REPO_BASE}/tree/main/projects/06-realtime-multimodal-agent`,
+    demoCmd: 'python projects/06-realtime-multimodal-agent/agent_live.py --demo',
   },
 ];
 

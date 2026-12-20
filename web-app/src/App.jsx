@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { paths, coreStack, initialProjects } from './data/paths';
 import { timelineStages } from './data/content';
@@ -42,6 +42,7 @@ function App() {
   });
 
   const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef(null);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isCheatSheetOpen, setIsCheatSheetOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
@@ -115,6 +116,33 @@ function App() {
   useEffect(() => {
     localStorage.setItem('ai_roadmap_2026_timeline_state', JSON.stringify(timelineState));
   }, [timelineState]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveLesson(null);
+        setIsCheatSheetOpen(false);
+        setIsShareOpen(false);
+        setIsQuizOpen(false);
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        return;
+      }
+      if (
+        e.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const handleToggleProject = (id) => {
     setProjects((prev) => prev.map((p) =>
@@ -190,6 +218,8 @@ function App() {
   const totalTimelineTasks = timelineState.reduce((acc, s) => acc + s.tasks.length, 0);
   const completedTimelineTasks = timelineState.reduce((acc, s) => acc + s.tasks.filter((t) => t.completed).length, 0);
   const completedProjects = projects.filter((p) => p.completed).length;
+  const totalXp = projects.reduce((acc, p) => acc + (p.xp || 0), 0);
+  const earnedXp = projects.reduce((acc, p) => acc + (p.completed ? (p.xp || 0) : 0), 0);
   const totalItems = totalSteps + totalTimelineTasks + projects.length;
   const completedItems = completedSteps + completedTimelineTasks + completedProjects;
   const globalProgress = Math.round((completedItems / totalItems) * 100);
@@ -269,7 +299,11 @@ function App() {
             </div>
             
             <div className="w-full md:w-auto">
-              <SearchFilter searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+              <SearchFilter
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                inputRef={searchInputRef}
+              />
             </div>
           </div>
 
@@ -291,7 +325,12 @@ function App() {
           )}
         </section>
 
-        <ProgressDashboard progress={globalProgress} onExport={() => setIsShareOpen(true)} />
+        <ProgressDashboard
+          progress={globalProgress}
+          earnedXp={earnedXp}
+          totalXp={totalXp}
+          onExport={() => setIsShareOpen(true)}
+        />
 
         <Achievements globalProgress={globalProgress} completedProjectsCount={completedProjects} />
 

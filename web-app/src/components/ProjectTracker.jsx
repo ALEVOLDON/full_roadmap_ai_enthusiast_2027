@@ -1,8 +1,17 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/language';
 
 const ProjectTracker = ({ projects, onToggle }) => {
   const { lang, t } = useLanguage();
+  const [copiedId, setCopiedId] = useState(null);
+
+  const handleCopyCmd = (project) => {
+    if (!project.demoCmd) return;
+    navigator.clipboard.writeText(project.demoCmd);
+    setCopiedId(project.id);
+    setTimeout(() => setCopiedId(null), 1800);
+  };
 
   const getBorderColor = (index) => {
     if (index === 0) return 'border-l-primary/60';
@@ -36,10 +45,10 @@ const ProjectTracker = ({ projects, onToggle }) => {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: index * 0.1 }}
-            className={`glass-panel p-6 flex items-center justify-between border-l-4 ${getBorderColor(index)}`}
+            className={`glass-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 ${getBorderColor(index)}`}
           >
-            <div className="flex items-center gap-6">
-              <div className={`w-12 h-12 rounded flex items-center justify-center font-bold font-space-grotesk ${getBadgeColor(index)} border`}>
+            <div className="flex items-start sm:items-center gap-4 sm:gap-6">
+              <div className={`w-12 h-12 shrink-0 rounded flex items-center justify-center font-bold font-space-grotesk ${getBadgeColor(index)} border`}>
                 0{index + 1}
               </div>
               <div>
@@ -58,10 +67,25 @@ const ProjectTracker = ({ projects, onToggle }) => {
                   )}
                 </div>
                 <p className="text-sm text-on-surface-variant font-body-md">{project.description[lang] || project.description}</p>
+                {project.demoCmd && (
+                  <button
+                    type="button"
+                    onClick={() => handleCopyCmd(project)}
+                    className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 hover:border-secondary/50 text-[11px] font-mono text-cyan-300/90 hover:text-cyan-200 transition-colors cursor-pointer max-w-full"
+                    title={lang === 'ru' ? 'Скопировать команду запуска демо' : 'Copy demo CLI command'}
+                  >
+                    <span className="material-symbols-outlined text-[13px] shrink-0">
+                      {copiedId === project.id ? 'check' : 'terminal'}
+                    </span>
+                    <span className="truncate max-w-[260px] sm:max-w-[420px]">
+                      {copiedId === project.id ? t('copied') : project.demoCmd}
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
             
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-end gap-4 shrink-0">
               <span className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${getBadgeColor(index)}`}>
                 {project.xp} {t('xp')}
               </span>
