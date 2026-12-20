@@ -55,15 +55,29 @@ const ProgressDashboard = ({ progress, earnedXp = 0, totalXp = 0, onExport }) =>
         </div>
 
         <div className="relative w-64 h-64 flex items-center justify-center group [perspective:900px]">
+          <div
+            className="pointer-events-none absolute -inset-3 flex items-center justify-center"
+            style={{ transform: 'rotateX(68deg) rotateY(-14deg)', transformStyle: 'preserve-3d' }}
+          >
+            <motion.div
+              animate={{ rotateZ: 360 }}
+              transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+              className="w-full h-full rounded-full border-2 border-dashed border-secondary/45 shadow-[0_0_18px_rgba(76,215,246,0.25)]"
+            />
+          </div>
+          <div
+            className="pointer-events-none absolute -inset-1 flex items-center justify-center"
+            style={{ transform: 'rotateX(64deg) rotateY(22deg)', transformStyle: 'preserve-3d' }}
+          >
+            <motion.div
+              animate={{ rotateZ: -360 }}
+              transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+              className="w-full h-full rounded-full border border-primary/40"
+            />
+          </div>
           <motion.div
-            animate={{ rotateZ: 360 }}
-            transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-            className="pointer-events-none absolute inset-1 rounded-full border border-dashed border-secondary/20"
-            style={{ transform: 'rotateX(62deg)' }}
-          />
-          <motion.div
-            whileHover={{ rotateX: 8, rotateY: -8, scale: 1.03 }}
-            transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+            whileHover={{ rotateX: 12, rotateY: -12, scale: 1.04 }}
+            transition={{ type: 'spring', stiffness: 220, damping: 16 }}
             className="relative w-full h-full flex items-center justify-center"
           >
             <svg className="w-full h-full transform -rotate-90">

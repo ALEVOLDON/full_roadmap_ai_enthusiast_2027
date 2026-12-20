@@ -26,7 +26,15 @@ function createIcosahedron(radius) {
       }
     }
   }
-  return { vertices, edges };
+
+  const faces = [
+    [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+    [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+    [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+    [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+  ];
+
+  return { vertices, edges, faces };
 }
 
 function rotatePoint(p, rx, ry) {
@@ -131,48 +139,76 @@ export const Hero3DScene = () => {
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
       const cx = width / 2;
-      const cy = height / 2;
+      const cy = height / 2 + Math.sin(t * 0.022) * 7;
 
-      mouseX += (targetMouseX - mouseX) * 0.06;
-      mouseY += (targetMouseY - mouseY) * 0.06;
+      mouseX += (targetMouseX - mouseX) * 0.07;
+      mouseY += (targetMouseY - mouseY) * 0.07;
 
-      const rx = t * 0.004 + mouseY * 0.45;
-      const ry = t * 0.0065 + mouseX * 0.55;
+      const rx = t * 0.0075 + mouseY * 0.65;
+      const ry = t * 0.011 + mouseX * 0.75;
 
       // Soft ambient glow behind the 3D lattice
-      const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 165);
-      grad.addColorStop(0, 'rgba(168, 85, 247, 0.20)');
-      grad.addColorStop(0.5, 'rgba(76, 215, 246, 0.09)');
+      const grad = ctx.createRadialGradient(cx, cy, 12, cx, cy, 175);
+      grad.addColorStop(0, 'rgba(168, 85, 247, 0.26)');
+      grad.addColorStop(0.5, 'rgba(76, 215, 246, 0.14)');
       grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
-      // Dual subtle 3D orbital rings
+      // Dual visible 3D gyroscopic orbital rings
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(mouseX * 0.2 - 0.25 + Math.sin(t * 0.005) * 0.08);
+      ctx.rotate(mouseX * 0.25 - 0.28 + Math.sin(t * 0.012) * 0.12);
       ctx.scale(1, 0.36);
       ctx.beginPath();
       ctx.arc(0, 0, 152, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(76, 215, 246, 0.18)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(76, 215, 246, 0.36)';
+      ctx.lineWidth = 1.4;
       ctx.stroke();
       ctx.restore();
 
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(-mouseY * 0.18 + 0.55 - Math.cos(t * 0.004) * 0.08);
+      ctx.rotate(-mouseY * 0.22 + 0.58 - Math.cos(t * 0.01) * 0.12);
       ctx.scale(1, 0.32);
       ctx.beginPath();
       ctx.arc(0, 0, 138, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(221, 183, 255, 0.15)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(221, 183, 255, 0.32)';
+      ctx.lineWidth = 1.2;
       ctx.stroke();
       ctx.restore();
 
       // Project outer & inner meshes
       const outerProj = outer.vertices.map((v) => project(rotatePoint(v, rx, ry), cx, cy));
-      const innerProj = inner.vertices.map((v) => project(rotatePoint(v, -rx * 1.2, -ry * 1.1), cx, cy));
+      const innerProj = inner.vertices.map((v) => project(rotatePoint(v, -rx * 1.35, -ry * 1.2), cx, cy));
+
+      // Draw translucent 3D glass facets on the inner crystal core (depth-sorted)
+      const sortedFaces = inner.faces
+        .map((face, idx) => {
+          const [a, b, c] = face;
+          const p1 = innerProj[a];
+          const p2 = innerProj[b];
+          const p3 = innerProj[c];
+          const avgZ = (p1.z + p2.z + p3.z) / 3;
+          return { p1, p2, p3, avgZ, idx };
+        })
+        .sort((a, b) => b.avgZ - a.avgZ);
+
+      for (const f of sortedFaces) {
+        const shade = Math.max(0.06, Math.min(0.26, 0.18 - f.avgZ / 260));
+        ctx.beginPath();
+        ctx.moveTo(f.p1.x, f.p1.y);
+        ctx.lineTo(f.p2.x, f.p2.y);
+        ctx.lineTo(f.p3.x, f.p3.y);
+        ctx.closePath();
+        ctx.fillStyle = f.idx % 2 === 0
+          ? `rgba(76, 215, 246, ${shade})`
+          : `rgba(168, 85, 247, ${shade})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(78, 222, 163, ${shade + 0.18})`;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
 
       // Draw outer edges
       for (let i = 0; i < outer.edges.length; i++) {
@@ -180,27 +216,14 @@ export const Hero3DScene = () => {
         const p1 = outerProj[a];
         const p2 = outerProj[b];
         const depth = (p1.z + p2.z) / 2;
-        const alpha = Math.max(0.08, Math.min(0.45, 0.28 - depth / 340));
+        const alpha = Math.max(0.14, Math.min(0.62, 0.38 - depth / 300));
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
         ctx.strokeStyle = i % 2 === 0
           ? `rgba(76, 215, 246, ${alpha})`
           : `rgba(221, 183, 255, ${alpha})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-
-      // Draw inner core edges
-      for (let i = 0; i < inner.edges.length; i++) {
-        const [a, b] = inner.edges[i];
-        const p1 = innerProj[a];
-        const p2 = innerProj[b];
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.strokeStyle = 'rgba(78, 222, 163, 0.28)';
-        ctx.lineWidth = 0.9;
+        ctx.lineWidth = 1.15;
         ctx.stroke();
       }
 
@@ -221,10 +244,10 @@ export const Hero3DScene = () => {
         nodes.push({ ...p, r: 2.1 * p.scale, color: o.color, glow: false });
       });
 
-      // Draw animated 3D signal packets traveling along mesh edges
+      // Draw animated 3D signal packets with glowing comet trails along edges
       for (const pulse of pulses) {
         if (!prefersReduced) {
-          pulse.progress += pulse.speed;
+          pulse.progress += pulse.speed * 1.4;
           if (pulse.progress >= 1) {
             pulse.progress = 0;
             pulse.edgeIdx = (pulse.edgeIdx + 5) % outer.edges.length;
@@ -237,7 +260,18 @@ export const Hero3DScene = () => {
         const py = p1.y + (p2.y - p1.y) * pulse.progress;
         const pz = p1.z + (p2.z - p1.z) * pulse.progress;
         const pScale = (p1.scale + p2.scale) / 2;
-        nodes.push({ x: px, y: py, z: pz, scale: pScale, r: 2.6 * pScale, color: pulse.color, glow: true });
+        const tailT = Math.max(0, pulse.progress - 0.18);
+        const tx = p1.x + (p2.x - p1.x) * tailT;
+        const ty = p1.y + (p2.y - p1.y) * tailT;
+
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(px, py);
+        ctx.strokeStyle = pulse.color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        nodes.push({ x: px, y: py, z: pz, scale: pScale, r: 3.6 * pScale, color: '#ffffff', glow: true });
       }
 
       nodes.sort((a, b) => b.z - a.z);

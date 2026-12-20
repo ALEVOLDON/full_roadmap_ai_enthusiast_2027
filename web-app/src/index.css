@@ -105,8 +105,8 @@
     inset: 0;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 250ms ease;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(221, 183, 255, 0.11), transparent 65%);
+    transition: opacity 220ms ease;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(76, 215, 246, 0.16), rgba(221, 183, 255, 0.08) 40%, transparent 70%);
   }
 
   .tilt-card:hover::before {
