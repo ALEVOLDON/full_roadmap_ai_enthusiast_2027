@@ -26,8 +26,8 @@ const ProgressDashboard = ({ progress, earnedXp = 0, totalXp = 0, onExport }) =>
         : 'Final stretch! Completing production engineering across all 6 projects.';
     }
     return lang === 'ru'
-      ? '🎉 Все этапы и практические проекты дорожной карты успешно закрыты!'
-      : '🎉 All roadmap stages and practical projects are successfully completed!';
+      ? 'Все этапы и практические проекты дорожной карты успешно закрыты!'
+      : 'All roadmap stages and practical projects are successfully completed!';
   };
 
   return (

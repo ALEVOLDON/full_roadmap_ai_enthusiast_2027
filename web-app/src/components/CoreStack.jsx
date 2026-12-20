@@ -1,18 +1,32 @@
 import { motion } from 'framer-motion';
+import { BrainCircuit, TerminalSquare, Zap, Plug, Server, Palette, Wrench } from 'lucide-react';
 import { useLanguage } from '../context/language';
 
 const CoreStack = ({ stack }) => {
   const { lang, t } = useLanguage();
 
-  const getIcon = (categoryEn) => {
+  const renderIcon = (categoryEn) => {
+    const cls = 'w-5 h-5';
     switch (categoryEn) {
-      case 'Frontier Reasoning': return '🧠';
-      case 'Autonomous CLI Agents': return '🤖';
-      case 'Fast & High-Throughput': return '⚡';
-      case 'Orchestration & MCP': return '🧩';
-      case 'Backend & Data': return '⚙️';
-      case 'Frontend & UI': return '🎨';
-      default: return '🛠';
+      case 'Frontier Reasoning': return <BrainCircuit className={`${cls} text-primary`} />;
+      case 'Autonomous CLI Agents': return <TerminalSquare className={`${cls} text-blue-400`} />;
+      case 'Fast & High-Throughput': return <Zap className={`${cls} text-amber-400`} />;
+      case 'Orchestration & MCP': return <Plug className={`${cls} text-purple-400`} />;
+      case 'Backend & Data': return <Server className={`${cls} text-secondary`} />;
+      case 'Frontend & UI': return <Palette className={`${cls} text-tertiary`} />;
+      default: return <Wrench className={`${cls} text-slate-300`} />;
+    }
+  };
+
+  const getIconWrapClass = (categoryEn) => {
+    switch (categoryEn) {
+      case 'Frontier Reasoning': return 'bg-primary/15 border-primary/30';
+      case 'Autonomous CLI Agents': return 'bg-blue-500/15 border-blue-500/30';
+      case 'Fast & High-Throughput': return 'bg-amber-500/15 border-amber-500/30';
+      case 'Orchestration & MCP': return 'bg-purple-500/15 border-purple-500/30';
+      case 'Backend & Data': return 'bg-secondary/15 border-secondary/30';
+      case 'Frontend & UI': return 'bg-tertiary/15 border-tertiary/30';
+      default: return 'bg-white/5 border-white/10';
     }
   };
 
@@ -57,11 +71,13 @@ const CoreStack = ({ stack }) => {
               key={catEn}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.06 }}
               className={`glass-panel p-6 ${getBorderClass(catEn)}`}
             >
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-2xl">{getIcon(catEn)}</span>
+                <span className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${getIconWrapClass(catEn)}`}>
+                  {renderIcon(catEn)}
+                </span>
                 <h4 className="text-xl font-bold text-on-surface">{catName}</h4>
               </div>
               <div className="flex flex-wrap gap-2">

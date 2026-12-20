@@ -114,9 +114,9 @@ export const PathQuizModal = ({ isOpen, onClose, onSelectPath }) => {
             </h3>
             
             <div className="text-2xl font-bold text-primary uppercase tracking-wider mb-4">
-              {resultPath === 'beginner' && (lang === 'ru' ? '🟢 1. Новичок (Fundamentals)' : '🟢 1. Beginner')}
-              {resultPath === 'developer' && (lang === 'ru' ? '🟡 2. Разработчик (Agents & RAG)' : '🟡 2. Developer')}
-              {resultPath === 'money' && (lang === 'ru' ? '💰 3. Монетизация (Micro-SaaS)' : '💰 3. Money Path')}
+              {resultPath === 'beginner' && (lang === 'ru' ? '01 · Новичок (Foundations)' : '01 · Beginner (Foundations)')}
+              {resultPath === 'developer' && (lang === 'ru' ? '02 · Разработчик (Agents & MCP)' : '02 · Developer (Agents & MCP)')}
+              {resultPath === 'money' && (lang === 'ru' ? '03 · Монетизация (Production & SaaS)' : '03 · Money Path (Production & SaaS)')}
             </div>
 
             <p className="text-xs text-slate-400 mb-6">

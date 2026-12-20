@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Settings, BrainCircuit, Zap } from 'lucide-react';
 import { useLanguage } from '../context/language';
 
 const ROADMAP_SYSTEM_PROMPT = `You are the official AI Navigator for the "AI Roadmap 2027 — From Zero to Builder" website (https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/).
@@ -58,8 +59,8 @@ export const AIMentorWidget = () => {
 
     if (q.includes('ключ') || q.includes('key') || q.includes('groq') || q.includes('gemini') || q.includes('настро')) {
       return lang === 'ru'
-        ? 'Нажмите ⚙️ Настройки в шапке Ментора. Вставьте бесплатный API-ключ от Groq (console.groq.com) или Google Gemini (aistudio.google.com) для включения живых ответов моделей Llama / Gemini 3.6 Flash в реальном времени!'
-        : 'Click ⚙️ Settings in the Mentor header. Paste a free API key from Groq (console.groq.com) or Google Gemini (aistudio.google.com) to enable live real-time LLM responses!';
+        ? 'Откройте Настройки в шапке Навигатора. Вставьте бесплатный API-ключ от Groq (console.groq.com) или Google Gemini (aistudio.google.com) для включения живых ответов моделей Llama / Gemini 3.6 Flash в реальном времени.'
+        : 'Open Settings in the Navigator header. Paste a free API key from Groq (console.groq.com) or Google Gemini (aistudio.google.com) to enable live real-time LLM responses.';
     }
 
     if (q.includes('проект') || q.includes('project') || q.includes('проекты') || q.includes('projects')) {
@@ -115,13 +116,13 @@ export const AIMentorWidget = () => {
           : 'Path #3 "Money": B2B Micro-SaaS deployment (Next.js 16, Vercel AI SDK 7), semantic request caching, and Stripe payments.';
       }
       return lang === 'ru'
-        ? 'Карта включает 3 трека обучения: 🟢 1. Новичок (Основы), 🟡 2. Разработчик (Агенты & MCP), 💰 3. Монетизация (Micro-SaaS). Вы можете пройти тест (кнопка 🧩 Пройти тест в шапке) для выбора оптимального пути!'
-        : 'The roadmap has 3 learning paths: 🟢 1. Beginner, 🟡 2. Developer, 💰 3. Money Path. Use the 🧩 Quiz button in the header to find your recommended starting point!';
+        ? 'Карта включает 3 трека обучения: 1. Новичок (Основы), 2. Разработчик (Агенты & MCP), 3. Монетизация (Production & Micro-SaaS). Вы можете пройти тест (кнопка «Тест» в шапке) для выбора оптимального пути.'
+        : 'The roadmap has 3 learning paths: 1. Beginner, 2. Developer, 3. Money Path. Use the Quiz button in the header to find your recommended starting point.';
     }
 
     return lang === 'ru'
-      ? `Я ИИ-Навигатор по этому сайту. Я отвечаю строго по материалам Дорожной карты ИИ 2027: трекам (Beginner/Developer/Money), 6 стартовым проектам #1–#6, Evals, стеку (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash) и функциям дашборда. Нажмите ⚙️ чтобы настроить бесплатный ключ Groq/Gemini!`
-      : `I am the AI Navigator for this 2027 AI Roadmap website. I strictly answer questions about our paths (Beginner/Developer/Money), 6 starter projects #1–#6, Evals, tech stack (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash), and dashboard tools. Click ⚙️ to configure a free Groq/Gemini key!`;
+      ? `Я ИИ-Навигатор по этому сайту. Отвечаю строго по материалам Дорожной карты ИИ 2027: трекам (Beginner/Developer/Money), 6 стартовым проектам #1–#6, Evals, стеку (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash) и функциям дашборда. Откройте Настройки, чтобы подключить бесплатный ключ Groq или Gemini.`
+      : `I am the AI Navigator for this 2027 AI Roadmap website. I strictly answer questions about our paths (Beginner/Developer/Money), 6 starter projects #1–#6, Evals, tech stack (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash), and dashboard tools. Open Settings to configure a free Groq or Gemini key.`;
   };
 
   const callLiveLLM = async (query) => {
@@ -240,8 +241,10 @@ export const AIMentorWidget = () => {
                   Built-in
                 </span>
               )}
-              <span className="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold uppercase tracking-wider">
-                {thinkingBudget === 'deep' ? '🧠 Deep' : '⚡ Fast'}
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold uppercase tracking-wider">
+                {thinkingBudget === 'deep'
+                  ? <><BrainCircuit className="w-2.5 h-2.5" /> Deep</>
+                  : <><Zap className="w-2.5 h-2.5" /> Fast</>}
               </span>
             </div>
 
@@ -266,7 +269,10 @@ export const AIMentorWidget = () => {
           {isSettingsOpen && (
             <div className="p-4 bg-slate-950 border-b border-slate-800 text-xs space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-200">⚙️ Live LLM Settings</span>
+                <span className="font-bold text-slate-200 inline-flex items-center gap-1.5">
+                  <Settings className="w-3.5 h-3.5 text-secondary" />
+                  Live LLM Settings
+                </span>
                 <span className="text-[10px] text-slate-500">Free API Key</span>
               </div>
 
@@ -296,7 +302,10 @@ export const AIMentorWidget = () => {
                         : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
                     }`}
                   >
-                    ⚡ {lang === 'ru' ? 'Быстрый' : 'Fast'}
+                    <span className="inline-flex items-center justify-center gap-1">
+                      <Zap className="w-3 h-3" />
+                      {lang === 'ru' ? 'Быстрый' : 'Fast'}
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -307,7 +316,10 @@ export const AIMentorWidget = () => {
                         : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
                     }`}
                   >
-                    🧠 {lang === 'ru' ? 'Глубокий (Deep)' : 'Deep Thinking'}
+                    <span className="inline-flex items-center justify-center gap-1">
+                      <BrainCircuit className="w-3 h-3" />
+                      {lang === 'ru' ? 'Глубокий (Deep)' : 'Deep Thinking'}
+                    </span>
                   </button>
                 </div>
               </div>

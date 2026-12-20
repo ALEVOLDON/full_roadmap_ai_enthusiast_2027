@@ -441,7 +441,8 @@ export const initialProjects = [
   },
   {
     id: 5,
-    title: { en: '👑 Flagship: Autonomous Coding Agent + Evals', ru: '👑 Флагман: Автономный Coding-агент + Evals' },
+    badge: 'flagship',
+    title: { en: 'Flagship: Autonomous Coding Agent + Evals', ru: 'Флагман: Автономный Coding-агент + Evals' },
     description: {
       en: 'Flagship CLI coding agent with 6 tools (Git, Pytest, Path Sandbox), test-driven self-correction, session trace, and automated eval_runner.py. [Live API + Sandbox Demo]',
       ru: 'Флагманский CLI-агент разработки с 6 инструментами (Git, Pytest, Sandbox), автокоррекцией по тестам, трассировкой и авто-оценкой eval_runner.py. [Live API + Офлайн-демо]',
@@ -453,7 +454,8 @@ export const initialProjects = [
   },
   {
     id: 6,
-    title: { en: '🎙️ Bonus: Realtime Multimodal Voice & Vision Agent', ru: '🎙️ Бонус: Realtime мультимодальный Voice & Vision агент' },
+    badge: 'bonus',
+    title: { en: 'Bonus: Realtime Multimodal Voice & Vision Agent', ru: 'Бонус: Realtime мультимодальный Voice & Vision агент' },
     description: {
       en: 'Multimodal voice & screen-frame copilot with read-only telemetry tools and Human-in-the-Loop (HITL) approval gates for high-impact actions. [Live Gemini + Sandbox Demo]',
       ru: 'Мультимодальный голосовой и визуальный копайлот с безопасными read-only инструментами и Human-in-the-Loop (HITL) подтверждением опасных действий. [Live Gemini + Офлайн-демо]',
@@ -619,7 +621,7 @@ export const cheatSheets = {
   en: [
     {
       title: 'Model Context Protocol (MCP 2.0)',
-      icon: '🔌',
+      icon: 'plug',
       description: 'Open standard for connecting AI models to local files, tools, and DBs safely.',
       code: `# FastMCP Server with Safe Path Traversal Defense
 from pathlib import Path
@@ -636,7 +638,7 @@ def read_doc(relative_path: str) -> str:
     },
     {
       title: 'Reasoning System Prompting',
-      icon: '🧠',
+      icon: 'brain',
       description: 'System prompting for reasoning models (Claude Sonnet 5.5 / OpenAI GPT-6).',
       code: `SYSTEM_PROMPT = """Think step-by-step before producing your final answer.
 Break down complex logic into explicit sub-tasks.
@@ -644,7 +646,7 @@ State assumptions clearly."""`,
     },
     {
       title: 'Semantic Routing & Caching',
-      icon: '⚡',
+      icon: 'zap',
       description: 'Route cheap queries to fast models and cache semantically similar prompts.',
       code: `// Vector Similarity Caching Pattern
 if cosine_similarity(query_emb, cached_emb) > 0.95:
@@ -652,7 +654,7 @@ if cosine_similarity(query_emb, cached_emb) > 0.95:
     },
     {
       title: 'Thinking Budget & Test-Time Compute',
-      icon: '⚙️',
+      icon: 'sliders',
       description: 'Configure reasoning depth dynamically across frontier reasoning models.',
       code: `// Claude Sonnet 5.5 (Anthropic API)
 response = client.messages.create(
@@ -673,7 +675,7 @@ response = client.chat.completions.create(
   ru: [
     {
       title: 'Model Context Protocol (MCP 2.0)',
-      icon: '🔌',
+      icon: 'plug',
       description: 'Открытый стандарт безопасного подключения ИИ к локальным файлам и инструментам.',
       code: `# Сервер FastMCP с защитой от Path Traversal
 from pathlib import Path
@@ -690,7 +692,7 @@ def read_doc(relative_path: str) -> str:
     },
     {
       title: 'Промптинг рассуждающих моделей',
-      icon: '🧠',
+      icon: 'brain',
       description: 'Системные промпты для моделей с рассуждениями (Claude Sonnet 5.5 / OpenAI GPT-6).',
       code: `SYSTEM_PROMPT = """Рассуждайте пошагово перед итоговым ответом.
 Разбивайте сложную логику на подзадачи.
@@ -698,7 +700,7 @@ def read_doc(relative_path: str) -> str:
     },
     {
       title: 'Семантическая маршрутизация и кэш',
-      icon: '⚡',
+      icon: 'zap',
       description: 'Маршрутизируйте быстрые запросы на SLM и кэшируйте похожие промпты.',
       code: `# Паттерн семантического кэша
 if cosine_similarity(query_emb, cached_emb) > 0.95:
@@ -706,7 +708,7 @@ if cosine_similarity(query_emb, cached_emb) > 0.95:
     },
     {
       title: 'Управление бюджетом мышления',
-      icon: '⚙️',
+      icon: 'sliders',
       description: 'Динамическая настройка глубины рассуждения для фронтирных моделей.',
       code: `# Claude Sonnet 5.5 (Anthropic API)
 response = client.messages.create(

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BookOpen, Target, Lightbulb, Wrench, ClipboardCheck, ArrowRightCircle, Check, Copy, X } from 'lucide-react';
 import { useLanguage } from '../context/language';
 
 export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => {
@@ -37,8 +38,8 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
         {/* Modal Header */}
         <div className="bg-slate-950/90 p-5 border-b border-slate-800 flex items-center justify-between sticky top-0 z-10">
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary text-lg">
-              📖
+            <span className="w-9 h-9 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
+              <BookOpen className="w-4 h-4" />
             </span>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-primary font-inter block">
@@ -50,8 +51,9 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
           <button
             onClick={onClose}
             className="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Close lesson"
           >
-            <span className="material-symbols-outlined text-lg">close</span>
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -60,7 +62,7 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
           {/* Section 1: Why */}
           <div className="bg-primary/5 border border-primary/20 rounded-xl p-4">
             <h4 className="font-bold text-primary text-xs uppercase tracking-wider mb-2 flex items-center gap-2">
-              <span>🎯</span>
+              <Target className="w-4 h-4 shrink-0" />
               {lang === 'ru' ? 'Зачем это нужно в 2027 году' : 'Why This Matters in 2027'}
             </h4>
             <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">{why}</p>
@@ -69,7 +71,7 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
           {/* Section 2: Concept */}
           <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
             <h4 className="font-bold text-secondary text-xs uppercase tracking-wider mb-2 flex items-center gap-2">
-              <span>💡</span>
+              <Lightbulb className="w-4 h-4 shrink-0" />
               {lang === 'ru' ? 'Ключевой концепт' : 'Core Concept'}
             </h4>
             <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">{concept}</p>
@@ -78,7 +80,7 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
           {/* Section 3: Build (Exercise) */}
           <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
             <h4 className="font-bold text-amber-400 text-xs uppercase tracking-wider mb-2 flex items-center gap-2">
-              <span>🛠️</span>
+              <Wrench className="w-4 h-4 shrink-0" />
               {lang === 'ru' ? 'Собери: Практическое задание' : 'Build: Hands-on Exercise'}
             </h4>
             <p className="text-slate-300 leading-relaxed text-xs sm:text-sm mb-3">{exercise}</p>
@@ -92,7 +94,7 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
                   onClick={handleCopy}
                   className="absolute top-2 right-2 px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] rounded flex items-center gap-1 border border-slate-700 transition-colors"
                 >
-                  <span className="material-symbols-outlined text-[13px]">{copied ? 'check' : 'content_copy'}</span>
+                  {copied ? <Check className="w-3 h-3 text-tertiary" /> : <Copy className="w-3 h-3" />}
                   {copied ? t('copied') : (lang === 'ru' ? 'Копировать' : 'Copy')}
                 </button>
               </div>
@@ -104,7 +106,7 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
               <div className="flex items-center justify-between mb-3">
                 <h4 className="font-bold text-emerald-400 text-xs uppercase tracking-wider flex items-center gap-2">
-                  <span>📋</span>
+                  <ClipboardCheck className="w-4 h-4 shrink-0" />
                   {lang === 'ru' ? 'Проверь: Чеклист самопроверки' : 'Verify: Self-Checklist'}
                 </h4>
                 <span className="text-[11px] font-mono text-slate-400">
@@ -140,7 +142,7 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
                             : 'border-slate-600 bg-slate-800 text-transparent'
                         }`}
                       >
-                        ✓
+                        <Check className="w-3 h-3" />
                       </span>
                       <span className={isChecked ? 'line-through opacity-80' : ''}>
                         {item[lang] || item.en}
@@ -154,7 +156,9 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
 
           {/* Section 5: Next Step */}
           <div className="bg-slate-950/40 border border-slate-800/80 rounded-xl p-4 flex items-center gap-3">
-            <span className="text-xl shrink-0">🚀</span>
+            <span className="w-9 h-9 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary shrink-0">
+              <ArrowRightCircle className="w-5 h-5" />
+            </span>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                 {lang === 'ru' ? 'Что дальше' : 'Next Step'}
@@ -193,7 +197,7 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
                 {step.completed ? 'check_circle' : 'task_alt'}
               </span>
               {step.completed
-                ? (lang === 'ru' ? 'Завершено ✓' : 'Completed ✓')
+                ? (lang === 'ru' ? 'Завершено' : 'Completed')
                 : (lang === 'ru' ? 'Отметить пройденным' : 'Mark as Done')}
             </button>
           </div>

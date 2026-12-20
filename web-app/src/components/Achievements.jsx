@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Trophy } from 'lucide-react';
 import { useLanguage } from '../context/language';
 
 export const Achievements = ({ globalProgress, completedProjectsCount }) => {
@@ -46,8 +47,11 @@ export const Achievements = ({ globalProgress, completedProjectsCount }) => {
     <section className="mb-section-gap font-space-grotesk">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">
-            🏆 {lang === 'ru' ? 'Достижения и Бейджи' : 'Achievements & Badges'}
+          <h2 className="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+            <span className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
+              <Trophy className="w-5 h-5" />
+            </span>
+            {lang === 'ru' ? 'Достижения и Бейджи' : 'Achievements & Badges'}
           </h2>
           <p className="text-sm text-slate-400">
             {lang === 'ru' ? 'Разблокируйте награды по мере прохождения треков.' : 'Unlock rewards as you progress through learning paths.'}

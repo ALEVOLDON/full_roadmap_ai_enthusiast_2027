@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Crown, Mic } from 'lucide-react';
 import { useLanguage } from '../context/language';
 
 const ProjectTracker = ({ projects, onToggle }) => {
@@ -52,7 +53,17 @@ const ProjectTracker = ({ projects, onToggle }) => {
                 0{index + 1}
               </div>
               <div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  {project.badge === 'flagship' && (
+                    <span className="w-6 h-6 rounded-md bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
+                      <Crown className="w-3.5 h-3.5" />
+                    </span>
+                  )}
+                  {project.badge === 'bonus' && (
+                    <span className="w-6 h-6 rounded-md bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary shrink-0">
+                      <Mic className="w-3.5 h-3.5" />
+                    </span>
+                  )}
                   <h4 className="font-bold text-on-surface text-lg">{project.title[lang] || project.title}</h4>
                   {project.url && (
                     <a
