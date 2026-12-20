@@ -56,7 +56,9 @@ function App() {
         const parsed = JSON.parse(saved);
         return initialProjects.map((p) => {
           const match = parsed.find((item) => item.id === p.id);
-          return match ? { ...p, completed: match.completed } : p;
+          return match
+            ? { ...p, completed: !!match.completed, proofUrl: typeof match.proofUrl === 'string' ? match.proofUrl : '' }
+            : p;
         });
       } catch {
         return initialProjects;
@@ -151,6 +153,18 @@ function App() {
     ));
   };
 
+  const handleSaveProjectProof = (id, proofUrl) => {
+    const trimmed = proofUrl.trim();
+    setProjects((prev) => prev.map((p) => {
+      if (p.id !== id) return p;
+      return {
+        ...p,
+        proofUrl: trimmed,
+        completed: trimmed ? true : p.completed,
+      };
+    }));
+  };
+
   const handleToggleStep = (pathId, stepId) => {
     setPathsState((prev) => prev.map((p) => {
       if (p.id === pathId) {
@@ -182,13 +196,16 @@ function App() {
     localStorage.removeItem('ai_roadmap_2026_projects');
     localStorage.removeItem('ai_roadmap_2026_paths_state');
     localStorage.removeItem('ai_roadmap_2026_timeline_state');
+    localStorage.removeItem('ai_roadmap_2026_lesson_checks');
   };
 
   const handleImportProgress = (importedData) => {
     if (Array.isArray(importedData.projects)) {
       setProjects(initialProjects.map((p) => {
         const match = importedData.projects.find((item) => item.id === p.id);
-        return match ? { ...p, completed: !!match.completed } : p;
+        return match
+          ? { ...p, completed: !!match.completed, proofUrl: typeof match.proofUrl === 'string' ? match.proofUrl : '' }
+          : p;
       }));
     }
     if (Array.isArray(importedData.pathsState)) {
@@ -354,6 +371,7 @@ function App() {
         <ProjectTracker
           projects={filteredProjects}
           onToggle={handleToggleProject}
+          onSaveProof={handleSaveProjectProof}
         />
 
         <MasteryTimeline

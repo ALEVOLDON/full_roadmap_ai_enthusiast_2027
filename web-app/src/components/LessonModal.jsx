@@ -1,11 +1,56 @@
 import { useState } from 'react';
-import { BookOpen, Target, Lightbulb, Wrench, ClipboardCheck, ArrowRightCircle, Check, Copy, X } from 'lucide-react';
+import {
+  BookOpen,
+  Target,
+  Lightbulb,
+  Wrench,
+  ClipboardCheck,
+  ShieldCheck,
+  Lock,
+  ArrowRightCircle,
+  Check,
+  Copy,
+  X,
+} from 'lucide-react';
 import { useLanguage } from '../context/language';
+
+const LESSON_CHECKS_KEY = 'ai_roadmap_2026_lesson_checks';
+
+function loadLessonState(stepId) {
+  if (!stepId) return { checked: [], answers: {} };
+  try {
+    const raw = localStorage.getItem(LESSON_CHECKS_KEY);
+    if (!raw) return { checked: [], answers: {} };
+    const all = JSON.parse(raw);
+    return {
+      checked: Array.isArray(all?.[stepId]?.checked) ? all[stepId].checked : [],
+      answers: all?.[stepId]?.answers && typeof all[stepId].answers === 'object' ? all[stepId].answers : {},
+    };
+  } catch {
+    return { checked: [], answers: {} };
+  }
+}
+
+function saveLessonState(stepId, checkedSet, answers) {
+  if (!stepId) return;
+  try {
+    const raw = localStorage.getItem(LESSON_CHECKS_KEY);
+    const all = raw ? JSON.parse(raw) : {};
+    all[stepId] = {
+      checked: Array.from(checkedSet),
+      answers,
+    };
+    localStorage.setItem(LESSON_CHECKS_KEY, JSON.stringify(all));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => {
   const { lang, t } = useLanguage();
   const [copied, setCopied] = useState(false);
-  const [checkedItems, setCheckedItems] = useState(() => new Set());
+  const [checkedItems, setCheckedItems] = useState(() => new Set(loadLessonState(step?.id).checked));
+  const [quizAnswers, setQuizAnswers] = useState(() => loadLessonState(step?.id).answers);
 
   if (!isOpen || !step || !step.lesson) return null;
 
@@ -15,6 +60,13 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
   const concept = lesson.concept[lang] || lesson.concept.en;
   const exercise = lesson.exercise[lang] || lesson.exercise.en;
   const nextStep = lesson.nextStep[lang] || lesson.nextStep.en;
+  const checklist = lesson.checklist || [];
+  const quiz = lesson.quiz || [];
+
+  const checklistDone = checklist.length === 0 || checkedItems.size >= checklist.length;
+  const solvedQuizCount = quiz.filter((q, idx) => quizAnswers[idx] === q.correctIndex).length;
+  const quizDone = quiz.length === 0 || solvedQuizCount === quiz.length;
+  const canComplete = step.completed || (checklistDone && quizDone);
 
   const handleCopy = () => {
     if (!lesson.snippet) return;
@@ -28,6 +80,15 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
       const next = new Set(prev);
       if (next.has(idx)) next.delete(idx);
       else next.add(idx);
+      saveLessonState(step.id, next, quizAnswers);
+      return next;
+    });
+  };
+
+  const selectQuizOption = (qIdx, optIdx) => {
+    setQuizAnswers((prev) => {
+      const next = { ...prev, [qIdx]: optIdx };
+      saveLessonState(step.id, checkedItems, next);
       return next;
     });
   };
@@ -154,7 +215,87 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
             </div>
           )}
 
-          {/* Section 5: Next Step */}
+          {/* Section 5: Knowledge Check Quiz */}
+          {quiz.length > 0 && (
+            <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+              <div className="flex items-center justify-between mb-3">
+                <h4 className="font-bold text-cyan-400 text-xs uppercase tracking-wider flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  {lang === 'ru' ? 'Подтверждение: Мини-проверка знаний' : 'Verify: Knowledge Check'}
+                </h4>
+                <span className={`text-[11px] font-mono ${quizDone ? 'text-emerald-400 font-bold' : 'text-slate-400'}`}>
+                  {solvedQuizCount} / {quiz.length}
+                </span>
+              </div>
+
+              <div className="space-y-4">
+                {quiz.map((q, qIdx) => {
+                  const selectedOpt = quizAnswers[qIdx];
+                  const isCorrect = selectedOpt === q.correctIndex;
+                  const isWrong = selectedOpt !== undefined && !isCorrect;
+
+                  return (
+                    <div key={qIdx} className="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5 space-y-2.5">
+                      <p className="text-xs sm:text-sm font-semibold text-slate-100 leading-snug">
+                        {qIdx + 1}. {q.question[lang] || q.question.en}
+                      </p>
+                      <div className="space-y-1.5">
+                        {q.options.map((opt, optIdx) => {
+                          const isSelected = selectedOpt === optIdx;
+                          const isRightChoice = isSelected && optIdx === q.correctIndex;
+                          const isWrongChoice = isSelected && optIdx !== q.correctIndex;
+
+                          return (
+                            <button
+                              key={optIdx}
+                              type="button"
+                              onClick={() => selectQuizOption(qIdx, optIdx)}
+                              className={`w-full text-left flex items-start gap-2.5 text-xs p-2.5 rounded-lg border transition-all cursor-pointer ${
+                                isRightChoice
+                                  ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200'
+                                  : isWrongChoice
+                                    ? 'bg-rose-500/15 border-rose-500/50 text-rose-200'
+                                    : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                              }`}
+                            >
+                              <span
+                                className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
+                                  isRightChoice
+                                    ? 'bg-emerald-500 border-emerald-400 text-slate-950'
+                                    : isWrongChoice
+                                      ? 'bg-rose-500 border-rose-400 text-white'
+                                      : 'border-slate-600 bg-slate-900'
+                                }`}
+                              >
+                                {isRightChoice && <Check className="w-2.5 h-2.5" />}
+                                {isWrongChoice && <X className="w-2.5 h-2.5" />}
+                              </span>
+                              <span>{opt[lang] || opt.en}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {isCorrect && q.explanation && (
+                        <p className="text-[11px] text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-2.5 py-1.5">
+                          {q.explanation[lang] || q.explanation.en}
+                        </p>
+                      )}
+                      {isWrong && (
+                        <p className="text-[11px] text-rose-300/90 bg-rose-500/10 border border-rose-500/20 rounded-lg px-2.5 py-1.5">
+                          {lang === 'ru'
+                            ? 'Не совсем точно — перечитайте ключевой концепт и попробуйте другой вариант.'
+                            : 'Not quite — review the core concept above and try another option.'}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Section 6: Next Step */}
           <div className="bg-slate-950/40 border border-slate-800/80 rounded-xl p-4 flex items-center gap-3">
             <span className="w-9 h-9 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary shrink-0">
               <ArrowRightCircle className="w-5 h-5" />
@@ -183,22 +324,47 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
           )}
 
           <div className="flex items-center gap-2 ml-auto">
+            {!step.completed && !canComplete && (
+              <span className="text-[11px] text-slate-400 hidden sm:inline">
+                {lang === 'ru'
+                  ? `Чеклист ${checkedItems.size}/${checklist.length} · Квиз ${solvedQuizCount}/${quiz.length}`
+                  : `Checklist ${checkedItems.size}/${checklist.length} · Quiz ${solvedQuizCount}/${quiz.length}`}
+              </span>
+            )}
             <button
+              type="button"
+              disabled={!canComplete}
               onClick={() => {
+                if (!canComplete) return;
                 onToggleStep(pathId, step.id);
               }}
-              className={`px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${
                 step.completed
-                  ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30'
-                  : 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20 hover:scale-105'
+                  ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 cursor-pointer'
+                  : canComplete
+                    ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20 hover:scale-105 cursor-pointer'
+                    : 'bg-slate-800/80 border border-slate-700 text-slate-500 cursor-not-allowed'
               }`}
+              title={
+                !canComplete
+                  ? (lang === 'ru'
+                      ? 'Отметьте все пункты чеклиста и ответьте верно на вопросы проверки'
+                      : 'Complete all checklist items and answer all quiz questions correctly')
+                  : undefined
+              }
             >
-              <span className="material-symbols-outlined text-sm">
-                {step.completed ? 'check_circle' : 'task_alt'}
-              </span>
+              {step.completed ? (
+                <span className="material-symbols-outlined text-sm">verified</span>
+              ) : canComplete ? (
+                <span className="material-symbols-outlined text-sm">task_alt</span>
+              ) : (
+                <Lock className="w-3.5 h-3.5" />
+              )}
               {step.completed
-                ? (lang === 'ru' ? 'Завершено' : 'Completed')
-                : (lang === 'ru' ? 'Отметить пройденным' : 'Mark as Done')}
+                ? (lang === 'ru' ? 'Подтверждено' : 'Verified')
+                : canComplete
+                  ? (lang === 'ru' ? 'Подтвердить прохождение' : 'Verify & Complete')
+                  : (lang === 'ru' ? 'Пройдите проверку' : 'Pass Verification')}
             </button>
           </div>
         </div>

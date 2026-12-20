@@ -36,6 +36,7 @@ export const ShareProgressModal = ({
       projects: JSON.parse(localStorage.getItem('ai_roadmap_2026_projects') || '[]'),
       pathsState: JSON.parse(localStorage.getItem('ai_roadmap_2026_paths_state') || '[]'),
       timelineState: JSON.parse(localStorage.getItem('ai_roadmap_2026_timeline_state') || '[]'),
+      lessonChecks: JSON.parse(localStorage.getItem('ai_roadmap_2026_lesson_checks') || '{}'),
       selectedPath: localStorage.getItem('ai_roadmap_2026_path') || 'developer',
     };
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportState, null, 2));
@@ -62,6 +63,7 @@ export const ShareProgressModal = ({
         if (parsed.projects) localStorage.setItem('ai_roadmap_2026_projects', JSON.stringify(parsed.projects));
         if (parsed.pathsState) localStorage.setItem('ai_roadmap_2026_paths_state', JSON.stringify(parsed.pathsState));
         if (parsed.timelineState) localStorage.setItem('ai_roadmap_2026_timeline_state', JSON.stringify(parsed.timelineState));
+        if (parsed.lessonChecks) localStorage.setItem('ai_roadmap_2026_lesson_checks', JSON.stringify(parsed.lessonChecks));
         if (parsed.selectedPath) localStorage.setItem('ai_roadmap_2026_path', parsed.selectedPath);
 
         if (onImportProgress) {
