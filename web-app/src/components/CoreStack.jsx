@@ -43,7 +43,7 @@ const CoreStack = ({ stack }) => {
           <h2 className="text-3xl lg:text-4xl font-bold">{t('coreStackTitle')}</h2>
         </div>
         <div className="text-on-surface-variant font-body-md border-b border-outline-variant hidden sm:block">
-          {lang === 'ru' ? 'Актуализация: Сентябрь 2026' : 'Verified: September 2026'}
+          {lang === 'ru' ? 'Актуализация: Декабрь 2026' : 'Verified: December 2026'}
         </div>
       </div>
       

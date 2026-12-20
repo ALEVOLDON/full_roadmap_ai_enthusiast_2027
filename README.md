@@ -28,7 +28,7 @@ Don't know where to begin? Eliminate analysis paralysis:
 ### Step 1: AI Literacy
 - **LLM Basics:** How tokens, context windows, and temperature work.
 - **Prompt Engineering & System Prompting:** Understanding reasoning models (system prompts, managing Extended Thinking, contextual prompting).
-- **Tools:** ChatGPT (o3-mini / GPT-4o / GPT-5), Claude (Claude 3.7 Sonnet / 3.5 Haiku, Artifacts / Claude Code CLI), Gemini (Gemini 2.5 Flash / Google AI Studio), v0.dev.
+- **Tools:** ChatGPT (GPT-6 / GPT-6 Luna), Claude (Claude Sonnet 5.5, Artifacts / Claude Code CLI), Gemini (Gemini 3.6 Flash / Gemini 4 / Google AI Studio), v0.dev.
 
 ### 🧪 PROJECT #1: "Smart Content Factory"
 **Why it matters:** 👉 This is the foundation for automating marketing, SMM, and content agencies.
@@ -60,7 +60,7 @@ Don't know where to begin? Eliminate analysis paralysis:
 **Goal:** Turn code into a service that people are willing to pay for.
 
 ### Step 1: SaaS Architecture
-- **UI & AI Integration:** Next.js 15 + Tailwind v4 + v0.dev + **Vercel AI SDK**.
+- **UI & AI Integration:** Next.js 16 + Tailwind v4 + v0.dev + **Vercel AI SDK 7**.
 - **Optimization & Routing:** Outperforming routing (Semantic Routing) and prompt caching to optimize API costs.
 - **Payments & Auth:** Stripe + Clerk.
 
@@ -115,14 +115,14 @@ Each of the 5 starter projects is designed with a dual-tier execution architectu
 
 ---
 
-## 🔥 CORE STACK 2026 (VERIFIED: SEPTEMBER 2026)
-- **Frontier Reasoning:** OpenAI GPT-5 / o3, Anthropic Claude 3.7 / 4 Sonnet, Google Gemini 3.8 / 3.7 Flash Thinking, DeepSeek-R1.
-- **Fast & High-Throughput:** Gemini 2.5 Flash, GPT-4o-mini, Llama 3.3 70B (Groq LPU).
-- **Autonomous CLI Agents:** Claude Code CLI, Cursor Agent, Antigravity, OpenHands, Qwen 2.5 Coder.
-- **Protocols:** Model Context Protocol (MCP 2.0).
-- **Orchestration & AI SDK:** LangGraph / PydanticAI / Vercel AI SDK 4+.
-- **Backend & Vector Stores:** Python 3.12 / FastAPI, pgvector (Supabase), Qdrant.
-- **Frontend:** React 19 / Next.js + Tailwind v4.
+## 🔥 CORE STACK 2026 (VERIFIED: DECEMBER 2026)
+- **Frontier Reasoning:** OpenAI GPT-6 / GPT-6.3, Anthropic Claude Sonnet 5.5 / Opus 5.5, Google Gemini 4 / 3.8 Flash, DeepSeek-V4.1-Flash.
+- **Fast & High-Throughput:** Gemini 3.6 Flash, GPT-6 Luna, Llama 4 (Scout / Maverick), Qwen4.
+- **Autonomous CLI Agents:** Claude Code CLI, Cursor Agent, Antigravity, OpenHands.
+- **Protocols:** Model Context Protocol (MCP 2026-07 / Streamable HTTP).
+- **Orchestration & AI SDK:** LangGraph / PydanticAI / Vercel AI SDK 7.
+- **Backend & Vector Stores:** Python 3.12+ / FastAPI, pgvector (Supabase), Qdrant.
+- **Frontend:** React 19 / Next.js 16 + Tailwind v4.
 
 ---
 

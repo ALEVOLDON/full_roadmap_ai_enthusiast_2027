@@ -34,7 +34,7 @@ export const paths = [
           snippet: `from openai import OpenAI
 client = OpenAI()
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     temperature=0.0,
     messages=[{"role": "user", "content": "List 3 tokenization risks in JSON: {\\"risks\\": []}"}],
     response_format={"type": "json_object"}
@@ -97,8 +97,8 @@ Rules:
             ru: 'Промпт-инжиниринг в 2026 году — это управление бюджетом размышлений (Test-Time Compute) и связка вызова функций с реальным кодом.',
           },
           concept: {
-            en: 'Dynamic model selection: use fast models (gpt-4o-mini, gemini-2.5-flash) for transformation, and frontier reasoning models for complex synthesis.',
-            ru: 'Динамический выбор модели: быстрые модели (gpt-4o-mini, gemini-2.5-flash) для трансформации, и reasoning-модели для глубокого синтеза.',
+            en: 'Dynamic model selection: use fast models (gpt-6-luna, gemini-3.6-flash) for transformation, and frontier reasoning models for complex synthesis.',
+            ru: 'Динамический выбор модели: быстрые модели (gpt-6-luna, gemini-3.6-flash) для трансформации, и reasoning-модели для глубокого синтеза.',
           },
           exercise: {
             en: 'Run Project #1 in your terminal: `python content_factory.py "AI Agents 2026" --demo --tone technical` and inspect the 5 generated formats.',
@@ -154,7 +154,7 @@ python content_factory.py "AI in 2026" --demo --tone technical`,
             ru: 'Запустите скрипт стриминга, выводящий токены в реальном времени и замеряющий время до первого токена (TTFT).',
           },
           snippet: `response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     messages=[{"role": "user", "content": "Explain SSE streaming in 2 sentences"}],
     stream=True
 )
@@ -284,7 +284,7 @@ if __name__ == "__main__":
 export const coreStack = [
   {
     category: { en: 'Frontier Reasoning', ru: 'Рассуждающие модели' },
-    tools: ['OpenAI GPT-5 / o3', 'Claude 3.7 / 4 Sonnet', 'Gemini 3.8 Thinking', 'DeepSeek-R1'],
+    tools: ['OpenAI GPT-6 / GPT-6.3', 'Claude Sonnet 5.5 / Opus 5.5', 'Gemini 4 / 3.8 Flash', 'DeepSeek-V4.1-Flash'],
   },
   {
     category: { en: 'Autonomous CLI Agents', ru: 'Терминальные агенты' },
@@ -292,19 +292,19 @@ export const coreStack = [
   },
   {
     category: { en: 'Fast & High-Throughput', ru: 'Быстрые модели' },
-    tools: ['Gemini 2.5 Flash', 'GPT-4o-mini', 'Llama 3.3 70B (Groq)', 'Phi-4'],
+    tools: ['Gemini 3.6 Flash', 'GPT-6 Luna', 'Llama 4 (Scout / Maverick)', 'Qwen4'],
   },
   {
     category: { en: 'Orchestration & MCP', ru: 'Оркестрация и MCP' },
-    tools: ['Model Context Protocol (MCP 2.0)', 'PydanticAI', 'LangGraph'],
+    tools: ['Model Context Protocol (MCP 2026-07)', 'PydanticAI', 'LangGraph'],
   },
   {
     category: { en: 'Backend & Data', ru: 'Бэкенд и Данные' },
-    tools: ['Python 3.12 / FastAPI', 'pgvector (Supabase)', 'Qdrant'],
+    tools: ['Python 3.12+ / FastAPI', 'pgvector (Supabase)', 'Qdrant'],
   },
   {
     category: { en: 'Frontend & UI', ru: 'Фронтенд' },
-    tools: ['React 19 / Next.js', 'Tailwind v4', 'Vercel AI SDK 4+'],
+    tools: ['React 19 / Next.js 16', 'Tailwind v4', 'Vercel AI SDK 7'],
   },
 ];
 
@@ -313,8 +313,8 @@ export const initialProjects = [
     id: 1,
     title: { en: 'Smart Content Factory', ru: 'Умная фабрика контента' },
     description: {
-      en: 'Turn a single idea into 5 publish-ready formats using OpenAI, Claude 3.7, or Gemini 2.5 with tone presets.',
-      ru: 'Превратите идею в 5 готовых форматов контента на базе OpenAI, Claude 3.7 или Gemini 2.5 с пресетами тона.',
+      en: 'Turn a single idea into 5 publish-ready formats using OpenAI GPT-6 Luna, Claude Sonnet 5.5, or Gemini 3.6 Flash with tone presets.',
+      ru: 'Превратите идею в 5 готовых форматов контента на базе OpenAI GPT-6 Luna, Claude Sonnet 5.5 или Gemini 3.6 Flash с пресетами тона.',
     },
     xp: 300,
     completed: false,
@@ -371,15 +371,15 @@ export const timelineStages = [
     id: 'q1',
     title: { en: 'Q1: Reasoning & Agents', ru: 'Q1: Рассуждения и Агенты' },
     description: {
-      en: 'Master OpenAI o3/GPT-5, Claude 3.7/4 reasoning patterns, FastMCP 2.0, and autonomous tool-use loops.',
-      ru: 'Освойте паттерны рассуждения OpenAI o3/GPT-5, Claude 3.7/4, FastMCP 2.0 и автономные циклы работы с инструментами.',
+      en: 'Master OpenAI GPT-6, Claude Sonnet 5.5 reasoning patterns, FastMCP, and autonomous tool-use loops.',
+      ru: 'Освойте паттерны рассуждения OpenAI GPT-6, Claude Sonnet 5.5, FastMCP и автономные циклы работы с инструментами.',
     },
     color: 'primary',
     active: true,
     tasks: [
       {
         id: 'q1-1',
-        label: { en: 'Study reasoning models (OpenAI o3/GPT-5, Claude 3.7/4)', ru: 'Изучить рассуждающие модели (OpenAI o3/GPT-5, Claude 3.7/4)' },
+        label: { en: 'Study reasoning models (OpenAI GPT-6, Claude Sonnet 5.5, Gemini 4)', ru: 'Изучить рассуждающие модели (OpenAI GPT-6, Claude Sonnet 5.5, Gemini 4)' },
         completed: false,
       },
       {
@@ -431,8 +431,8 @@ export const timelineStages = [
       ru: 'Глубокие агентные воркфлоу на PydanticAI, LangGraph и Vercel AI SDK. Продакшен-код с Claude Code.',
     },
     color: 'tertiary',
-    active: false,
-    dimmed: true,
+    active: true,
+    dimmed: false,
     tasks: [
       {
         id: 'q3-1',
@@ -460,8 +460,8 @@ export const timelineStages = [
       ru: 'Запустите мультиагентный микро-SaaS с семантической маршрутизацией, кэшированием промптов и Llama Guard.',
     },
     color: 'outline',
-    active: false,
-    dimmed: true,
+    active: true,
+    dimmed: false,
     tasks: [
       {
         id: 'q4-1',
@@ -486,8 +486,8 @@ export const timelineStages = [
 export const faqs = {
   en: [
     {
-      question: 'Is this roadmap updated for current frontier reasoning models (GPT-5, o3, Claude 3.7 / 4, Gemini 3.8)?',
-      answer: 'Yes. Extended thinking patterns (OpenAI GPT-5 / o3, Claude 3.7 / 4 Sonnet, Gemini 3.8 Thinking) and FastMCP orchestration are reflected across Level 01 (Beginner), Level 02 (Developer), and the Capstone Autonomous Coding Agent.',
+      question: 'Is this roadmap updated for current frontier reasoning models (GPT-6, Claude Sonnet 5.5, Gemini 4)?',
+      answer: 'Yes. Extended thinking patterns (OpenAI GPT-6, Claude Sonnet 5.5, Gemini 4 / 3.8 Flash) and FastMCP orchestration are reflected across Level 01 (Beginner), Level 02 (Developer), and the Capstone Autonomous Coding Agent.',
     },
     {
       question: 'Do I need a GPU to complete Level 02?',
@@ -500,8 +500,8 @@ export const faqs = {
   ],
   ru: [
     {
-      question: 'Обновлена ли эта дорожная карта под современные фронтирные модели (GPT-5, o3, Claude 3.7 / 4, Gemini 3.8)?',
-      answer: 'Да. Паттерны расширенного рассуждения (OpenAI GPT-5 / o3, Claude 3.7 / 4 Sonnet, Gemini 3.8 Thinking) и FastMCP-оркестрация встроены в Уровень 01 (Новичок), Уровень 02 (Разработчик) и автономного CLI-агента.',
+      question: 'Обновлена ли эта дорожная карта под современные фронтирные модели (GPT-6, Claude Sonnet 5.5, Gemini 4)?',
+      answer: 'Да. Паттерны расширенного рассуждения (OpenAI GPT-6, Claude Sonnet 5.5, Gemini 4 / 3.8 Flash) и FastMCP-оркестрация встроены в Уровень 01 (Новичок), Уровень 02 (Разработчик) и автономного CLI-агента.',
     },
     {
       question: 'Нужен ли мне GPU для прохождения Уровня 02?',
@@ -538,7 +538,7 @@ def read_doc(relative_path: str) -> str:
     {
       title: 'Reasoning System Prompting',
       icon: '🧠',
-      description: 'System prompting for reasoning models (Claude 3.7 Sonnet / OpenAI o3-mini).',
+      description: 'System prompting for reasoning models (Claude Sonnet 5.5 / OpenAI GPT-6).',
       code: `SYSTEM_PROMPT = """Think step-by-step before producing your final answer.
 Break down complex logic into explicit sub-tasks.
 State assumptions clearly."""`,
@@ -555,17 +555,17 @@ if cosine_similarity(query_emb, cached_emb) > 0.95:
       title: 'Thinking Budget & Test-Time Compute',
       icon: '⚙️',
       description: 'Configure reasoning depth dynamically across frontier reasoning models.',
-      code: `// Claude 3.7 Sonnet (Anthropic API)
+      code: `// Claude Sonnet 5.5 (Anthropic API)
 response = client.messages.create(
-    model="claude-3-7-sonnet-20250219",
+    model="claude-sonnet-5-5",
     thinking={"type": "enabled", "budget_tokens": 4096},
     max_tokens=8192,
     messages=[{"role": "user", "content": prompt}]
 )
 
-// OpenAI o3-mini (Reasoning Effort)
+// OpenAI GPT-6 Luna (Reasoning Effort)
 response = client.chat.completions.create(
-    model="o3-mini",
+    model="gpt-6-luna",
     reasoning_effort="high", # low | medium | high
     messages=[{"role": "user", "content": prompt}]
 )`,
@@ -592,7 +592,7 @@ def read_doc(relative_path: str) -> str:
     {
       title: 'Промптинг рассуждающих моделей',
       icon: '🧠',
-      description: 'Системные промпты для моделей с рассуждениями (Claude 3.7 Sonnet / OpenAI o3-mini).',
+      description: 'Системные промпты для моделей с рассуждениями (Claude Sonnet 5.5 / OpenAI GPT-6).',
       code: `SYSTEM_PROMPT = """Рассуждайте пошагово перед итоговым ответом.
 Разбивайте сложную логику на подзадачи.
 Явно указывайте допущения."""`,
@@ -609,17 +609,17 @@ if cosine_similarity(query_emb, cached_emb) > 0.95:
       title: 'Управление бюджетом мышления',
       icon: '⚙️',
       description: 'Динамическая настройка глубины рассуждения для фронтирных моделей.',
-      code: `# Claude 3.7 Sonnet (Anthropic API)
+      code: `# Claude Sonnet 5.5 (Anthropic API)
 response = client.messages.create(
-    model="claude-3-7-sonnet-20250219",
+    model="claude-sonnet-5-5",
     thinking={"type": "enabled", "budget_tokens": 4096},
     max_tokens=8192,
     messages=[{"role": "user", "content": prompt}]
 )
 
-# OpenAI o3-mini (Reasoning Effort)
+# OpenAI GPT-6 Luna (Reasoning Effort)
 response = client.chat.completions.create(
-    model="o3-mini",
+    model="gpt-6-luna",
     reasoning_effort="high",  # low | medium | high
     messages=[{"role": "user", "content": prompt}]
 )`,

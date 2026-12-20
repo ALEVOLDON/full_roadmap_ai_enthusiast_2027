@@ -15,7 +15,7 @@
 
 ## 🛠️ Собери: Практическое задание
 Создайте простой скрипт на Python или выполните запрос через cURL, который:
-1. Отправляет запрос к модели (например, `gpt-4o-mini` или `gemini-2.5-flash`).
+1. Отправляет запрос к модели (например, `gpt-6-luna` или `gemini-3.6-flash`).
 2. Принудительно выставляет `temperature=0.0` (полный детерминизм).
 3. Запрашивает ответ в строгом JSON-формате со списком из 3 ключевых рисков невнимания к токенизации.
 
@@ -27,7 +27,7 @@ from openai import OpenAI
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     temperature=0.0,
     messages=[
         {"role": "user", "content": "Перечисли 3 главных риска игнорирования токенизации при разработке ИИ-систем в формате JSON: {\"risks\": [\"...\"]}"}

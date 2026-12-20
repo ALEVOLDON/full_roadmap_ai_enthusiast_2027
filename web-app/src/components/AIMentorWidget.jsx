@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useLanguage } from '../context/language';
 
 const ROADMAP_SYSTEM_PROMPT = `You are the official AI Navigator for the "AI Roadmap 2026 — From Zero to Builder" website (https://alevoldon.github.io/full_roadmap_ai_enthusiast_2026/).
-Your role is to guide users strictly regarding this website, its 3 learning paths (Beginner, Developer, Money), 5 starter projects (01-content-factory, 02-telegram-mcp, 03-micro-saas, 04-multi-agent-orchestrator, 05-autonomous-agent-cli), the 2026 core tech stack (MCP 2.0, RAG, Claude 3.7 Sonnet, OpenAI o3/o3-mini, Gemini 3.8/3.7, DeepSeek-R1, Supabase pgvector, LangGraph, PydanticAI), and site features (Search, Quiz, Cheat Sheet 2026, Achievements, Progress Exporter).
+Your role is to guide users strictly regarding this website, its 3 learning paths (Beginner, Developer, Money), 5 starter projects (01-content-factory, 02-telegram-mcp, 03-micro-saas, 04-multi-agent-orchestrator, 05-autonomous-agent-cli), the 2026 core tech stack (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6 / GPT-6 Luna, Gemini 4 / 3.6 Flash, DeepSeek-V4.1-Flash, Supabase pgvector, LangGraph, PydanticAI), and site features (Search, Quiz, Cheat Sheet 2026, Achievements, Progress Exporter).
 Be helpful, concise, professional, and write in the user's language.`;
 
 export const AIMentorWidget = () => {
@@ -58,7 +58,7 @@ export const AIMentorWidget = () => {
 
     if (q.includes('ключ') || q.includes('key') || q.includes('groq') || q.includes('gemini') || q.includes('настро')) {
       return lang === 'ru'
-        ? 'Нажмите ⚙️ Настройки в шапке Ментора. Вставьте бесплатный API-ключ от Groq (console.groq.com) или Google Gemini (aistudio.google.com) для включения живых ответов моделей Llama 3.3 70B / Gemini 2.5 Flash в реальном времени!'
+        ? 'Нажмите ⚙️ Настройки в шапке Ментора. Вставьте бесплатный API-ключ от Groq (console.groq.com) или Google Gemini (aistudio.google.com) для включения живых ответов моделей Llama / Gemini 3.6 Flash в реальном времени!'
         : 'Click ⚙️ Settings in the Mentor header. Paste a free API key from Groq (console.groq.com) or Google Gemini (aistudio.google.com) to enable live real-time LLM responses!';
     }
 
@@ -96,7 +96,7 @@ export const AIMentorWidget = () => {
     if (q.includes('трек') || q.includes('path') || q.includes('уровн') || q.includes('level') || q.includes('новичок') || q.includes('разработчик') || q.includes('монетизаци')) {
       if (q.includes('новичок') || q.includes('beginner') || q.includes('1')) {
         return lang === 'ru'
-          ? 'Трек №1 "Новичок": основы LLM (токены, контекст, температура), системный промптинг рассуждающих моделей (Claude 3.7 Sonnet, OpenAI o3-mini/o1) и оркестрация без сложного кода.'
+          ? 'Трек №1 "Новичок": основы LLM (токены, контекст, температура), системный промптинг рассуждающих моделей (Claude Sonnet 5.5, OpenAI GPT-6, Gemini 4) и оркестрация без сложного кода.'
           : 'Path #1 "Beginner": LLM fundamentals, system prompting for reasoning models, and orchestration without complex code.';
       }
       if (q.includes('разработчик') || q.includes('developer') || q.includes('2')) {
@@ -106,8 +106,8 @@ export const AIMentorWidget = () => {
       }
       if (q.includes('монетизаци') || q.includes('money') || q.includes('3') || q.includes('бизнес')) {
         return lang === 'ru'
-          ? 'Трек №3 "Монетизация": деплой B2B сервисов (Next.js 15 + Tailwind v4 + Vercel AI SDK), семантическая маршрутизация, кэширование и платежи Stripe.'
-          : 'Path #3 "Money": B2B Micro-SaaS deployment (Next.js 15, Vercel AI SDK), semantic request caching, and Stripe payments.';
+          ? 'Трек №3 "Монетизация": деплой B2B сервисов (Next.js 16 + Tailwind v4 + Vercel AI SDK 7), семантическая маршрутизация, кэширование и платежи Stripe.'
+          : 'Path #3 "Money": B2B Micro-SaaS deployment (Next.js 16, Vercel AI SDK 7), semantic request caching, and Stripe payments.';
       }
       return lang === 'ru'
         ? 'Карта включает 3 трека обучения: 🟢 1. Новичок (Основы), 🟡 2. Разработчик (Агенты & MCP), 💰 3. Монетизация (Micro-SaaS). Вы можете пройти тест (кнопка 🧩 Пройти тест в шапке) для выбора оптимального пути!'
@@ -115,8 +115,8 @@ export const AIMentorWidget = () => {
     }
 
     return lang === 'ru'
-      ? `Я ИИ-Навигатор по этому сайту. Я отвечаю строго по материалам Дорожной карты ИИ 2026: трекам (Beginner/Developer/Money), 5 стартовым проектам #1–#5, стеку (MCP, RAG, Claude 3.7 Sonnet, OpenAI o3-mini) и функциям дашборда. Нажмите ⚙️ чтобы настроить бесплатный ключ Groq/Gemini!`
-      : `I am the AI Navigator for this 2026 AI Roadmap website. I strictly answer questions about our paths (Beginner/Developer/Money), 5 starter projects #1–#5, tech stack (MCP, RAG, Claude 3.7 Sonnet, OpenAI o3-mini), and dashboard tools. Click ⚙️ to configure a free Groq/Gemini key!`;
+      ? `Я ИИ-Навигатор по этому сайту. Я отвечаю строго по материалам Дорожной карты ИИ 2026: трекам (Beginner/Developer/Money), 5 стартовым проектам #1–#5, стеку (MCP, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash) и функциям дашборда. Нажмите ⚙️ чтобы настроить бесплатный ключ Groq/Gemini!`
+      : `I am the AI Navigator for this 2026 AI Roadmap website. I strictly answer questions about our paths (Beginner/Developer/Money), 5 starter projects #1–#5, tech stack (MCP, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash), and dashboard tools. Click ⚙️ to configure a free Groq/Gemini key!`;
   };
 
   const callLiveLLM = async (query) => {
@@ -151,7 +151,7 @@ export const AIMentorWidget = () => {
         const data = await response.json();
         return data?.choices?.[0]?.message?.content || null;
       } else if (provider === 'gemini') {
-        const geminiModels = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+        const geminiModels = ['gemini-3.6-flash', 'gemini-3.5-flash-lite'];
         for (const modelName of geminiModels) {
           try {
             const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey.trim()}`, {
@@ -272,7 +272,7 @@ export const AIMentorWidget = () => {
                   className="w-full bg-slate-900 border border-slate-800 text-white rounded-lg px-2.5 py-1.5 focus:outline-none"
                 >
                   <option value="groq">Groq Cloud (Llama 3.3 70B - Ultra Fast)</option>
-                  <option value="gemini">Google Gemini (Gemini 2.5 / 3.x Flash)</option>
+                  <option value="gemini">Google Gemini (Gemini 3.6 Flash / 3.5 Flash-Lite)</option>
                 </select>
               </div>
 

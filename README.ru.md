@@ -28,7 +28,7 @@
 ### Шаг 1: ИИ-грамотность
 - **База LLM:** Как работают токены, контекстные окна и температура.
 - **Промпт-инжиниринг и системные промпты:** Понимание рассуждающих моделей (системные промпты, управление Extended Thinking, контекстное промптирование).
-- **Инструменты:** ChatGPT (o3-mini / GPT-4o / GPT-5), Claude (Claude 3.7 Sonnet / 3.5 Haiku, Artifacts / Claude Code CLI), Gemini (Gemini 2.5 Flash / Google AI Studio), v0.dev.
+- **Инструменты:** ChatGPT (GPT-6 / GPT-6 Luna), Claude (Claude Sonnet 5.5, Artifacts / Claude Code CLI), Gemini (Gemini 3.6 Flash / Gemini 4 / Google AI Studio), v0.dev.
 
 ### 🧪 ПРОЕКТ №1: "Умная фабрика контента"
 **Почему это важно:** 👉 Это основа для автоматизации маркетинга, SMM и контент-агентств.
@@ -60,7 +60,7 @@
 **Цель:** Превратить код в сервис, за который люди готовы платить.
 
 ### Шаг 1: Архитектура SaaS
-- **Интеграция UI и ИИ:** Next.js 15+ + Tailwind v4 + v0.dev + **Vercel AI SDK**.
+- **Интеграция UI и ИИ:** Next.js 16 + Tailwind v4 + v0.dev + **Vercel AI SDK 7**.
 - **Оптимизация и маршрутизация:** Быстрая маршрутизация (Semantic Routing) и кэширование промптов для оптимизации затрат на API.
 - **Платежи и авторизация:** Stripe + Clerk.
 
@@ -115,14 +115,14 @@
 
 ---
 
-## 🔥 ОСНОВНОЙ СТЕК 2026 (АКТУАЛИЗАЦИЯ: СЕНТЯБРЬ 2026)
-- **Frontier Reasoning:** OpenAI GPT-5 / o3, Anthropic Claude 3.7 / 4 Sonnet, Google Gemini 3.8 / 3.7 Flash Thinking, DeepSeek-R1.
-- **Fast & Throughput:** Gemini 2.5 Flash, GPT-4o-mini, Llama 3.3 70B (Groq LPU).
-- **Терминальные агенты:** Claude Code CLI, Cursor Agent, Antigravity, OpenHands, Qwen 2.5 Coder.
-- **Протоколы:** Model Context Protocol (MCP 2.0).
-- **Оркестрация и AI SDK:** LangGraph / PydanticAI / Vercel AI SDK 4+.
-- **Бэкенд и векторные базы:** Python 3.12 / FastAPI, pgvector (Supabase), Qdrant.
-- **Фронтенд:** React 19 / Next.js + Tailwind v4.
+## 🔥 ОСНОВНОЙ СТЕК 2026 (АКТУАЛИЗАЦИЯ: ДЕКАБРЬ 2026)
+- **Frontier Reasoning:** OpenAI GPT-6 / GPT-6.3, Anthropic Claude Sonnet 5.5 / Opus 5.5, Google Gemini 4 / 3.8 Flash, DeepSeek-V4.1-Flash.
+- **Fast & Throughput:** Gemini 3.6 Flash, GPT-6 Luna, Llama 4 (Scout / Maverick), Qwen4.
+- **Терминальные агенты:** Claude Code CLI, Cursor Agent, Antigravity, OpenHands.
+- **Протоколы:** Model Context Protocol (MCP 2026-07 / Streamable HTTP).
+- **Оркестрация и AI SDK:** LangGraph / PydanticAI / Vercel AI SDK 7.
+- **Бэкенд и векторные базы:** Python 3.12+ / FastAPI, pgvector (Supabase), Qdrant.
+- **Фронтенд:** React 19 / Next.js 16 + Tailwind v4.
 
 ---
 
