@@ -163,9 +163,15 @@ app = FastAPI(
     description="Production B2B AI Contract Generator with vector semantic caching, token metering, and Stripe webhook.",
 )
 
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=cors_origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -396,16 +402,21 @@ async def stripe_webhook(request: Request, stripe_signature: Optional[str] = Hea
 
     if event_type == "checkout.session.completed":
         session = event.get("data", {}).get("object", {})
-        customer_email = session.get("customer_details", {}).get("email") or "demo@builder2026.ai"
+        customer_email = session.get("customer_details", {}).get("email")
+        if not customer_email:
+            raise HTTPException(status_code=400, detail="Missing customer email in Stripe checkout session.")
 
-        # Credit 50,000 tokens in SQLite database
+        # Credit 50,000 tokens strictly to the purchasing customer in SQLite database
         with get_db() as conn:
             cursor = conn.cursor()
             cursor.execute(
-                "UPDATE users SET tokens_balance = tokens_balance + 50000, plan = 'pro' WHERE email = ? OR api_key = 'demo_key_123'",
+                "UPDATE users SET tokens_balance = tokens_balance + 50000, plan = 'pro' WHERE email = ?",
                 (customer_email,),
             )
+            updated_rows = cursor.rowcount
             conn.commit()
+        if updated_rows == 0:
+            return {"status": "ignored", "reason": "no_matching_user", "processed_event": event_type}
         print(f"💰 [Stripe Webhook] Credited 50,000 tokens to: {customer_email}")
         return {"status": "success", "credited_tokens": 50000, "processed_event": event_type}
 
@@ -422,7 +433,7 @@ def serve_dashboard():
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>AI Contract Generator — Micro-SaaS 2026</title>
+    <title>AI Contract Generator — Micro-SaaS 2027</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>

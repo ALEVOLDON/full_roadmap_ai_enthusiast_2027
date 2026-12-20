@@ -38,9 +38,11 @@ WORKSPACE_DIR = (Path(__file__).parent / "workspace").resolve()
 # =====================================================================
 
 DANGEROUS_COMMANDS = [
-    "rm -rf /", "rm -rf /*", "mkfs", "dd if=", ":(){ :|:& };:",
+    "rm -rf /", "rm -rf /*", "rm -rf ~", "mkfs", "dd if=", ":(){ :|:& };:",
     "shutdown", "reboot", "format c:", "del /f /s /q c:",
+    "curl | sh", "curl | bash", "wget | sh", "powershell -enc", "../",
 ]
+ALLOWED_DEV_PREFIXES = ("python", "python3", "pytest", "git", "ls", "dir", "echo", "cat", "type")
 
 
 def resolve_safe_path(rel_path: str) -> Path:
@@ -58,11 +60,23 @@ def resolve_safe_path(rel_path: str) -> Path:
 
 
 def validate_shell_command(command: str) -> None:
-    """Block dangerous destructive commands."""
-    cmd_lower = command.lower()
+    """Enforce basic dev-command allowlist and block destructive shell patterns.
+
+    Note: In production, always run autonomous coding agents inside an isolated
+    Docker container or microVM (e.g., E2B) rather than directly on the host OS.
+    """
+    cmd_stripped = command.strip()
+    cmd_lower = cmd_stripped.lower()
     for dangerous in DANGEROUS_COMMANDS:
         if dangerous in cmd_lower:
             raise PermissionError(f"Security Alert: Blocked dangerous command pattern '{dangerous}'.")
+    if any(token in cmd_stripped for token in ("&&", "||", ";", "`", "$(", "|")):
+        raise PermissionError("Security Alert: Chained or piped shell commands are blocked in sandbox mode.")
+    first_token = cmd_lower.split()[0] if cmd_lower.split() else ""
+    if first_token not in ALLOWED_DEV_PREFIXES:
+        raise PermissionError(
+            f"Security Alert: Command '{first_token}' is not in the sandbox allowlist ({', '.join(ALLOWED_DEV_PREFIXES)})."
+        )
 
 
 # =====================================================================
@@ -471,7 +485,7 @@ class AutonomousAgent:
         # Step 10: Persist Execution Trace
         self.total_prompt_tokens = 620
         self.total_completion_tokens = 410
-        self.cost_usd = (620 / 1_000_000 * 0.15) + (410 / 1_000_000 * 0.60)
+        self.cost_usd = (620 / 1_000_000 * 0.10) + (410 / 1_000_000 * 0.50)
         self.save_trace("execution_trace.json")
 
         print("=" * 65)

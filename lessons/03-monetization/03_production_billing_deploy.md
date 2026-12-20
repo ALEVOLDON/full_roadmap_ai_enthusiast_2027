@@ -32,7 +32,7 @@ if event["type"] == "checkout.session.completed":
 Проверьте эндпоинты Проекта №3:
 1. Регистрация/вход и получение токена.
 2. Генерация договора с учётом квоты и семантического кэша.
-3. Проверка метрик экономии в `/api/stats`.
+3. Проверка метрик экономии в `/api/user/status`.
 
 ---
 
@@ -48,7 +48,7 @@ if event["type"] == "checkout.session.completed":
 Turning an AI prototype into a profitable B2B service requires per-user auth, token metering, rate limiting, and cryptographically verified **Stripe Webhooks** paired with a modern Next.js 16 + Vercel AI SDK 7 frontend.
 
 ## 🛠️ Build: Practical Exercise
-Inspect auth, token metering, and Stripe webhook verification in `projects/03-micro-saas/app/main.py`, then test contract generation and `/api/stats`.
+Inspect auth, token metering, and Stripe webhook verification in `projects/03-micro-saas/app/main.py`, then test contract generation and `/api/user/status`.
 
 ## 📋 Verify: Self-Checklist
 - [ ] Understand why plan upgrades must rely on verified Stripe webhook signatures.
