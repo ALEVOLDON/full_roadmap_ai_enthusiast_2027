@@ -278,7 +278,8 @@ function App() {
       />
       <Sidebar />
 
-      <main className="lg:ml-64 pt-24 sm:pt-28 px-4 sm:px-6 lg:px-12 pb-24 max-w-7xl mx-auto">
+      <div className="lg:pl-64">
+        <main className="w-full max-w-[1440px] mx-auto pt-24 sm:pt-28 px-4 sm:px-8 xl:px-12 pb-24">
         <section className="mb-section-gap">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
             <div className="lg:col-span-7">
@@ -365,7 +366,8 @@ function App() {
         <FAQ />
 
         <FinalCTA />
-      </main>
+        </main>
+      </div>
 
       <Footer />
 
