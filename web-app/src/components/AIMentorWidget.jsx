@@ -215,7 +215,7 @@ export const AIMentorWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-space-grotesk">
+    <div className={`fixed bottom-6 right-6 font-space-grotesk ${isOpen ? 'z-50' : 'z-30'}`}>
       {!isOpen ? (
         <button
           onClick={() => setIsOpen(true)}

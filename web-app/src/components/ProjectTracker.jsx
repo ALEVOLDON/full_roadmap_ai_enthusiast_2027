@@ -50,13 +50,13 @@ const ProjectTracker = ({ projects, onToggle }) => {
           >
             <TiltCard
               maxTilt={2.5}
-              className={`glass-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 ${getBorderColor(index)}`}
+              className={`glass-panel p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 ${getBorderColor(index)}`}
             >
-            <div className="flex items-start sm:items-center gap-4 sm:gap-6">
-              <div className={`w-12 h-12 shrink-0 rounded flex items-center justify-center font-bold font-space-grotesk ${getBadgeColor(index)} border`}>
+            <div className="flex items-start sm:items-center gap-3 sm:gap-6 min-w-0 flex-1">
+              <div className={`w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded flex items-center justify-center font-bold font-space-grotesk ${getBadgeColor(index)} border`}>
                 0{index + 1}
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   {project.badge === 'flagship' && (
                     <span className="w-6 h-6 rounded-md bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
@@ -86,13 +86,13 @@ const ProjectTracker = ({ projects, onToggle }) => {
                   <button
                     type="button"
                     onClick={() => handleCopyCmd(project)}
-                    className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 hover:border-secondary/50 text-[11px] font-mono text-cyan-300/90 hover:text-cyan-200 transition-colors cursor-pointer max-w-full"
+                    className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 hover:border-secondary/50 text-[11px] font-mono text-cyan-300/90 hover:text-cyan-200 transition-colors cursor-pointer max-w-full overflow-hidden"
                     title={lang === 'ru' ? 'Скопировать команду запуска демо' : 'Copy demo CLI command'}
                   >
                     <span className="material-symbols-outlined text-[13px] shrink-0">
                       {copiedId === project.id ? 'check' : 'terminal'}
                     </span>
-                    <span className="truncate max-w-[260px] sm:max-w-[420px]">
+                    <span className="truncate min-w-0">
                       {copiedId === project.id ? t('copied') : project.demoCmd}
                     </span>
                   </button>

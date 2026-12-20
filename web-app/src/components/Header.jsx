@@ -21,8 +21,8 @@ const Header = ({ onOpenCheatSheet, onOpenShare, onOpenQuiz }) => {
 
   return (
     <>
-      <header className="fixed top-0 w-full border-b border-white/10 bg-slate-900/75 backdrop-blur-xl flex justify-between items-center px-4 sm:px-8 h-16 max-w-full mx-auto z-50 font-space-grotesk tracking-tight">
-        <div className="flex items-center gap-3 sm:gap-7 min-w-0">
+      <header className="fixed top-0 w-full border-b border-white/10 bg-slate-900/75 backdrop-blur-xl flex justify-between items-center px-3 sm:px-8 h-16 max-w-full mx-auto z-50 font-space-grotesk tracking-tight">
+        <div className="flex items-center gap-2 sm:gap-7 min-w-0">
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden text-slate-300 hover:text-white p-1 flex-shrink-0 focus:outline-none cursor-pointer"
@@ -31,10 +31,10 @@ const Header = ({ onOpenCheatSheet, onOpenShare, onOpenQuiz }) => {
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
-          <a href="#" className="flex items-center gap-2 font-bold text-slate-100 hover:text-white transition-colors whitespace-nowrap">
-            <span className="w-2 h-2 rounded-full bg-gradient-to-tr from-primary to-secondary shadow-[0_0_10px_rgba(76,215,246,0.7)]"></span>
-            <span className="text-base sm:text-lg tracking-tight">AI Roadmap</span>
-            <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-primary/15 text-primary border border-primary/25">
+          <a href="#" className="flex items-center gap-1.5 sm:gap-2 font-bold text-slate-100 hover:text-white transition-colors whitespace-nowrap min-w-0">
+            <span className="w-2 h-2 rounded-full bg-gradient-to-tr from-primary to-secondary shadow-[0_0_10px_rgba(76,215,246,0.7)] shrink-0"></span>
+            <span className="text-sm sm:text-lg tracking-tight">AI Roadmap</span>
+            <span className="hidden sm:inline-block text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-primary/15 text-primary border border-primary/25">
               2027
             </span>
           </a>
