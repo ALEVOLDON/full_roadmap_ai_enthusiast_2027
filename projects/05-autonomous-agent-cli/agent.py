@@ -323,7 +323,7 @@ class AutonomousAgent:
     ):
         self.thinking_mode = thinking_mode
         self.api_key = os.getenv("OPENAI_API_KEY", "")
-        self.model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+        self.model = model or os.getenv("OPENAI_MODEL", "gpt-6-luna")
         self.max_steps = max_steps
         self.max_cost_usd = max_cost_usd
 

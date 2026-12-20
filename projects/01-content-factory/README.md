@@ -16,7 +16,7 @@ Turn one idea into five publish-ready content formats using the OpenAI API.
 
 ## Key Features & Production Engineering
 
-- **Real Multi-Provider Support**: Calls real APIs for OpenAI (`gpt-4o-mini`), Anthropic Claude (`claude-3-7-sonnet`), and Google Gemini (`gemini-2.5-flash`).
+- **Real Multi-Provider Support**: Calls real APIs for OpenAI (`gpt-6-luna`), Anthropic Claude (`claude-sonnet-5-5`), and Google Gemini (`gemini-3.6-flash`).
 - **Telemetry & Cost Tracking**: Calculates exact input/output tokens and estimated dollar cost per generation pass.
 - **Resilience**: Exponential backoff retries handling network blips and rate limits.
 - **Tone Presets**: Standard, Casual, Corporate, and Technical presets.

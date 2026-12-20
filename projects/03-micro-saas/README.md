@@ -10,7 +10,7 @@ Architectural B2B Micro-SaaS template featuring vector cosine semantic caching, 
 - **Embedded Web Dashboard**: Interactive UI served at `http://localhost:8000/` allowing users to test generation, verify cache hits, copy markdown contracts, and inspect token balances.
 - **Token Metering & Auth**: Header-based authentication (`X-API-Key: demo_key_123`) connected to SQLite database (`saas.db`) with automatic token deduction.
 - **Stripe Webhook Listener**: Validates `Stripe-Signature` via `stripe.Webhook.construct_event` and automatically credits token balance upon successful checkout events.
-- **Dual Engine (Live LLM + Offline)**: Integrates OpenAI API (`gpt-4o-mini`) when `OPENAI_API_KEY` is present, with procedural corporate legal engine ensuring 100% offline testability.
+- **Dual Engine (Live LLM + Offline)**: Integrates OpenAI API (`gpt-6-luna`) when `OPENAI_API_KEY` is present, with procedural corporate legal engine ensuring 100% offline testability.
 
 ## Architecture
 

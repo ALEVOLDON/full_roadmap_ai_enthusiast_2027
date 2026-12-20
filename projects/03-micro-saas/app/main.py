@@ -234,7 +234,7 @@ def generate_contract_llm(req: ContractRequest) -> str:
                 f"Term & Termination, Confidentiality, Dispute Resolution under {req.jurisdiction}, and Signatures block."
             )
             resp = client.chat.completions.create(
-                model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+                model=os.getenv("OPENAI_MODEL", "gpt-6-luna"),
                 messages=[
                     {"role": "system", "content": "You are a professional corporate attorney. Generate formal, highly detailed Markdown contracts."},
                     {"role": "user", "content": prompt}

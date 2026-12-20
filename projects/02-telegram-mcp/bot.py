@@ -40,7 +40,7 @@ def generate_llm_answer(query: str, context_snippets: List[Dict[str, Any]]) -> s
         try:
             from openai import OpenAI
             client = OpenAI(api_key=api_key)
-            model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+            model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
             user_prompt = f"Context from Second Brain:\n{context_str}\n\nUser Question: {query}"
             response = client.chat.completions.create(

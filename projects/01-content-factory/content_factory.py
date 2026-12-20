@@ -3,7 +3,7 @@
 
 Generates 5 publish-ready content formats from a single raw idea.
 Features:
-- Multi-provider abstraction: OpenAI, Anthropic Claude (3.7 Sonnet), Google Gemini (2.5 Flash)
+- Multi-provider abstraction: OpenAI (GPT-6 Luna), Anthropic Claude (Sonnet 5.5), Google Gemini (3.6 Flash)
 - Tone of Voice presets: standard, casual, corporate, technical
 - Automatic exponential backoff retries for network resilience
 - Real-time token usage telemetry and cost estimation (USD)
@@ -68,8 +68,8 @@ avoid generic filler, and make every piece ready to copy-paste without editing.
 Tone guidance: {tone_guidance}"""
 
 MODEL_PRICING = {
-    "openai": {"model": os.getenv("OPENAI_MODEL", "gpt-4o-mini"), "in_cost": 0.15, "out_cost": 0.60},
-    "claude": {"model": os.getenv("ANTHROPIC_MODEL", "claude-3-7-sonnet-20250219"), "in_cost": 3.00, "out_cost": 15.00},
+    "openai": {"model": os.getenv("OPENAI_MODEL", "gpt-6-luna"), "in_cost": 0.10, "out_cost": 0.50},
+    "claude": {"model": os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5"), "in_cost": 2.00, "out_cost": 10.00},
     "gemini": {"model": os.getenv("GEMINI_MODEL", "gemini-3.6-flash"), "in_cost": 0.75, "out_cost": 3.75},
 }
 
