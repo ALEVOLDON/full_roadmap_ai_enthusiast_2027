@@ -21,7 +21,12 @@ from typing import Any, Dict, List, Optional
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from mcp.server.fastmcp import FastMCP
+try:
+    # MCP Python SDK v2+ (2026-07 spec): FastMCP renamed to MCPServer
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:
+    # Backwards compatibility with MCP Python SDK v1.x
+    from mcp.server.fastmcp import FastMCP
 
 DOCS_DIR = Path(__file__).parent / "knowledge_base"
 mcp = FastMCP("second-brain-mcp")
