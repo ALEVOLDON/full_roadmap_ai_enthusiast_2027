@@ -29,7 +29,6 @@ dist-ssr/
 .DS_Store
 Thumbs.db
 .pytest_cache/
-.agents/
 .qodo/
 
 # Generated demo outputs & agent workspaces
