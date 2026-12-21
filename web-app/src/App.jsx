@@ -22,6 +22,7 @@ import AIMentorWidget from './components/AIMentorWidget';
 import Achievements from './components/Achievements';
 import PathQuizModal from './components/PathQuizModal';
 import LessonModal from './components/LessonModal';
+import CertificateModal from './components/CertificateModal';
 import Hero3DScene from './components/Hero3DScene';
 
 function mergeTimelineState(saved) {
@@ -47,6 +48,7 @@ function App() {
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isCheatSheetOpen, setIsCheatSheetOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
+  const [isCertificateOpen, setIsCertificateOpen] = useState(false);
   const [activeLesson, setActiveLesson] = useState(null);
 
   const [projects, setProjects] = useState(() => {
@@ -450,6 +452,7 @@ function App() {
 
         <FinalCTA
           onStartCourse={handleStartOrContinue}
+          onOpenCertificate={() => setIsCertificateOpen(true)}
           completedSteps={completedSteps}
           totalLessons={flatLessons.length}
           nextLessonTitle={
@@ -504,6 +507,9 @@ function App() {
             ? () => openLessonAtIndex(activeLessonIdx + 1)
             : null
         }
+        onOpenCertificate={
+          completedSteps >= flatLessons.length ? () => setIsCertificateOpen(true) : undefined
+        }
         onToggleStep={(pathId, stepId) => {
           handleToggleStep(pathId, stepId);
           setActiveLesson((prev) => prev ? {
@@ -511,6 +517,13 @@ function App() {
             step: { ...prev.step, completed: !prev.step.completed }
           } : null);
         }}
+      />
+
+      <CertificateModal
+        isOpen={isCertificateOpen}
+        onClose={() => setIsCertificateOpen(false)}
+        completedSteps={completedSteps}
+        totalLessons={flatLessons.length}
       />
 
       <div className="fixed top-1/4 -right-64 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>

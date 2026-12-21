@@ -5,6 +5,7 @@ import { paths, initialProjects } from '../data/content';
 import PathSelector from '../components/PathSelector';
 import LessonModal from '../components/LessonModal';
 import ProjectTracker from '../components/ProjectTracker';
+import CertificateModal from '../components/CertificateModal';
 
 function renderWithLang(ui, lang = 'en') {
   localStorage.setItem('ai_roadmap_lang', lang);
@@ -261,5 +262,45 @@ describe('ProjectTracker Proof URL', () => {
 
     const link = screen.getByRole('link', { name: /Verified Build/i });
     expect(link).toHaveAttribute('href', 'https://github.com/user/content-factory');
+  });
+});
+
+describe('CertificateModal', () => {
+  it('keeps download disabled until all lessons are completed and a name is entered', () => {
+    renderWithLang(
+      <CertificateModal
+        isOpen={true}
+        onClose={vi.fn()}
+        completedSteps={3}
+        totalLessons={15}
+      />,
+      'en'
+    );
+
+    const downloadBtn = screen.getByRole('button', { name: /Download PNG/i });
+    expect(downloadBtn).toBeDisabled();
+    expect(screen.getByText(/12 left/i)).toBeInTheDocument();
+  });
+
+  it('enables download and includes course link in social share buttons when completed', () => {
+    renderWithLang(
+      <CertificateModal
+        isOpen={true}
+        onClose={vi.fn()}
+        completedSteps={15}
+        totalLessons={15}
+      />,
+      'en'
+    );
+
+    const input = screen.getByLabelText(/Full Name for Certificate/i);
+    fireEvent.change(input, { target: { value: 'Alex Johnson' } });
+
+    const downloadBtn = screen.getByRole('button', { name: /Download PNG/i });
+    expect(downloadBtn).toBeEnabled();
+    expect(localStorage.getItem('ai_roadmap_2026_cert_name')).toBe('Alex Johnson');
+
+    const telegramLink = screen.getByRole('link', { name: /Telegram/i });
+    expect(telegramLink.getAttribute('href')).toContain('alevoldon.github.io%2Ffull_roadmap_ai_enthusiast_2027');
   });
 });

@@ -1,9 +1,9 @@
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, Award, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../context/language';
 
 const REPO_URL = 'https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2027';
 
-const FinalCTA = ({ onStartCourse, completedSteps = 0, totalLessons = 15, nextLessonTitle }) => {
+const FinalCTA = ({ onStartCourse, onOpenCertificate, completedSteps = 0, totalLessons = 15, nextLessonTitle }) => {
   const { lang } = useLanguage();
 
   const isStarted = completedSteps > 0 && completedSteps < totalLessons;
@@ -36,14 +36,41 @@ const FinalCTA = ({ onStartCourse, completedSteps = 0, totalLessons = 15, nextLe
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          {isFinished && onOpenCertificate && (
+            <button
+              type="button"
+              onClick={onOpenCertificate}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/20 hover:opacity-95 transition-all cursor-pointer"
+            >
+              <Award className="w-4 h-4" />
+              <span>{lang === 'ru' ? 'Получить сертификат' : 'Get Certificate'}</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => (onStartCourse ? onStartCourse() : window.scrollTo({ top: 0, behavior: 'smooth' }))}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white text-xs sm:text-sm font-bold shadow-lg shadow-primary/20 hover:opacity-95 transition-all cursor-pointer"
+            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              isFinished
+                ? 'border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 hover:text-white'
+                : 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20 hover:opacity-95'
+            }`}
           >
             <span>{buttonLabel}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
+
+          {!isFinished && onOpenCertificate && (
+            <button
+              type="button"
+              onClick={onOpenCertificate}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 hover:text-white text-xs sm:text-sm font-medium transition-all cursor-pointer"
+              title={lang === 'ru' ? 'Предпросмотр бесплатного сертификата' : 'Preview free certificate'}
+            >
+              <Award className="w-3.5 h-3.5 text-emerald-400" />
+              <span>{lang === 'ru' ? 'Сертификат' : 'Certificate'}</span>
+            </button>
+          )}
 
           <a
             href={REPO_URL}

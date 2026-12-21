@@ -14,6 +14,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Award,
   X,
 } from 'lucide-react';
 import { useLanguage } from '../context/language';
@@ -61,6 +62,7 @@ export const LessonModal = ({
   trackLabel,
   onPrev,
   onNext,
+  onOpenCertificate,
 }) => {
   const { lang, t } = useLanguage();
   const [copied, setCopied] = useState(false);
@@ -472,10 +474,20 @@ export const LessonModal = ({
             {step.completed && !onNext && (
               <button
                 type="button"
-                onClick={onClose}
-                className="px-3.5 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 hover:scale-105 transition-all cursor-pointer"
+                onClick={() => {
+                  if (onOpenCertificate) {
+                    onClose();
+                    onOpenCertificate();
+                  } else {
+                    onClose();
+                  }
+                }}
+                className="px-3.5 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 hover:scale-105 transition-all cursor-pointer inline-flex items-center gap-1.5"
               >
-                {lang === 'ru' ? 'Завершить курс' : 'Finish Course'}
+                <Award className="w-3.5 h-3.5" />
+                {onOpenCertificate
+                  ? (lang === 'ru' ? 'Получить сертификат' : 'Get Certificate')
+                  : (lang === 'ru' ? 'Завершить курс' : 'Finish Course')}
               </button>
             )}
           </div>
