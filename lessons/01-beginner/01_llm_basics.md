@@ -5,10 +5,10 @@
 ---
 
 <a name="русская-версия"></a>
-## 🎯 Зачем это нужно знать в 2026 году
-В 2026 году модели уже не просто предсказывают следующее слово — они умеют динамически распределять вычислительные ресурсы (Test-Time Compute) во время генерации ответа. Однако базовые физические ограничения языковых моделей остались неизменными:
+## 🎯 Зачем это нужно знать в 2027 году
+В 2027 году модели уже не просто предсказывают следующее слово — они умеют динамически распределять вычислительные ресурсы (Test-Time Compute) во время генерации ответа. Однако базовые физические ограничения языковых моделей остались неизменными:
 1. **Токенизация:** LLM видит не буквы или слова, а числовые ID токенов (в среднем 1 токен ≈ 3-4 символа на английском, или 1-2 символа на кириллице).
-2. **Контекстное окно и затухание внимания (Attention Drift):** Модели с окном 1M–2M токенов (Gemini 2.5/3.8) легко вмещают целые книги, но ключевые инструкции в середине длинного контекста часто теряют вес («lost in the middle»).
+2. **Контекстное окно и затухание внимания (Attention Drift):** Модели с окном 1M–2M токенов (Gemini 3.6 Flash / Gemini 4) легко вмещают целые книги, но ключевые инструкции в середине длинного контекста часто теряют вес («lost in the middle»).
 3. **Параметры сэмплирования:** `temperature` (креативность vs детерминизм) и `top_p`. Для кода и структурированного вывода температура всегда должна быть `<= 0.2`.
 
 ---
@@ -65,8 +65,8 @@ print(response.choices[0].message.content)
 ---
 
 <a name="english-version"></a>
-## 🎯 Why This Matters in 2026
-In 2026, frontier models dynamically scale reasoning at inference time. Yet, the foundational mechanics of LLMs remain essential:
+## 🎯 Why This Matters in 2027
+In 2027, frontier models dynamically scale reasoning at inference time. Yet, the foundational mechanics of LLMs remain essential:
 1. **Tokenization:** LLMs operate on token IDs, not raw characters (1 token ≈ 4 English characters).
 2. **Context Windows & Attention Drift:** Even with 1M+ context limits, instructions buried in the middle can be neglected.
 3. **Sampling Parameters:** Keep `temperature <= 0.2` for deterministic code and data workflows.

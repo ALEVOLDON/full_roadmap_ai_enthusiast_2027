@@ -5,7 +5,7 @@
 ---
 
 <a name="русская-версия"></a>
-## 🎯 Зачем это нужно знать в 2026 году
+## 🎯 Зачем это нужно знать в 2027 году
 В production-системах вызовы LLM без потоковой передачи (Streaming) создают ощущение «зависшего» интерфейса (Time-To-First-Token может составлять 3–8 секунд на моделях рассуждения).
 Streaming через Server-Sent Events (SSE) возвращает первые токены за <400 мс, а экспоненциальный бэкофф (Exponential Backoff) предотвращает падение сервиса при минутных лимитах (HTTP 429 / 503).
 
@@ -85,7 +85,7 @@ if __name__ == "__main__":
 ---
 
 <a name="english-version"></a>
-## 🎯 Why This Matters in 2026
+## 🎯 Why This Matters in 2027
 Production AI apps rely on SSE streaming to minimize perceived latency (TTFT < 500ms) and exponential backoff to survive rate limits.
 
 ## 🛠️ Build: Practical Exercise

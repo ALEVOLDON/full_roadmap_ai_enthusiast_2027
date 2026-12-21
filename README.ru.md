@@ -1,4 +1,4 @@
-# Дорожная карта ИИ 2027 — От нуля до разработчика
+# VectorPath — Дорожная карта ИИ-инженера 2027
 
 ![Обложка Дорожной карты ИИ 2027](assets/cover.jpg)
 
@@ -10,7 +10,7 @@
 
 ## Быстрый старт
 
-- **[Интерактивная панель](https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/)** — трекер шагов, проектов, XP и шпаргалка
+- **[Интерактивная панель](https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/)** — 15 пошаговых уроков с подсказками, 6 стартовых проектов, экспорт прогресса и бесплатный PNG-сертификат
 - **Новичок в LLM?** Начните с [Трека 1: Основы](#1-основы-context-engineering-и-инструменты)
 - **Есть опыт разработки?** Переходите к [Треку 2: Агенты, RAG и MCP](#2-разработчик-агенты-rag-и-mcp)
 - **Запускаете продукт?** Смотрите [Трек 3: Production и монетизация](#3-production-evals-безопасность-и-монетизация)
@@ -29,7 +29,7 @@
 - **База LLM:** токенизация, контекстные окна, температура, структурированный вывод (Structured Outputs).
 - **Context Engineering и Agent Skills:** бюджет рассуждений (Thinking Budget / `reasoning_effort`), модульные навыки `SKILL.md`, tool calling.
 - **Инструменты:** ChatGPT (`GPT-6` / `GPT-6 Luna`), Claude (`Claude Sonnet 5.5`, Claude Code CLI), Gemini (`Gemini 3.6 Flash` / `Gemini 4`, Google AI Studio).
-- **Уроки:** [`lessons/01-beginner/`](lessons/01-beginner/)
+- **Уроки (5):** [`lessons/01-beginner/`](lessons/01-beginner/)
 
 ### Проект 1: Умная фабрика контента
 Превращает одну идею в пять форматов (саммари, пост в Telegram, тред в X, рассылка, сценарий на 60 секунд) с пресетами тональности, ретраями и телеметрией стоимости токенов.
@@ -47,7 +47,7 @@
 - **Бэкенд и SDK:** Python 3.12+ (FastAPI), PydanticAI, LangGraph, OpenAI SDK.
 - **Model Context Protocol (MCP 2026-07):** локальные `stdio`-серверы и удалённый `Streamable HTTP` с Bearer/OAuth-авторизацией.
 - **RAG и поиск:** чанкинг, гибридный поиск, pgvector (Supabase), Qdrant, цитирование источников.
-- **Уроки:** [`lessons/02-developer/`](lessons/02-developer/)
+- **Уроки (5):** [`lessons/02-developer/`](lessons/02-developer/)
 
 ### Проект 2: Telegram-бот «Второй мозг» + FastMCP-сервер
 RAG-бот, отвечающий строго по вашим Markdown/PDF-документам со ссылками на источники, в связке с FastMCP-сервером и защитой от Path Traversal.
@@ -67,7 +67,7 @@ RAG-бот, отвечающий строго по вашим Markdown/PDF-до�
 - **Evals и Observability:** golden datasets, детерминированные проверки, LLM-as-a-Judge, трассировка OpenTelemetry / Langfuse.
 - **Безопасность агентов:** изолированные песочницы (Docker / E2B), Human-in-the-Loop подтверждения, защита от indirect prompt injection.
 - **Биллинг и авторизация:** верифицированные вебхуки Stripe, учёт токенов на пользователя, rate limiting.
-- **Уроки:** [`lessons/03-monetization/`](lessons/03-monetization/)
+- **Уроки (5):** [`lessons/03-monetization/`](lessons/03-monetization/)
 
 ### Проект 3: B2B Микро-SaaS
 ИИ-генератор юридических договоров с SQLite-авторизацией, векторным семантическим кэшем, статистикой токенов и проверкой подписи Stripe-вебхуков.

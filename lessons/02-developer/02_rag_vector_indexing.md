@@ -5,9 +5,9 @@
 ---
 
 <a name="русская-версия"></a>
-## 🎯 Зачем это нужно знать в 2026 году
+## 🎯 Зачем это нужно знать в 2027 году
 RAG (Retrieval-Augmented Generation) решает проблему галлюцинаций LLM и позволяет работать с закрытыми приватными данными.
-В 2026 году RAG перестал быть «просто закинуть текст в базу»:
+В 2027 году RAG перестал быть «просто закинуть текст в базу»:
 1. **Чанкирование с перекрытием (Chunking + Overlap):** Текст делится на фрагменты (обычно 400–600 токенов) с нахлёстом (50–100 токенов), чтобы смысл предложений на стыке не терялся.
 2. **Векторный поиск (Vector Similarity):** Текст переводится в математические векторы. Косинусное сходство (Cosine Similarity) находит наиболее близкие по смыслу пассажи независимо от точных совпадений слов.
 3. **Grounded Citations (Строгое цитирование):** Модели запрещается придумывать факты — ответ строится строго с ссылкой на имя файла и номер чанка.
@@ -53,7 +53,7 @@ search: prompt injection guardrails
 ---
 
 <a name="english-version"></a>
-## 🎯 Why This Matters in 2026
+## 🎯 Why This Matters in 2027
 RAG grounds LLM responses in verifiable factual context through chunking, vector embeddings, and strict attribution.
 
 ## 🛠️ Build: Practical Exercise

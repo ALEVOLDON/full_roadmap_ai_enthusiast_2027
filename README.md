@@ -1,4 +1,4 @@
-# AI Roadmap 2027 — From Zero to Builder
+# VectorPath — AI Engineering Roadmap 2027
 
 ![AI Roadmap 2027 Cover](assets/cover.jpg)
 
@@ -10,7 +10,7 @@ A practical, project-driven curriculum for building production AI systems: from 
 
 ## Quick Start
 
-- **[Interactive Dashboard](https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/)** — track steps, projects, XP, and cheatsheets
+- **[Interactive Dashboard](https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/)** — 15 guided lessons with progressive hints, 6 starter projects, progress export, and a free downloadable PNG certificate
 - **New to LLMs?** Start with [Track 1: Foundations](#1-foundations-context-engineering--tools)
 - **Software developer?** Jump to [Track 2: Agents & Data](#2-developer-agents-rag--mcp)
 - **Shipping a product?** Go to [Track 3: Production & Monetization](#3-production-evals-security--monetization)
@@ -29,7 +29,7 @@ Each project works in two modes:
 - **LLM Fundamentals:** tokenization, context windows, temperature, structured outputs.
 - **Context Engineering & Agent Skills:** reasoning budgets (Thinking Budget / `reasoning_effort`), modular `SKILL.md` instructions, tool calling.
 - **Core Tools:** ChatGPT (`GPT-6` / `GPT-6 Luna`), Claude (`Claude Sonnet 5.5`, Claude Code CLI), Gemini (`Gemini 3.6 Flash` / `Gemini 4`, Google AI Studio).
-- **Lessons:** [`lessons/01-beginner/`](lessons/01-beginner/)
+- **Lessons (5):** [`lessons/01-beginner/`](lessons/01-beginner/)
 
 ### Project 1: Smart Content Factory
 Turn one raw idea into five publish-ready formats (summary, Telegram post, X thread, newsletter, 60-second video script) with tone presets, retries, and token cost telemetry.
@@ -47,7 +47,7 @@ Turn one raw idea into five publish-ready formats (summary, Telegram post, X thr
 - **Backend & SDKs:** Python 3.12+ (FastAPI), PydanticAI, LangGraph, OpenAI SDK.
 - **Model Context Protocol (MCP 2026-07):** local `stdio` servers and remote `Streamable HTTP` with Bearer/OAuth auth.
 - **RAG & Retrieval:** chunking, hybrid search, pgvector (Supabase), Qdrant, citations.
-- **Lessons:** [`lessons/02-developer/`](lessons/02-developer/)
+- **Lessons (5):** [`lessons/02-developer/`](lessons/02-developer/)
 
 ### Project 2: Second Brain Telegram Bot + FastMCP Server
 A grounded RAG Telegram bot answering strictly from local Markdown/PDF documents with citations, paired with a FastMCP server enforcing path-traversal protection.
@@ -67,7 +67,7 @@ A grounded RAG Telegram bot answering strictly from local Markdown/PDF documents
 - **Evals & Observability:** golden datasets, deterministic assertions, LLM-as-a-Judge, OpenTelemetry / Langfuse traces.
 - **Agentic Security:** sandboxed execution (Docker / E2B), Human-in-the-Loop approval gates, indirect prompt-injection defense.
 - **Billing & Auth:** verified Stripe Webhooks, per-user token metering, rate limiting.
-- **Lessons:** [`lessons/03-monetization/`](lessons/03-monetization/)
+- **Lessons (5):** [`lessons/03-monetization/`](lessons/03-monetization/)
 
 ### Project 3: B2B Micro-SaaS
 AI contract generator with SQLite auth, cosine vector semantic caching, token stats, and signed Stripe webhook handling.

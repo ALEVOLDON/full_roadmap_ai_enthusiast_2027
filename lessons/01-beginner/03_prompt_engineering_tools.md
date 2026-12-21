@@ -20,7 +20,7 @@ cd projects/01-content-factory
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python content_factory.py "ИИ-агенты в 2026 году" --demo --tone technical
+python content_factory.py "ИИ-агенты в 2027 году" --demo --tone technical
 ```
 
 Изучите, как один промпт трансформируется в 5 различных форматов (саммари, пост для Telegram, тред, рассылка, видео-сценарий) с точным контролем тона и телеметрии затрат.
@@ -59,7 +59,7 @@ Modern prompt engineering has evolved into **Context Engineering**: managing tes
 Run Project #1:
 ```bash
 cd projects/01-content-factory
-python content_factory.py "AI Agents in 2026" --demo --tone technical
+python content_factory.py "AI Agents in 2027" --demo --tone technical
 ```
 
 <details>

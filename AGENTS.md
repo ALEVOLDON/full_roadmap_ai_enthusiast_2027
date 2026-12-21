@@ -5,7 +5,7 @@ This file is the canonical project memory and engineering contract for coding ag
 ## Repository Map
 
 - `README.md` / `README.ru.md` — Primary English and Russian roadmap entrypoints (keep concise, engineering-first, no hype or emoji clutter).
-- `lessons/01-beginner/`, `lessons/02-developer/`, `lessons/03-monetization/` — Bilingual (RU + EN) hands-on curriculum lessons (9 total).
+- `lessons/01-beginner/`, `lessons/02-developer/`, `lessons/03-monetization/` — Bilingual (RU + EN) hands-on curriculum lessons (15 total — 5 per track).
 - `projects/01..06/` — 6 standalone Python starter projects. Every project MUST support offline zero-key execution (`--demo` or offline fallback) alongside Live API mode.
 - `web-app/` — Interactive React 19 + Vite 8 + Tailwind v4 dashboard deployed to GitHub Pages (`https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/`).
 - `tests/test_projects_smoke.py` — Automated pytest smoke tests for all 6 starter projects (runs in `.github/workflows/ci-projects.yml`).
