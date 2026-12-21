@@ -50,6 +50,18 @@ python projects/02-telegram-mcp/mcp_server.py --cli
 - `read: rag_architecture_2026.md` (чтение документа)
 - `read: ../../README.md` (проверка срабатывания защиты `Access Denied`)
 
+<details>
+<summary>💡 Подсказка 1: начните с команды tools</summary>
+
+Сначала введите в CLI команду `tools`, чтобы увидеть список всех зарегистрированных инструментов и их аргументов.
+</details>
+
+<details>
+<summary>💡 Подсказка 2: проверка защиты пути</summary>
+
+При вызове `read: ../../README.md` ожидается `Access Denied` — это подтверждает, что путь заперт внутри `knowledge_base/`.
+</details>
+
 ---
 
 ## 📋 Проверь: Чеклист самопроверки
@@ -73,6 +85,18 @@ Test FastMCP tools and directory traversal protections:
 ```bash
 python projects/02-telegram-mcp/mcp_server.py --cli
 ```
+
+<details>
+<summary>💡 Hint 1: Start with the tools command</summary>
+
+In the CLI prompt, type `tools` first to see every registered tool name and its expected arguments.
+</details>
+
+<details>
+<summary>💡 Hint 2: Verify path traversal defense</summary>
+
+When testing `read: ../../README.md`, look for `Access Denied` — that confirms `Path.resolve()` stays locked inside `knowledge_base/`.
+</details>
 
 ## 📋 Verify: Self-Checklist
 - [ ] `@mcp.tool()` and `@mcp.resource()` registered correctly.

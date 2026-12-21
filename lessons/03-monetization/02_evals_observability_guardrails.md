@@ -35,6 +35,18 @@ Eval-раннер проверит:
 - соблюдение бюджета стоимости и лимита шагов;
 - прохождение защитных проверок (Path Traversal / отсутствие небезопасных команд).
 
+<details>
+<summary>💡 Подсказка 1: порядок запуска команд</summary>
+
+Запускайте `agent.py --demo` ДО `eval_runner.py` — раннер читает файл `workspace/execution_trace.json`, который создаёт агент.
+</details>
+
+<details>
+<summary>💡 Подсказка 2: разбор трассировки</summary>
+
+Откройте `workspace/execution_trace.json`, чтобы посмотреть каждый шаг, расход токенов и оценку стоимости.
+</details>
+
 ---
 
 ## 📋 Проверь: Чеклист самопроверки
@@ -60,6 +72,18 @@ cd projects/05-autonomous-agent-cli
 python agent.py --demo
 python eval_runner.py
 ```
+
+<details>
+<summary>💡 Hint 1: Execution order matters</summary>
+
+Run `agent.py --demo` BEFORE `eval_runner.py` — the evaluator reads `workspace/execution_trace.json` produced by the agent.
+</details>
+
+<details>
+<summary>💡 Hint 2: Inspect the trace directly</summary>
+
+Open `workspace/execution_trace.json` to inspect each step, token count, and cost estimate directly.
+</details>
 
 ## 📋 Verify: Self-Checklist
 - [ ] Ran `agent.py --demo` and `eval_runner.py` with a passing eval score.

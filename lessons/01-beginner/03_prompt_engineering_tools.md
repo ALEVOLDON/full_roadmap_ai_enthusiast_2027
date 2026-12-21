@@ -25,6 +25,18 @@ python content_factory.py "ИИ-агенты в 2026 году" --demo --tone tec
 
 Изучите, как один промпт трансформируется в 5 различных форматов (саммари, пост для Telegram, тред, рассылка, видео-сценарий) с точным контролем тона и телеметрии затрат.
 
+<details>
+<summary>💡 Подсказка 1: активация venv на macOS/Linux</summary>
+
+На macOS и Linux активируйте виртуальное окружение командой `source .venv/bin/activate` вместо `.venv\Scripts\activate`.
+</details>
+
+<details>
+<summary>💡 Подсказка 2: проверка без ключа</summary>
+
+В режиме `--demo` API-ключ не нужен — перезапустите скрипт с `--tone casual` и `--tone corporate` и сравните файлы в `output/`.
+</details>
+
 ---
 
 ## 📋 Проверь: Чеклист самопроверки
@@ -49,6 +61,18 @@ Run Project #1:
 cd projects/01-content-factory
 python content_factory.py "AI Agents in 2026" --demo --tone technical
 ```
+
+<details>
+<summary>💡 Hint 1: Virtual environment activation</summary>
+
+On macOS/Linux activate the virtual environment with `source .venv/bin/activate` instead of `.venv\Scripts\activate`.
+</details>
+
+<details>
+<summary>💡 Hint 2: Zero-key verification</summary>
+
+No API key is required in `--demo` mode — re-run with `--tone casual` and `--tone corporate` and compare files inside `output/`.
+</details>
 
 ## 📋 Verify: Self-Checklist
 - [ ] 5 output files generated in `output/`.

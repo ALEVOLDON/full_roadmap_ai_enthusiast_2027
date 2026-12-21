@@ -34,6 +34,18 @@ if event["type"] == "checkout.session.completed":
 2. Генерация договора с учётом квоты и семантического кэша.
 3. Проверка метрик экономии в `/api/user/status`.
 
+<details>
+<summary>💡 Подсказка 1: сырое тело для проверки подписи</summary>
+
+Передавайте в `stripe.Webhook.construct_event` сырое тело запроса (`await request.body()`) — повторная сериализация JSON сломает подпись `Stripe-Signature`.
+</details>
+
+<details>
+<summary>💡 Подсказка 2: проверка счётчиков квот</summary>
+
+Вызовите `/api/user/status` до и после генерации, чтобы увидеть обновление счётчиков токенов и экономии кэша.
+</details>
+
 ---
 
 ## 📋 Проверь: Чеклист самопроверки
@@ -49,6 +61,18 @@ Turning an AI prototype into a profitable B2B service requires per-user auth, to
 
 ## 🛠️ Build: Practical Exercise
 Inspect auth, token metering, and Stripe webhook verification in `projects/03-micro-saas/app/main.py`, then test contract generation and `/api/user/status`.
+
+<details>
+<summary>💡 Hint 1: Verify against the raw body</summary>
+
+Pass the raw unparsed request body (`await request.body()`) into `stripe.Webhook.construct_event` — re-serializing JSON breaks the HMAC signature.
+</details>
+
+<details>
+<summary>💡 Hint 2: Check metering deltas</summary>
+
+Test `/api/user/status` before and after a generation request to watch token usage and cache savings update.
+</details>
 
 ## 📋 Verify: Self-Checklist
 - [ ] Understand why plan upgrades must rely on verified Stripe webhook signatures.

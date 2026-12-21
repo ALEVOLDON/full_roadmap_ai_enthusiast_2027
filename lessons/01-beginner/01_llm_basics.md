@@ -38,6 +38,18 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
+<details>
+<summary>💡 Подсказка 1: обязательное условие для JSON-режима</summary>
+
+При использовании `response_format={"type": "json_object"}` слово «JSON» обязательно должно присутствовать в самом тексте промпта, иначе API вернёт ошибку валидации.
+</details>
+
+<details>
+<summary>💡 Подсказка 2: как проверить детерминизм</summary>
+
+Если ответы слегка отличаются при повторе, убедитесь, что передано `temperature=0.0`, и проверяйте результат через `json.loads()` вместо визуального сравнения.
+</details>
+
 ---
 
 ## 📋 Проверь: Чеклист самопроверки
@@ -61,6 +73,18 @@ In 2026, frontier models dynamically scale reasoning at inference time. Yet, the
 
 ## 🛠️ Build: Practical Exercise
 Write a Python script that invokes an LLM with `temperature=0.0` and demands structured JSON containing 3 risks of token blindness.
+
+<details>
+<summary>💡 Hint 1: JSON mode requirement</summary>
+
+Include the word "JSON" explicitly in the user prompt when using `response_format={"type": "json_object"}` — OpenAI rejects the call otherwise.
+</details>
+
+<details>
+<summary>💡 Hint 2: Verifying determinism</summary>
+
+If the output still differs slightly across runs, verify you passed `temperature=0.0` and validate with `json.loads()` rather than visual inspection.
+</details>
 
 ## 📋 Verify: Self-Checklist
 - [ ] Output parses as valid JSON.

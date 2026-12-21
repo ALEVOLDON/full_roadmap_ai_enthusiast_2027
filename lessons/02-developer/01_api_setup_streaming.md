@@ -58,6 +58,18 @@ if __name__ == "__main__":
     stream_reasoning("Объясни в трёх предложениях разницу между REST и MCP.")
 ```
 
+<details>
+<summary>💡 Подсказка 1: буферизация вывода</summary>
+
+Обязательно передавайте `flush=True` в `print()` (или используйте `sys.stdout.flush()`), иначе буферизация Python скроет эффект стриминга.
+</details>
+
+<details>
+<summary>💡 Подсказка 2: точный замер TTFT</summary>
+
+Фиксируйте `start = time.time()` прямо перед вызовом API, а `first_token_time` — на первом непустом чанке `delta.content`.
+</details>
+
 ---
 
 ## 📋 Проверь: Чеклист самопроверки
@@ -78,6 +90,18 @@ Production AI apps rely on SSE streaming to minimize perceived latency (TTFT < 5
 
 ## 🛠️ Build: Practical Exercise
 Run the streaming script above to observe real-time token streaming and calculate TTFT.
+
+<details>
+<summary>💡 Hint 1: Avoid stdout buffering</summary>
+
+Always pass `flush=True` to `print()` (or call `sys.stdout.flush()`) — otherwise Python buffers stdout and hides the real-time streaming effect.
+</details>
+
+<details>
+<summary>💡 Hint 2: Measuring TTFT accurately</summary>
+
+Record `start = time.time()` right before the API call and capture `first_token_time` on the first non-empty `delta.content` chunk.
+</details>
 
 ## 📋 Verify: Self-Checklist
 - [ ] Output streams live to stdout without blocking.

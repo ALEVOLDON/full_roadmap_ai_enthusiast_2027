@@ -26,6 +26,18 @@ search: prompt injection guardrails
 ```
 Изучите, как индекс возвращает топ-3 наиболее релевантных фрагмента с указанием `score` (от 0.0 до 1.0) и пути к документу.
 
+<details>
+<summary>💡 Подсказка 1: рабочая директория</summary>
+
+Запускайте команду из папки `projects/02-telegram-mcp`, чтобы индекс корректно нашёл директорию `knowledge_base/`.
+</details>
+
+<details>
+<summary>💡 Подсказка 2: сравните точный и перефразированный запросы</summary>
+
+Сравните `score` для точного термина (`search: prompt injection`) и перефразированного запроса, чтобы увидеть отличие TF-IDF от dense-эмбеддингов.
+</details>
+
 ---
 
 ## 📋 Проверь: Чеклист самопроверки
@@ -51,6 +63,18 @@ cd projects/02-telegram-mcp
 python mcp_server.py --cli
 ```
 Try queries like `search: prompt injection guardrails` or `search: Model Context Protocol`.
+
+<details>
+<summary>💡 Hint 1: Working directory</summary>
+
+Run the command from inside `projects/02-telegram-mcp` so `knowledge_base/` resolves cleanly.
+</details>
+
+<details>
+<summary>💡 Hint 2: Compare exact vs. paraphrased queries</summary>
+
+Compare scores for an exact term (`search: prompt injection`) versus a paraphrase to see the difference between TF-IDF and dense embeddings.
+</details>
 
 ## 📋 Verify: Self-Checklist
 - [ ] CLI returns top matching chunks with relevance score and citation.

@@ -32,6 +32,18 @@ def pick_model(task_complexity: str) -> str:
     return "gpt-6-luna"              # Fast transformation & drafts
 ```
 
+<details>
+<summary>💡 Подсказка 1: удобный способ отправить запросы</summary>
+
+Откройте `http://127.0.0.1:8000/docs`, чтобы удобно отправлять тестовые запросы через Swagger UI без ручного `curl`.
+</details>
+
+<details>
+<summary>💡 Подсказка 2: как поймать cache hit</summary>
+
+Во втором запросе сохраните близкий смысл (например, NDA для стартапа), чтобы косинусное сходство превысило порог и вернулось `cached: true`.
+</details>
+
 ---
 
 ## 📋 Проверь: Чеклист самопроверки
@@ -52,6 +64,18 @@ Shipping an AI demo is easy; keeping healthy SaaS margins at scale requires **Se
 
 ## 🛠️ Build: Practical Exercise
 Run **Project #3 (`projects/03-micro-saas`)** with `uvicorn app.main:app --reload`, send two semantically similar contract requests via `/docs`, and observe the cache hit (`cached: true`).
+
+<details>
+<summary>💡 Hint 1: Use Swagger UI for quick testing</summary>
+
+Open `http://127.0.0.1:8000/docs` in your browser to send test requests interactively without hand-writing `curl`.
+</details>
+
+<details>
+<summary>💡 Hint 2: Triggering a cache hit</summary>
+
+On the second request, keep the meaning very close (e.g. NDA for a startup) so cosine similarity passes the cache threshold and returns `cached: true`.
+</details>
 
 ## 📋 Verify: Self-Checklist
 - [ ] Understand Provider Prompt Caching vs. Backend Semantic Vector Cache.
