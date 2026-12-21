@@ -3,7 +3,7 @@ import { BookOpen } from 'lucide-react';
 import { useLanguage } from '../context/language';
 import TiltCard from './TiltCard';
 
-const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep, onOpenLesson }) => {
+const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep, onOpenLesson, nextStepId }) => {
   const { lang, t } = useLanguage();
 
   const getColorClasses = (color) => {
@@ -89,6 +89,11 @@ const PathSelector = ({ paths, selectedPath, onSelect, onToggleStep, onOpenLesso
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
+                    {!step.completed && nextStepId === step.id && (
+                      <span className="px-1.5 py-0.5 rounded bg-secondary/20 border border-secondary/40 text-secondary text-[9px] font-bold uppercase tracking-wider">
+                        {lang === 'ru' ? 'Далее' : 'Next'}
+                      </span>
+                    )}
                     {step.lesson && (
                       <button
                         type="button"

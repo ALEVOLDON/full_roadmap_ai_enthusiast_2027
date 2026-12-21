@@ -12,6 +12,8 @@ import {
   Copy,
   HelpCircle,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   X,
 } from 'lucide-react';
 import { useLanguage } from '../context/language';
@@ -48,7 +50,18 @@ function saveLessonState(stepId, checkedSet, answers) {
   }
 }
 
-export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => {
+export const LessonModal = ({
+  isOpen,
+  onClose,
+  step,
+  pathId,
+  onToggleStep,
+  lessonIndex,
+  totalLessons,
+  trackLabel,
+  onPrev,
+  onNext,
+}) => {
   const { lang, t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [revealedHints, setRevealedHints] = useState(0);
@@ -108,7 +121,11 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
             </span>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-primary font-inter block">
-                {lang === 'ru' ? 'Практический мини-урок' : 'Hands-on Mini-Lesson'}
+                {typeof lessonIndex === 'number' && totalLessons
+                  ? (lang === 'ru'
+                      ? `Урок ${lessonIndex + 1} из ${totalLessons}${trackLabel ? ` · ${trackLabel}` : ''}`
+                      : `Lesson ${lessonIndex + 1} of ${totalLessons}${trackLabel ? ` · ${trackLabel}` : ''}`)
+                  : (lang === 'ru' ? 'Практический мини-урок' : 'Hands-on Mini-Lesson')}
               </span>
               <h3 className="text-lg font-bold text-white font-space-grotesk">{title}</h3>
             </div>
@@ -121,6 +138,15 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
             <X className="w-4 h-4" />
           </button>
         </div>
+
+        {typeof lessonIndex === 'number' && totalLessons > 0 && (
+          <div className="h-1 bg-slate-800/80 w-full shrink-0">
+            <div
+              className="h-full bg-gradient-to-r from-primary via-secondary to-tertiary transition-all duration-300"
+              style={{ width: `${Math.round(((lessonIndex + 1) / totalLessons) * 100)}%` }}
+            />
+          </div>
+        )}
 
         {/* Modal Scrollable Body */}
         <div className="p-6 space-y-6 overflow-y-auto font-space-grotesk text-sm">
@@ -376,7 +402,17 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
             </a>
           )}
 
-          <div className="flex items-center gap-2 ml-auto">
+          <div className="flex flex-wrap items-center gap-2 ml-auto">
+            {onPrev && (
+              <button
+                type="button"
+                onClick={onPrev}
+                className="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors flex items-center gap-1 cursor-pointer"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                {lang === 'ru' ? 'Назад' : 'Prev'}
+              </button>
+            )}
             {!step.completed && !canComplete && (
               <span className="text-[11px] text-slate-400 hidden sm:inline">
                 {lang === 'ru'
@@ -419,6 +455,29 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
                   ? (lang === 'ru' ? 'Подтвердить прохождение' : 'Verify & Complete')
                   : (lang === 'ru' ? 'Пройдите проверку' : 'Pass Verification')}
             </button>
+            {onNext && (
+              <button
+                type="button"
+                onClick={onNext}
+                className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer ${
+                  step.completed
+                    ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20 hover:scale-105'
+                    : 'bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700'
+                }`}
+              >
+                {lang === 'ru' ? 'Следующий урок' : 'Next Lesson'}
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+            {step.completed && !onNext && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-3.5 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 hover:scale-105 transition-all cursor-pointer"
+              >
+                {lang === 'ru' ? 'Завершить курс' : 'Finish Course'}
+              </button>
+            )}
           </div>
         </div>
       </div>

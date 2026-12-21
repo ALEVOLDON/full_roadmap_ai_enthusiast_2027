@@ -90,6 +90,22 @@ describe('PathSelector', () => {
 
     expect(screen.getByText('Review')).toBeInTheDocument();
   });
+
+  it('highlights the next recommended lesson with a Next badge', () => {
+    renderWithLang(
+      <PathSelector
+        paths={paths}
+        selectedPath="beginner"
+        onSelect={vi.fn()}
+        onToggleStep={vi.fn()}
+        onOpenLesson={vi.fn()}
+        nextStepId="b1"
+      />,
+      'en'
+    );
+
+    expect(screen.getByText('Next')).toBeInTheDocument();
+  });
 });
 
 describe('LessonModal verification gate', () => {
@@ -169,6 +185,33 @@ describe('LessonModal verification gate', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Hide Hints/i }));
     expect(screen.queryByText(/Hint 1:/i)).not.toBeInTheDocument();
+  });
+
+  it('renders step-by-step course progress and Prev/Next navigation', () => {
+    const onPrev = vi.fn();
+    const onNext = vi.fn();
+
+    renderWithLang(
+      <LessonModal
+        isOpen={true}
+        onClose={vi.fn()}
+        step={{ ...firstStep, completed: true }}
+        pathId="beginner"
+        onToggleStep={vi.fn()}
+        lessonIndex={1}
+        totalLessons={15}
+        trackLabel="Level 01 · Beginner"
+        onPrev={onPrev}
+        onNext={onNext}
+      />,
+      'en'
+    );
+
+    expect(screen.getByText(/Lesson 2 of 15 · Level 01 · Beginner/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Prev/i }));
+    expect(onPrev).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole('button', { name: /Next Lesson/i }));
+    expect(onNext).toHaveBeenCalledTimes(1);
   });
 });
 

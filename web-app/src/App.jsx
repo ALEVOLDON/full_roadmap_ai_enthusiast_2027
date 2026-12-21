@@ -242,6 +242,35 @@ function App() {
   const completedItems = completedSteps + completedTimelineTasks + completedProjects;
   const globalProgress = Math.round((completedItems / totalItems) * 100);
 
+  const flatLessons = pathsState.flatMap((p) =>
+    p.steps
+      .filter((s) => s.lesson)
+      .map((s) => ({
+        step: s,
+        pathId: p.id,
+        trackLevel: p.level,
+        trackTitle: p.title,
+      }))
+  );
+  const nextRecommendedIdx = flatLessons.findIndex((item) => !item.step.completed);
+  const nextRecommended = nextRecommendedIdx >= 0 ? flatLessons[nextRecommendedIdx] : null;
+  const activeLessonIdx = activeLesson
+    ? flatLessons.findIndex((item) => item.step.id === activeLesson.step.id)
+    : -1;
+  const activeLessonMeta = activeLessonIdx >= 0 ? flatLessons[activeLessonIdx] : null;
+
+  const openLessonAtIndex = (idx) => {
+    const target = flatLessons[idx];
+    if (!target) return;
+    setSelectedPath(target.pathId);
+    setActiveLesson({ step: target.step, pathId: target.pathId });
+  };
+
+  const handleStartOrContinue = () => {
+    if (flatLessons.length === 0) return;
+    openLessonAtIndex(nextRecommendedIdx >= 0 ? nextRecommendedIdx : 0);
+  };
+
   const pathProgresses = {
     beginner: pathsState.find(p => p.id === 'beginner')?.progress || 0,
     developer: pathsState.find(p => p.id === 'developer')?.progress || 0,
@@ -302,7 +331,11 @@ function App() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-slate-300 mb-5">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                <span>{lang === 'ru' ? '3 трека · 9 уроков · 6 практических проектов' : '3 Tracks · 9 Lessons · 6 Hands-on Projects'}</span>
+                <span>
+                  {lang === 'ru'
+                    ? `3 трека · ${totalSteps} уроков · ${projects.length} практических проектов`
+                    : `3 Tracks · ${totalSteps} Lessons · ${projects.length} Hands-on Projects`}
+                </span>
               </div>
 
               <motion.h1
@@ -325,6 +358,34 @@ function App() {
                 {t('heroSubtitle')}
               </motion.p>
 
+              <div className="flex flex-wrap items-center gap-3 mb-5">
+                <button
+                  type="button"
+                  onClick={handleStartOrContinue}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-sm shadow-lg shadow-primary/25 hover:scale-[1.02] transition-all cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-base">
+                    {completedSteps === 0 ? 'play_arrow' : nextRecommended ? 'resume' : 'verified'}
+                  </span>
+                  <span>
+                    {completedSteps === 0
+                      ? (lang === 'ru' ? `Начать курс (0/${flatLessons.length})` : `Start Course (0/${flatLessons.length})`)
+                      : nextRecommended
+                        ? (lang === 'ru'
+                            ? `Продолжить: урок ${nextRecommendedIdx + 1}/${flatLessons.length}`
+                            : `Continue: Lesson ${nextRecommendedIdx + 1}/${flatLessons.length}`)
+                        : (lang === 'ru'
+                            ? `Курс пройден (${flatLessons.length}/${flatLessons.length})`
+                            : `Course Complete (${flatLessons.length}/${flatLessons.length})`)}
+                  </span>
+                </button>
+                {nextRecommended && (
+                  <span className="text-xs text-slate-400 font-mono truncate max-w-xs">
+                    {lang === 'ru' ? 'Далее:' : 'Next:'} {nextRecommended.step.label[lang] || nextRecommended.step.label.en}
+                  </span>
+                )}
+              </div>
+
               <div className="max-w-md">
                 <SearchFilter
                   searchQuery={searchQuery}
@@ -345,7 +406,11 @@ function App() {
               selectedPath={selectedPath}
               onSelect={setSelectedPath}
               onToggleStep={handleToggleStep}
-              onOpenLesson={(step, pathId) => setActiveLesson({ step, pathId })}
+              onOpenLesson={(step, pathId) => {
+                setSelectedPath(pathId);
+                setActiveLesson({ step, pathId });
+              }}
+              nextStepId={nextRecommended?.step?.id}
             />
           ) : (
             <div className="glass-panel p-8 text-center text-slate-400 font-space-grotesk text-sm my-4">
@@ -417,6 +482,19 @@ function App() {
         onClose={() => setActiveLesson(null)}
         step={activeLesson?.step}
         pathId={activeLesson?.pathId}
+        lessonIndex={activeLessonIdx >= 0 ? activeLessonIdx : undefined}
+        totalLessons={flatLessons.length}
+        trackLabel={
+          activeLessonMeta
+            ? `${activeLessonMeta.trackLevel[lang] || activeLessonMeta.trackLevel.en} · ${activeLessonMeta.trackTitle[lang] || activeLessonMeta.trackTitle.en}`
+            : undefined
+        }
+        onPrev={activeLessonIdx > 0 ? () => openLessonAtIndex(activeLessonIdx - 1) : null}
+        onNext={
+          activeLessonIdx >= 0 && activeLessonIdx < flatLessons.length - 1
+            ? () => openLessonAtIndex(activeLessonIdx + 1)
+            : null
+        }
         onToggleStep={(pathId, stepId) => {
           handleToggleStep(pathId, stepId);
           setActiveLesson((prev) => prev ? {
