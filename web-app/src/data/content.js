@@ -1595,6 +1595,18 @@ export const faqs = {
       question: 'Can I monetize my Level 03 project immediately?',
       answer: 'The Money track provides an architectural foundation: SQLite token metering, semantic vector cache, and Stripe checkout webhooks with signature verification.',
     },
+    {
+      question: 'Do I need paid API keys to complete the course?',
+      answer: 'No. All 6 starter projects include an offline --demo or fallback mode so you can run and inspect every workflow without spending money.',
+    },
+    {
+      question: 'Where is my lesson and project progress saved?',
+      answer: 'Progress, checklist items, and quiz answers are stored locally in your browser (localStorage). Use Share / Export to back up or transfer your state.',
+    },
+    {
+      question: 'What order should I follow through the 15 lessons?',
+      answer: 'Click "Start Course" to go sequentially across all 3 tracks (Beginner → Developer → Monetization). Experienced builders can also jump directly into any lesson.',
+    },
   ],
   ru: [
     {
@@ -1608,6 +1620,18 @@ export const faqs = {
     {
       question: 'Могу ли я сразу монетизировать проект из Уровня 03?',
       answer: 'Трек монетизации даёт готовую архитектурную базу: биллинг токенов в SQLite, семантический векторный кэш и вебхуки Stripe с проверкой сигнатуры.',
+    },
+    {
+      question: 'Нужны ли платные API-ключи для прохождения курса?',
+      answer: 'Нет. Все 6 стартовых проектов поддерживают офлайн-режим (--demo или fallback), поэтому их можно запустить и разобрать без затрат.',
+    },
+    {
+      question: 'Где сохраняется мой прогресс по урокам и проектам?',
+      answer: 'Отметки чеклиста, ответы квизов и статус проектов хранятся локально в браузере (localStorage). Через кнопку «Прогресс» данные можно экспортировать и перенести.',
+    },
+    {
+      question: 'В каком порядке лучше проходить все 15 уроков?',
+      answer: 'Кнопка «Начать курс» ведёт по порядку через все 3 трека (Новичок → Разработчик → Монетизация). При наличии опыта можно сразу открыть любой нужный урок.',
     },
   ],
 };

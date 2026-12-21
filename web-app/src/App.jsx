@@ -448,7 +448,16 @@ function App() {
 
         <FAQ />
 
-        <FinalCTA />
+        <FinalCTA
+          onStartCourse={handleStartOrContinue}
+          completedSteps={completedSteps}
+          totalLessons={flatLessons.length}
+          nextLessonTitle={
+            nextRecommended
+              ? (nextRecommended.step.label[lang] || nextRecommended.step.label.en)
+              : undefined
+          }
+        />
         </main>
       </div>
 
