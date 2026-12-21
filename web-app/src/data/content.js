@@ -1351,8 +1351,8 @@ print(f"LLM COGS: \${effective_cost:.2f}/user | Gross margin: {gross_margin_pct:
             },
           ],
           nextStep: {
-            en: 'Congratulations! You completed all 15 lessons across 3 tracks of AI Roadmap 2027!',
-            ru: 'Поздравляем! Вы прошли все 15 уроков во всех 3 треках AI Roadmap 2027!',
+            en: 'Congratulations! You completed all 15 lessons across 3 tracks of VectorPath (AI Engineering Roadmap 2027)!',
+            ru: 'Поздравляем! Вы прошли все 15 уроков во всех 3 треках VectorPath (AI Engineering Roadmap 2027)!',
           },
         },
       },

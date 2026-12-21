@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     // Header & Navigation
-    title: "AI Enthusiast Roadmap 2027",
+    title: "VectorPath",
     pathways: "Pathways",
     stack: "Stack",
     projects: "Projects",
@@ -47,15 +47,9 @@ export const translations = {
     inquiries: "Inquiries",
     faqTitle: "Frequently Asked Questions",
 
-    // Final CTA
-    horizonAwaits: "The Horizon Awaits",
-    yourEvolution: "Your Evolution.",
-    ctaSubtitle: "Don't just watch the future happen. Build it. Secure your place in the next generation of AI architects.",
-    startJourney: "Start Your Journey",
-
     // Footer
     footerSubtitle: "Build > Learn",
-    rightsReserved: "© 2026–2027 Synthetic Horizon. No rights reserved. Just code.",
+    rightsReserved: "© 2027 VectorPath. MIT License.",
 
     // New Interactive Features
     searchPlaceholder: "Search models, tools, MCP, RAG...",
@@ -69,7 +63,7 @@ export const translations = {
   },
   ru: {
     // Header & Navigation
-    title: "Дорожная карта ИИ 2027",
+    title: "VectorPath",
     pathways: "Треки",
     stack: "Стек",
     projects: "Проекты",
@@ -115,15 +109,9 @@ export const translations = {
     inquiries: "Вопросы",
     faqTitle: "Часто задаваемые вопросы",
 
-    // Final CTA
-    horizonAwaits: "Горизонт ждет",
-    yourEvolution: "Вашу эволюцию.",
-    ctaSubtitle: "Не просто наблюдайте за будущим. Создавайте его. Обеспечьте себе место среди ИИ-архитекторов нового поколения.",
-    startJourney: "Начать путешествие",
-
     // Footer
     footerSubtitle: "Сначала собирайте, потом изучайте",
-    rightsReserved: "© 2026–2027 Synthetic Horizon. Права не защищены. Только код.",
+    rightsReserved: "© 2027 VectorPath. Лицензия MIT.",
 
     // New Interactive Features
     searchPlaceholder: "Поиск моделей, инструментов, MCP, RAG...",

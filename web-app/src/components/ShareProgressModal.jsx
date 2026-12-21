@@ -16,7 +16,7 @@ export const ShareProgressModal = ({
 
   if (!isOpen) return null;
 
-  const markdownText = `**My AI Roadmap 2027 Progress**\n` +
+  const markdownText = `**My VectorPath Progress**\n` +
     `Overall Completion: ${overallProgress}%\n` +
     `• Beginner Path: ${pathProgresses.beginner || 0}%\n` +
     `• Developer Path: ${pathProgresses.developer || 0}%\n` +
