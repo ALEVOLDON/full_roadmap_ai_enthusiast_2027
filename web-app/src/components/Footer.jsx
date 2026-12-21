@@ -1,7 +1,8 @@
+import { Heart } from 'lucide-react';
 import { useLanguage } from '../context/language';
 
-const Footer = () => {
-  const { t } = useLanguage();
+const Footer = ({ onOpenSupport }) => {
+  const { lang, t } = useLanguage();
 
   return (
     <footer className="lg:ml-64 border-t border-primary/10 bg-slate-950/40 backdrop-blur-md py-12 px-8 lg:px-12 relative overflow-hidden">
@@ -11,7 +12,19 @@ const Footer = () => {
           <p className="text-slate-500 text-sm font-space-grotesk tracking-widest uppercase">{t('footerSubtitle')}</p>
         </div>
         
-        <div className="flex flex-wrap justify-center gap-8">
+        <div className="flex flex-wrap justify-center gap-6">
+          {onOpenSupport && (
+            <button
+              type="button"
+              onClick={onOpenSupport}
+              className="text-slate-400 hover:text-rose-400 transition-colors flex items-center gap-2 cursor-pointer"
+            >
+              <Heart className="w-4 h-4" />
+              <span className="text-xs font-bold uppercase tracking-widest">
+                {lang === 'ru' ? 'Поддержать' : 'Support'}
+              </span>
+            </button>
+          )}
           <a className="text-slate-400 hover:text-primary transition-colors flex items-center gap-2 group" href="https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2027" target="_blank" rel="noopener noreferrer">
             <span className="material-symbols-outlined text-lg" data-icon="terminal">terminal</span>
             <span className="text-xs font-bold uppercase tracking-widest">GitHub</span>

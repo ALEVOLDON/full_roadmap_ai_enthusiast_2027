@@ -23,6 +23,7 @@ import Achievements from './components/Achievements';
 import PathQuizModal from './components/PathQuizModal';
 import LessonModal from './components/LessonModal';
 import CertificateModal from './components/CertificateModal';
+import SupportModal from './components/SupportModal';
 import Hero3DScene from './components/Hero3DScene';
 
 function mergeTimelineState(saved) {
@@ -49,6 +50,7 @@ function App() {
   const [isCheatSheetOpen, setIsCheatSheetOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
   const [isCertificateOpen, setIsCertificateOpen] = useState(false);
+  const [isSupportOpen, setIsSupportOpen] = useState(false);
   const [activeLesson, setActiveLesson] = useState(null);
 
   const [projects, setProjects] = useState(() => {
@@ -464,7 +466,7 @@ function App() {
         </main>
       </div>
 
-      <Footer />
+      <Footer onOpenSupport={() => setIsSupportOpen(true)} />
 
       <AIMentorWidget />
 
@@ -528,8 +530,14 @@ function App() {
       <CertificateModal
         isOpen={isCertificateOpen}
         onClose={() => setIsCertificateOpen(false)}
+        onOpenSupport={() => setIsSupportOpen(true)}
         completedSteps={completedSteps}
         totalLessons={flatLessons.length}
+      />
+
+      <SupportModal
+        isOpen={isSupportOpen}
+        onClose={() => setIsSupportOpen(false)}
       />
 
       <div className="fixed top-1/4 -right-64 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>

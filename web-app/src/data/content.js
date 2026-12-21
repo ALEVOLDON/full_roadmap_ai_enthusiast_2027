@@ -1638,6 +1638,18 @@ export const faqs = {
 
 export const LIVE_DASHBOARD_URL = 'https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/';
 
+// Single config for optional project donations/support.
+// Leave any entry empty ('') to hide it until you add your real link or wallet address.
+export const SUPPORT_LINKS = {
+  githubRepo: REPO_BASE,
+  githubSponsors: '', // e.g. 'https://github.com/sponsors/ALEVOLDON'
+  boosty: '',         // e.g. 'https://boosty.to/yourname'
+  cloudtips: '',      // e.g. 'https://pay.cloudtips.ru/p/xxxxxxxx'
+  kofi: '',           // e.g. 'https://ko-fi.com/yourname'
+  tonWallet: '',      // e.g. 'UQ...'
+  usdtTrc20: '',      // e.g. 'T...'
+};
+
 export const cheatSheets = {
   en: [
     {

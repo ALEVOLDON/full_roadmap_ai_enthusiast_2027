@@ -6,6 +6,7 @@ import PathSelector from '../components/PathSelector';
 import LessonModal from '../components/LessonModal';
 import ProjectTracker from '../components/ProjectTracker';
 import CertificateModal from '../components/CertificateModal';
+import SupportModal from '../components/SupportModal';
 
 function renderWithLang(ui, lang = 'en') {
   localStorage.setItem('ai_roadmap_lang', lang);
@@ -302,5 +303,15 @@ describe('CertificateModal', () => {
 
     const telegramLink = screen.getByRole('link', { name: /Telegram/i });
     expect(telegramLink.getAttribute('href')).toContain('alevoldon.github.io%2Ffull_roadmap_ai_enthusiast_2027');
+  });
+});
+
+describe('SupportModal', () => {
+  it('renders GitHub Star link cleanly when optional payment URLs are not configured', () => {
+    renderWithLang(<SupportModal isOpen={true} onClose={vi.fn()} />, 'en');
+
+    const starLink = screen.getByRole('link', { name: /Star on GitHub/i });
+    expect(starLink).toHaveAttribute('href', 'https://github.com/ALEVOLDON/full_roadmap_ai_enthusiast_2027');
+    expect(screen.getByText(/not configured yet/i)).toBeInTheDocument();
   });
 });

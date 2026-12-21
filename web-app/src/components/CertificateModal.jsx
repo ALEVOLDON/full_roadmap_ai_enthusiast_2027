@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Award, Download, Check, Copy, Lock, X, ExternalLink } from 'lucide-react';
+import { Award, Download, Check, Copy, Lock, X, ExternalLink, Heart } from 'lucide-react';
 import { useLanguage } from '../context/language';
 import { LIVE_DASHBOARD_URL } from '../data/content';
 
@@ -233,7 +233,7 @@ function drawCertificate(canvas, { fullName, issueDate, certId, lang, totalLesso
   );
 }
 
-const CertificateModal = ({ isOpen, onClose, completedSteps = 0, totalLessons = 15 }) => {
+const CertificateModal = ({ isOpen, onClose, onOpenSupport, completedSteps = 0, totalLessons = 15 }) => {
   const { lang } = useLanguage();
   const canvasRef = useRef(null);
   const [fullName, setFullName] = useState(() => {
@@ -420,6 +420,23 @@ const CertificateModal = ({ isOpen, onClose, completedSteps = 0, totalLessons = 
               </button>
             </div>
           </div>
+
+          {onOpenSupport && (
+            <div className="pt-3 border-t border-slate-800/80 flex items-center justify-center">
+              <button
+                type="button"
+                onClick={onOpenSupport}
+                className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-rose-400 transition-colors cursor-pointer"
+              >
+                <Heart className="w-3.5 h-3.5" />
+                <span>
+                  {lang === 'ru'
+                    ? 'Понравился бесплатный курс? Поддержать проект'
+                    : 'Enjoyed this free roadmap? Support the project'}
+                </span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
