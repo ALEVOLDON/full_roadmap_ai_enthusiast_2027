@@ -271,8 +271,187 @@ python content_factory.py "AI Agents 2027" --demo --tone technical`,
             },
           ],
           nextStep: {
-            en: 'Congratulations! You graduated Beginner Track. Next: Developer Track & FastMCP!',
-            ru: 'Поздравляем! Вы завершили трек Новичка. Далее: Трек Разработчика и FastMCP!',
+            en: 'Proceed to Step 04: Structured Outputs & Schema Validation.',
+            ru: 'Переходите к Шагу 04: Structured Outputs и валидация схем.',
+          },
+        },
+      },
+      {
+        id: 'b4',
+        label: { en: 'Structured Outputs & Pydantic', ru: 'Structured Outputs и Pydantic' },
+        completed: false,
+        url: `${REPO_BASE}/tree/main/lessons/01-beginner/04_structured_outputs_validation.md`,
+        lesson: {
+          title: { en: 'Structured Outputs & Schema Validation', ru: 'Structured Outputs и валидация схем (Pydantic)' },
+          why: {
+            en: 'Asking an LLM to "reply in JSON" is fragile in production. Strict schema enforcement and Pydantic validation stop malformed outputs before they crash downstream code.',
+            ru: 'Просто «попросить модель ответить в JSON» ненадёжно. Строгая схема и валидация через Pydantic останавливают некорректные ответы до того, как они сломают код.',
+          },
+          concept: {
+            en: 'JSON Mode ensures valid syntax; Pydantic `model_validate_json()` enforces exact field types, `Literal` enums, and bounds like `max_length`.',
+            ru: 'JSON Mode гарантирует только синтаксис; Pydantic `model_validate_json()` проверяет типы полей, `Literal`-значения и ограничения вроде `max_length`.',
+          },
+          exercise: {
+            en: 'Define a Pydantic `SupportTicket` model with `Literal` fields and test both valid and invalid JSON payloads.',
+            ru: 'Опишите Pydantic-модель `SupportTicket` с `Literal`-полями и проверьте валидный и невалидный JSON.',
+          },
+          snippet: `from typing import Literal
+from pydantic import BaseModel, Field
+
+class SupportTicket(BaseModel):
+    category: Literal["billing", "bug", "feature"]
+    priority: Literal["low", "medium", "high"]
+    summary: str = Field(max_length=120)
+
+sample = '{"category": "bug", "priority": "high", "summary": "Webhook returns 500 on empty body"}'
+ticket = SupportTicket.model_validate_json(sample)
+print(ticket.model_dump())`,
+          checklist: [
+            { en: 'Valid JSON parses cleanly via model_validate_json()', ru: 'Валидный JSON успешно проходит model_validate_json()' },
+            { en: 'Invalid Literal value triggers ValidationError', ru: 'Недопустимое значение в Literal вызывает ValidationError' },
+            { en: 'Understand capping retry-with-feedback to 1–2 attempts', ru: 'Понимаю, зачем ограничивать retry-with-feedback 1–2 попытками' },
+          ],
+          hints: [
+            {
+              en: '`json.loads()` only checks JSON syntax. `SupportTicket.model_validate_json()` also enforces field types, `Literal` enums, and `max_length`.',
+              ru: '`json.loads()` проверяет только синтаксис JSON. `SupportTicket.model_validate_json()` дополнительно проверяет типы полей, `Literal` и `max_length`.',
+            },
+            {
+              en: 'Change `"priority": "high"` to `"priority": "urgent"` — Pydantic raises `ValidationError`, catching schema drift before it breaks your backend.',
+              ru: 'Попробуйте заменить `"priority": "high"` на `"priority": "urgent"` — Pydantic выбросит `ValidationError` и защитит бэкенд.',
+            },
+          ],
+          quiz: [
+            {
+              question: {
+                en: 'What does Pydantic `model_validate_json()` check that plain `json.loads()` does not?',
+                ru: 'Что проверяет Pydantic `model_validate_json()` в отличие от обычного `json.loads()`?',
+              },
+              options: [
+                { en: 'Exact field types, Literal enums, required keys, and constraints', ru: 'Точные типы полей, допустимые Literal-значения, обязательные ключи и ограничения' },
+                { en: 'Network latency of the HTTP request', ru: 'Сетевую задержку HTTP-запроса' },
+                { en: 'Whether your OpenAI API key has billing enabled', ru: 'Наличие баланса на вашем API-ключе' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'Think about the difference between valid JSON syntax and matching a contract.',
+                ru: 'Подумайте о разнице между синтаксисом JSON и соответствием контракту данных.',
+              },
+              explanation: {
+                en: 'Pydantic validates the parsed data against your typed schema and raises ValidationError on mismatches.',
+                ru: 'Pydantic сверяет разобранные данные с типизированной схемой и выбрасывает ValidationError при несовпадении.',
+              },
+            },
+            {
+              question: {
+                en: 'Why should retry-with-feedback on schema validation errors be capped at 1–2 attempts?',
+                ru: 'Зачем ограничивать retry-with-feedback при ошибке валидации схемы 1–2 попытками?',
+              },
+              options: [
+                { en: 'To prevent infinite loops and runaway token costs', ru: 'Чтобы избежать бесконечного цикла и лишнего расхода токенов' },
+                { en: 'Because Python forbids more than 2 `try` blocks', ru: 'Потому что Python запрещает больше 2 блоков `try`' },
+                { en: 'To disable JSON validation completely', ru: 'Чтобы полностью отключить валидацию JSON' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'Consider what happens to latency and API spend if a model keeps returning bad JSON.',
+                ru: 'Подумайте, что произойдёт с задержкой и бюджетом, если модель снова и снова возвращает невалидный JSON.',
+              },
+              explanation: {
+                en: 'Capping retries bounds worst-case latency and cost while falling back cleanly when a call keeps failing.',
+                ru: 'Лимит попыток ограничивает максимальную задержку и цену и позволяет корректно обработать сбой.',
+              },
+            },
+          ],
+          nextStep: {
+            en: 'Proceed to Step 05: Working with AI Coding Agents (AGENTS.md & SKILL.md).',
+            ru: 'Переходите к Шагу 05: Работа с AI-агентами (AGENTS.md и SKILL.md).',
+          },
+        },
+      },
+      {
+        id: 'b5',
+        label: { en: 'AI Agents: AGENTS.md & SKILL.md', ru: 'AI-агенты: AGENTS.md и SKILL.md' },
+        completed: false,
+        url: `${REPO_BASE}/tree/main/lessons/01-beginner/05_agent_workflows_skills.md`,
+        lesson: {
+          title: { en: 'Working with AI Coding Agents (AGENTS.md & SKILL.md)', ru: 'Работа с AI-агентами (AGENTS.md и SKILL.md)' },
+          why: {
+            en: 'Predictable agentic coding relies on structured repository context instead of huge ad-hoc prompts every turn.',
+            ru: 'Предсказуемая работа с IDE/CLI-агентами строится на структурированном контексте репозитория вместо огромных одноразовых промптов.',
+          },
+          concept: {
+            en: 'Keep persistent repo facts (layout, test commands, model defaults) in `AGENTS.md`. Move infrequent multi-step runbooks into on-demand `.agents/skills/*/SKILL.md` files.',
+            ru: 'Постоянные факты о проекте (структура, команды тестов, модели) держите в `AGENTS.md`, а редкие пошаговые сценарии выносите в `.agents/skills/*/SKILL.md`.',
+          },
+          exercise: {
+            en: 'Inspect `AGENTS.md` and one `.agents/skills/*/SKILL.md` in this repo, then draft a scoped prompt with Goal, Scope, Constraints, and Verify command.',
+            ru: 'Изучите `AGENTS.md` и один `SKILL.md` в этом репозитории, затем составьте промпт с Goal, Scope, Constraints и командой Verify.',
+          },
+          snippet: `Goal: Add a CLI flag --json to scripts/check.py
+Scope: scripts/check.py and tests/test_check.py only
+Constraints: Keep default text output unchanged; no new dependencies
+Verify: pytest -v tests/test_check.py`,
+          checklist: [
+            { en: 'Reviewed AGENTS.md and a SKILL.md in this repo', ru: 'Изучил структуру AGENTS.md и хотя бы один SKILL.md' },
+            { en: 'Understand persistent memory vs. on-demand skills', ru: 'Понимаю разницу между AGENTS.md и SKILL.md' },
+            { en: 'Drafted a scoped prompt with a verification command', ru: 'Составил задачу с явным скоупом и командой проверки' },
+          ],
+          hints: [
+            {
+              en: 'Avoid dumping full docs into `AGENTS.md`. Keep only facts an agent cannot safely guess: repo layout, model defaults, test commands, and security rules.',
+              ru: 'Не копируйте в `AGENTS.md` всю документацию. Оставьте только карту папок, актуальные модели, команды тестов и запреты.',
+            },
+            {
+              en: 'Move infrequent multi-step runbooks (like releases or scaffolding a new project) into `.agents/skills/<name>/SKILL.md` so everyday context stays lean.',
+              ru: 'Редкие многошаговые процедуры выносите в `.agents/skills/<name>/SKILL.md`, чтобы не засорять контекстное окно в обычных задачах.',
+            },
+          ],
+          quiz: [
+            {
+              question: {
+                en: 'What belongs in a repository root `AGENTS.md`?',
+                ru: 'Что лучше всего хранить в корневом `AGENTS.md`?',
+              },
+              options: [
+                { en: 'Concise repo map, current model defaults, verification commands, and security rules', ru: 'Короткую карту проекта, актуальные модели, команды проверки и правила безопасности' },
+                { en: 'Every single log file from production', ru: 'Все логи из продакшена' },
+                { en: 'Raw API keys and `.env` secrets', ru: 'Реальные API-ключи и секреты из `.env`' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'Keep `AGENTS.md` small, safe to commit, and focused on engineering conventions.',
+                ru: '`AGENTS.md` должен быть компактным, безопасным для коммита и содержать правила проекта.',
+              },
+              explanation: {
+                en: 'A crisp `AGENTS.md` gives every agent consistent conventions and verification commands without bloating context.',
+                ru: 'Компактный `AGENTS.md` задаёт агенту единые правила и команды проверки без раздувания контекста.',
+              },
+            },
+            {
+              question: {
+                en: 'Why move specialized runbooks into `SKILL.md` files instead of pasting them into every prompt?',
+                ru: 'Зачем выносить специализированные инструкции в `SKILL.md` вместо вставки в каждый промпт?',
+              },
+              options: [
+                { en: 'Skills are loaded on demand, keeping everyday context clean and reducing token waste', ru: 'Скиллы подгружаются по требованию, сохраняя контекст чистым и экономя токены' },
+                { en: 'Because LLMs ignore plain markdown files', ru: 'Потому что LLM не читают обычный markdown' },
+                { en: 'To hide instructions from Git history', ru: 'Чтобы скрыть инструкции из истории Git' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'Think about token usage when you run 20 unrelated tasks in one repository.',
+                ru: 'Подумайте о расходе токенов на 20 несвязанных задач в одном репозитории.',
+              },
+              explanation: {
+                en: 'On-demand skills keep unrelated procedures out of the context window until a matching task appears.',
+                ru: 'Подгрузка по требованию не тратит токены на ненужные сценарии в обычных задачах.',
+              },
+            },
+          ],
+          nextStep: {
+            en: 'Congratulations! You graduated Beginner Track. Next: Developer Track & SSE Streaming!',
+            ru: 'Поздравляем! Вы завершили трек Новичка. Далее: Трек Разработчика и SSE-стриминг!',
           },
         },
       },
@@ -553,8 +732,176 @@ if __name__ == "__main__":
             },
           ],
           nextStep: {
-            en: 'Congratulations! You mastered Developer level. Move to Level 03 & Project #3!',
-            ru: 'Поздравляем! Вы освоили уровень Разработчика. Переходите к Проекту №3 и Монетизации!',
+            en: 'Proceed to Step 04: Multi-Agent Orchestration & Project #4.',
+            ru: 'Переходите к Шагу 04: Мультиагентная оркестрация и Проект №4.',
+          },
+        },
+      },
+      {
+        id: 'd4',
+        label: { en: 'Multi-Agent Orchestration', ru: 'Мультиагентная оркестрация' },
+        completed: false,
+        url: `${REPO_BASE}/tree/main/lessons/02-developer/04_multi_agent_orchestration.md`,
+        lesson: {
+          title: { en: 'Multi-Agent Orchestration: Planner, Executor & Reviewer', ru: 'Мультиагентная оркестрация: Planner, Executor, Reviewer' },
+          why: {
+            en: 'Monolithic prompts degrade when one call must plan, build, and critique simultaneously. Role separation with a bounded review loop produces far more reliable technical output.',
+            ru: 'Один гигантский промпт хуже справляется со сложными задачами. Разделение ролей с ограниченным циклом ревью даёт заметно более надёжный результат.',
+          },
+          concept: {
+            en: 'Decompose tasks via **Planner → Executor → Reviewer**. Pass structured critique back to Executor until score >= 0.85 or `max_iterations` is reached.',
+            ru: 'Разделяйте задачу на **Planner → Executor → Reviewer**. Передавайте замечания обратно в Executor, пока score >= 0.85 или не достигнут `max_iterations`.',
+          },
+          exercise: {
+            en: 'Run Project #4 (`python orchestrator.py "Build a B2B SaaS legal document generator with Stripe"`) and trace all three roles.',
+            ru: 'Запустите Проект №4 (`python orchestrator.py "Build a B2B SaaS legal document generator with Stripe"`) и проследите работу всех 3 ролей.',
+          },
+          snippet: `cd projects/04-multi-agent-orchestrator
+python orchestrator.py "Build a B2B SaaS legal document generator with Stripe"`,
+          checklist: [
+            { en: 'Observed Planner, Executor, and Reviewer stages in output', ru: 'Увидел этапы Planner, Executor и Reviewer в выводе' },
+            { en: 'Traced how Reviewer feedback feeds the next iteration', ru: 'Разобрался, как замечания Reviewer возвращаются в Executor' },
+            { en: 'Understand why max_iterations must cap feedback loops', ru: 'Понимаю, зачем ограничивать цикл по max_iterations' },
+          ],
+          hints: [
+            {
+              en: 'Without `OPENAI_API_KEY`, `orchestrator.py` automatically falls back to its built-in offline engine so you can trace the full loop for free.',
+              ru: 'Если `OPENAI_API_KEY` не задан, `orchestrator.py` автоматически переключается на встроенный офлайн-движок без затрат.',
+            },
+            {
+              en: 'Always set `max_iterations` alongside your pass threshold (`score >= 0.85`) to prevent infinite Executor ↔ Reviewer loops.',
+              ru: 'Всегда задавайте `max_iterations` вместе с порогом (`score >= 0.85`), чтобы цикл не стал бесконечным.',
+            },
+          ],
+          quiz: [
+            {
+              question: {
+                en: 'Why split a complex workflow into Planner, Executor, and Reviewer agents?',
+                ru: 'Зачем делить сложный пайплайн на Planner, Executor и Reviewer?',
+              },
+              options: [
+                { en: 'Each role focuses on a narrow responsibility with clear critique and iteration', ru: 'Каждая роль решает узкую задачу с понятной критикой и итерацией' },
+                { en: 'Because LLMs cannot generate more than 50 words per call', ru: 'Потому что LLM не могут генерировать больше 50 слов за вызов' },
+                { en: 'To eliminate the need for JSON schemas', ru: 'Чтобы отказаться от JSON-схем' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'Think about why separating coding from code review catches more bugs.',
+                ru: 'Подумайте, почему разделение написания кода и код-ревью помогает находить больше ошибок.',
+              },
+              explanation: {
+                en: 'Focused roles reduce prompt clutter and let an independent Reviewer catch gaps missed during drafting.',
+                ru: 'Специализированные роли упрощают промпты и позволяют независимому ревьюеру находить пробелы черновика.',
+              },
+            },
+            {
+              question: {
+                en: 'What stops a multi-agent feedback loop from draining your API budget forever?',
+                ru: 'Что не даёт мультиагентному циклу бесконечно тратить API-бюджет?',
+              },
+              options: [
+                { en: 'An explicit `max_iterations` limit combined with a pass score threshold', ru: 'Явный лимит `max_iterations` вместе с порогом проходного балла' },
+                { en: 'Raising `temperature` to 2.0', ru: 'Повышение `temperature` до 2.0' },
+                { en: 'Removing the Reviewer entirely', ru: 'Полное удаление логов' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'What happens if the Reviewer never gives a passing score?',
+                ru: 'Что произойдёт, если Reviewer так и не поставит проходной балл?',
+              },
+              explanation: {
+                en: 'A hard iteration cap guarantees termination even when drafts keep falling short of the target score.',
+                ru: 'Жёсткий лимит итераций гарантирует завершение работы, даже если порог качества не достигнут.',
+              },
+            },
+          ],
+          nextStep: {
+            en: 'Proceed to Step 05: Realtime Multimodal Agents & Project #6.',
+            ru: 'Переходите к Шагу 05: Realtime и мультимодальные агенты (Проект №6).',
+          },
+        },
+      },
+      {
+        id: 'd5',
+        label: { en: 'Realtime Multimodal Agents', ru: 'Realtime и мультимодальные агенты' },
+        completed: false,
+        url: `${REPO_BASE}/tree/main/lessons/02-developer/05_realtime_multimodal_agents.md`,
+        lesson: {
+          title: { en: 'Realtime Voice & Vision Agents with HITL Gates', ru: 'Realtime Voice/Vision агенты и HITL-защита' },
+          why: {
+            en: 'Modern agents handle voice, screenshots, and tool calls in one low-latency session — making strict tool permission boundaries essential.',
+            ru: 'Современные агенты работают с голосом, скриншотами и инструментами в одной сессии, поэтому разделение прав tools критично.',
+          },
+          concept: {
+            en: 'Run read-only tools (`inspect_dashboard`, `check_metrics`) automatically, while gating mutating actions (`deploy_release`, `send_invoice`) behind Human-in-the-Loop approval.',
+            ru: 'Безопасные read-only вызовы (`inspect_dashboard`, `check_metrics`) запускайте автоматически, а критичные действия (`deploy_release`, `send_invoice`) — только через HITL-подтверждение.',
+          },
+          exercise: {
+            en: 'Run Bonus Project #6 (`python agent_live.py --demo`) and observe the multimodal loop, HITL gate, and telemetry.',
+            ru: 'Запустите Бонус-проект №6 (`python agent_live.py --demo`) и изучите мультимодальный цикл, HITL-подтверждение и телеметрию.',
+          },
+          snippet: `cd projects/06-realtime-multimodal-agent
+python agent_live.py --demo`,
+          checklist: [
+            { en: 'Completed python agent_live.py --demo walkthrough', ru: 'Прошёл сценарий python agent_live.py --demo до конца' },
+            { en: 'Distinguished read-only tools from HITL-gated actions', ru: 'Отличил безопасные read-only инструменты от HITL-действий' },
+            { en: 'Reviewed latency and cost telemetry output', ru: 'Проверил телеметрию задержки и стоимости' },
+          ],
+          hints: [
+            {
+              en: '`--demo` requires no API keys or extra setup. For live Gemini reasoning (`gemini-3.6-flash`), set `GEMINI_API_KEY` in `.env` and pass `--prompt "..."`.',
+              ru: 'Флаг `--demo` работает без ключей. Для live-режима (`gemini-3.6-flash`) задайте `GEMINI_API_KEY` в `.env` и передайте `--prompt "..."`.',
+            },
+            {
+              en: 'Always split tool definitions into read-only (auto-run) and state-changing (HITL approval or dry-run preview).',
+              ru: 'Всегда разделяйте инструменты на read-only (автоматические) и изменяющие состояние (с HITL-подтверждением).',
+            },
+          ],
+          quiz: [
+            {
+              question: {
+                en: 'Which tool calls should require Human-in-the-Loop (HITL) approval in a multimodal agent?',
+                ru: 'Какие вызовы инструментов должны требовать HITL-подтверждения в мультимодальном агенте?',
+              },
+              options: [
+                { en: 'High-impact actions like `deploy_release` or `send_invoice`', ru: 'Критичные действия вроде `deploy_release` или `send_invoice`' },
+                { en: 'Read-only calls like `check_metrics`', ru: 'Только read-only вызовы вроде `check_metrics`' },
+                { en: 'Printing help text to stdout', ru: 'Вывод справочного текста в терминал' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'Look for actions that modify production state or involve money.',
+                ru: 'Ищите действия, которые меняют продакшен или связаны с деньгами.',
+              },
+              explanation: {
+                en: 'Gating state-changing or financial tools prevents costly mistakes from misheard voice turns or bad visual reads.',
+                ru: 'Подтверждение перед опасными действиями защищает от ошибок распознавания голоса или экрана.',
+              },
+            },
+            {
+              question: {
+                en: 'Why favor a fast model like `gemini-3.6-flash` for live voice and vision turns?',
+                ru: 'Зачем выбирать быструю модель вроде `gemini-3.6-flash` для живых голосовых и vision-сессий?',
+              },
+              options: [
+                { en: 'Low latency keeps interactive sessions responsive without high per-turn cost', ru: 'Низкая задержка делает диалог живым и не раздувает стоимость каждого шага' },
+                { en: 'Because fast models cannot call tools', ru: 'Потому что быстрые модели не умеют вызывать инструменты' },
+                { en: 'To force 10-second pauses between turns', ru: 'Чтобы специально добавить 10-секундную паузу между репликами' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'In real-time voice apps, users notice even a couple seconds of silence.',
+                ru: 'В голосовом диалоге пользователь сразу замечает даже пару секунд тишины.',
+              },
+              explanation: {
+                en: 'Fast multimodal models minimize turn latency while keeping continuous session costs sustainable.',
+                ru: 'Быстрые мультимодальные модели минимизируют задержку ответа и удерживают стоимость сессии в норме.',
+              },
+            },
+          ],
+          nextStep: {
+            en: 'Congratulations! You mastered Developer level. Move to Level 03 & Monetization!',
+            ru: 'Поздравляем! Вы освоили уровень Разработчика. Переходите к Монетизации!',
           },
         },
       },
@@ -822,8 +1169,190 @@ python eval_runner.py`,
             },
           ],
           nextStep: {
-            en: 'Congratulations! You completed all 3 tracks of the 2027 AI Roadmap!',
-            ru: 'Поздравляем! Вы прошли все 3 трека Дорожной карты ИИ 2027!',
+            en: 'Proceed to Step 04: Resilience, Fallback Routing & Rate Limits.',
+            ru: 'Переходите к Шагу 04: Отказоустойчивость, Fallback-роутинг и лимиты.',
+          },
+        },
+      },
+      {
+        id: 'm4',
+        label: { en: 'Resilience, Fallbacks & Limits', ru: 'Отказоустойчивость и Fallback' },
+        completed: false,
+        url: `${REPO_BASE}/tree/main/lessons/03-monetization/04_resilience_caching_rate_limits.md`,
+        lesson: {
+          title: { en: 'Resilience: Fallback Routing, Timeouts & Rate Limits', ru: 'Отказоустойчивость: Fallback-роутинг, таймауты и лимиты' },
+          why: {
+            en: 'Every LLM provider experiences transient 429s, 503s, or timeouts. Fallback chains and per-user rate limits keep paid SaaS apps online and profitable.',
+            ru: 'Любой LLM-провайдер периодически возвращает 429, 503 или таймауты. Fallback-цепочки и per-user лимиты сохраняют доступность и бюджет SaaS.',
+          },
+          concept: {
+            en: 'Combine strict timeouts, bounded retries on transient errors only, a secondary provider fallback chain, and `served_by` telemetry logging.',
+            ru: 'Сочетайте таймауты, ретраи только на транзиентные сбои, цепочку резервных моделей и логирование `served_by`.',
+          },
+          exercise: {
+            en: 'Implement `call_with_fallback` and simulate a primary timeout to confirm seamless failover to the secondary model.',
+            ru: 'Реализуйте `call_with_fallback` и сымитируйте таймаут основной модели, чтобы проверить переключение на резерв.',
+          },
+          snippet: `MODELS_PRIORITY = ["gpt-6-luna", "gemini-3.6-flash", "claude-sonnet-5-5"]
+
+def call_with_fallback(call_fn, prompt: str) -> tuple[str, str]:
+    last_error = None
+    for model in MODELS_PRIORITY:
+        try:
+            return model, call_fn(model, prompt)
+        except TimeoutError as exc:
+            last_error = exc
+    raise RuntimeError(f"All providers failed: {last_error}")`,
+          checklist: [
+            { en: 'Distinguished transient (429/503) vs. permanent (400/401) errors', ru: 'Отличаю транзиентные (429/503) от постоянных (400/401) ошибок' },
+            { en: 'Tested fallback switching and served_by logging', ru: 'Проверил переключение fallback и логирование served_by' },
+            { en: 'Defined per-user rate limit rules', ru: 'Продумал per-user лимит запросов' },
+          ],
+          hints: [
+            {
+              en: 'Only retry or fall back on transient failures (`429`, `500`, `503`, timeouts). Permanent errors (`400`, `401`) fail identically on retry.',
+              ru: 'Повторяйте запрос только при транзиентных сбоях (`429`, `500`, `503`, таймаут). Ошибки `400` и `401` ретраем не лечатся.',
+            },
+            {
+              en: 'Always log `served_by` so you notice silent cost spikes when traffic frequently falls back to a pricier model.',
+              ru: 'Всегда логируйте `served_by`, чтобы вовремя заметить рост себестоимости из-за частого fallback на дорогую модель.',
+            },
+          ],
+          quiz: [
+            {
+              question: {
+                en: 'Which HTTP error should NEVER be retried automatically?',
+                ru: 'Какую HTTP-ошибку НЕ нужно автоматически ретраить?',
+              },
+              options: [
+                { en: 'HTTP 401 (Unauthorized / invalid API key)', ru: 'HTTP 401 (неверный API-ключ / ошибка авторизации)' },
+                { en: 'HTTP 429 (Rate Limit)', ru: 'HTTP 429 (Rate Limit)' },
+                { en: 'HTTP 503 (Service Unavailable)', ru: 'HTTP 503 (временная недоступность сервиса)' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'Ask which error will keep failing identically no matter how many times you retry.',
+                ru: 'Подумайте, какая ошибка будет повторяться одинаково при каждой попытке.',
+              },
+              explanation: {
+                en: 'Authentication and malformed-request errors (400/401) require fixing config or input, not retrying.',
+                ru: 'Ошибки авторизации и формата (400/401) требуют исправления ключа или запроса, а не повторов.',
+              },
+            },
+            {
+              question: {
+                en: 'Why log the `served_by` model name when using a fallback chain?',
+                ru: 'Зачем логировать имя фактически ответившей модели (`served_by`) при использовании fallback?',
+              },
+              options: [
+                { en: 'To track hidden latency or cost spikes when backup models handle traffic', ru: 'Чтобы видеть скрытый рост задержки и цены при частых переключениях на резерв' },
+                { en: 'Because Python deletes exceptions otherwise', ru: 'Потому что иначе Python удаляет исключения' },
+                { en: 'To disable caching automatically', ru: 'Чтобы автоматически отключать кэш' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'If your cheap primary model fails for an hour, how would you know?',
+                ru: 'Как вы узнаете, что дешёвая основная модель уже час падает и весь трафик идёт на дорогую?',
+              },
+              explanation: {
+                en: 'Recording `served_by` exposes degraded primary providers and prevents surprise API bills.',
+                ru: 'Метрика `served_by` сразу показывает проблемы основного провайдера и защищает от неожиданного счёта.',
+              },
+            },
+          ],
+          nextStep: {
+            en: 'Proceed to Step 05: Launch Metrics, Unit Economics & Feedback Loops.',
+            ru: 'Переходите к Шагу 05: Запуск AI SaaS, метрики и цикл улучшений.',
+          },
+        },
+      },
+      {
+        id: 'm5',
+        label: { en: 'Launch Metrics & Feedback Loop', ru: 'Метрики запуска и цикл улучшений' },
+        completed: false,
+        url: `${REPO_BASE}/tree/main/lessons/03-monetization/05_launch_metrics_retention.md`,
+        lesson: {
+          title: { en: 'Launching AI SaaS: Metrics & Feedback-to-Eval Loops', ru: 'Запуск AI SaaS: метрики и Feedback-to-Eval цикл' },
+          why: {
+            en: 'Profitable AI products track Cost per Active User, Cache Hit Rate, and TTFT p95 — and convert real user failures into permanent golden tests.',
+            ru: 'Прибыльные AI-продукты отслеживают CPAU, Cache Hit Rate и TTFT p95 и превращают жалобы пользователей в постоянные golden-тесты.',
+          },
+          concept: {
+            en: 'Measure tail spend (p95 per user), not just averages. Feed anonymized thumbs-down examples directly into your eval dataset.',
+            ru: 'Следите за хвостом расходов (p95 на пользователя), а не только за средним. Добавляйте обезличенные неудачные ответы в eval-датасет.',
+          },
+          exercise: {
+            en: 'Run the gross-margin snippet and compare `cache_hit_rate = 0.35` vs. `0.0` at higher per-request costs.',
+            ru: 'Запустите расчёт юнит-экономики и сравните маржу при `cache_hit_rate = 0.35` и `0.0`.',
+          },
+          snippet: `monthly_price_usd = 29.0
+requests_per_user = 200
+cost_per_request_usd = 0.015
+cache_hit_rate = 0.35
+
+effective_cost = requests_per_user * (1 - cache_hit_rate) * cost_per_request_usd
+gross_margin_pct = ((monthly_price_usd - effective_cost) / monthly_price_usd) * 100
+print(f"LLM COGS: \${effective_cost:.2f}/user | Gross margin: {gross_margin_pct:.1f}%")`,
+          checklist: [
+            { en: 'Calculated LLM COGS and gross margin', ru: 'Посчитал LLM COGS и валовую маржу' },
+            { en: 'Tested sensitivity to cache_hit_rate and model cost', ru: 'Проверил чувствительность маржи к cache_hit_rate и цене модели' },
+            { en: 'Designed a user feedback → golden test → eval loop', ru: 'Спроектировал цикл: жалоба → golden test → прогон evals' },
+          ],
+          hints: [
+            {
+              en: 'Averages hide power users who send 10x more requests. Always check p95 token spend per user in addition to the mean.',
+              ru: 'Среднее скрывает 5% power-юзеров, которые делают в 10 раз больше запросов — всегда смотрите p95 на пользователя.',
+            },
+            {
+              en: 'Capture anonymized bad responses (with user consent) and add them to `eval_runner.py` so fixed regressions stay fixed.',
+              ru: 'Сохраняйте обезличенные неудачные кейсы (с согласия пользователя) и добавляйте их в `eval_runner.py`.',
+            },
+          ],
+          quiz: [
+            {
+              question: {
+                en: 'Why should SaaS teams inspect p95 token spend per user instead of only the average?',
+                ru: 'Зачем смотреть p95 расхода токенов на пользователя, а не только среднее?',
+              },
+              options: [
+                { en: 'Heavy power users can eat into margins even when average cost looks healthy', ru: 'Активные power-юзеры могут съедать маржу, даже если среднее выглядит хорошо' },
+                { en: 'Because averages cannot be computed in Python', ru: 'Потому что среднее нельзя посчитать в Python' },
+                { en: 'To hide API costs from dashboards', ru: 'Чтобы скрыть расходы API на дашборде' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'Think about a flat $29/month plan when 5% of users send 10x more traffic.',
+                ru: 'Представьте фиксированный тариф $29/мес, когда 5% пользователей генерируют в 10 раз больше запросов.',
+              },
+              explanation: {
+                en: 'Checking tail percentiles (p95) reveals unprofitable heavy usage before it erodes overall margin.',
+                ru: 'Процентиль p95 выявляет убыточных пользователей до того, как они обрушат общую маржу.',
+              },
+            },
+            {
+              question: {
+                en: 'What is the purpose of a Feedback-to-Eval loop?',
+                ru: 'В чём смысл цикла Feedback-to-Eval?',
+              },
+              options: [
+                { en: 'Turning real user failure cases into regression tests so fixed bugs stay fixed', ru: 'Превращать реальные жалобы в регресс-тесты, чтобы исправленные ошибки не возвращались' },
+                { en: 'Replacing automated tests with manual guesswork', ru: 'Заменять автотесты ручными догадками' },
+                { en: 'Ignoring user feedback after launch', ru: 'Игнорировать обратную связь после запуска' },
+              ],
+              correctIndex: 0,
+              hint: {
+                en: 'What should happen after you fix a prompt issue reported by a real user?',
+                ru: 'Что стоит сделать сразу после исправления ошибки промпта, на которую пожаловался пользователь?',
+              },
+              explanation: {
+                en: 'Growing your golden dataset from real failures ensures future prompt or model updates do not re-break them.',
+                ru: 'Пополнение golden dataset реальными кейсами страхует от регрессий при будущих обновлениях моделей и промптов.',
+              },
+            },
+          ],
+          nextStep: {
+            en: 'Congratulations! You completed all 15 lessons across 3 tracks of AI Roadmap 2027!',
+            ru: 'Поздравляем! Вы прошли все 15 уроков во всех 3 треках AI Roadmap 2027!',
           },
         },
       },

@@ -12,10 +12,10 @@ function renderWithLang(ui, lang = 'en') {
 }
 
 describe('Curriculum quiz & checklist data integrity', () => {
-  it('defines 3 tracks with 9 lessons, each having bilingual checklists and valid quizzes', () => {
+  it('defines 3 tracks with 15 lessons, each having bilingual checklists and valid quizzes', () => {
     expect(paths).toHaveLength(3);
     const allSteps = paths.flatMap((p) => p.steps);
-    expect(allSteps).toHaveLength(9);
+    expect(allSteps).toHaveLength(15);
 
     for (const step of allSteps) {
       expect(step.lesson).toBeDefined();
