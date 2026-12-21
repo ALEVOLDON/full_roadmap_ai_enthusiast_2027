@@ -10,6 +10,8 @@ import {
   ArrowRightCircle,
   Check,
   Copy,
+  HelpCircle,
+  ChevronDown,
   X,
 } from 'lucide-react';
 import { useLanguage } from '../context/language';
@@ -49,6 +51,7 @@ function saveLessonState(stepId, checkedSet, answers) {
 export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => {
   const { lang, t } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const [revealedHints, setRevealedHints] = useState(0);
   const [checkedItems, setCheckedItems] = useState(() => new Set(loadLessonState(step?.id).checked));
   const [quizAnswers, setQuizAnswers] = useState(() => loadLessonState(step?.id).answers);
 
@@ -60,6 +63,7 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
   const concept = lesson.concept[lang] || lesson.concept.en;
   const exercise = lesson.exercise[lang] || lesson.exercise.en;
   const nextStep = lesson.nextStep[lang] || lesson.nextStep.en;
+  const hints = Array.isArray(lesson.hints) ? lesson.hints : [];
   const checklist = lesson.checklist || [];
   const quiz = lesson.quiz || [];
 
@@ -158,6 +162,53 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
                   {copied ? <Check className="w-3 h-3 text-tertiary" /> : <Copy className="w-3 h-3" />}
                   {copied ? t('copied') : (lang === 'ru' ? 'Копировать' : 'Copy')}
                 </button>
+              </div>
+            )}
+
+            {hints.length > 0 && (
+              <div className="mt-4 pt-3 border-t border-slate-800/80 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setRevealedHints((prev) => (prev < hints.length ? prev + 1 : 0))
+                    }
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200 bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/30 rounded-lg px-3 py-1.5 transition-colors cursor-pointer"
+                  >
+                    <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      {revealedHints === 0
+                        ? (lang === 'ru' ? 'Показать подсказку' : 'Show Hint')
+                        : revealedHints < hints.length
+                          ? (lang === 'ru' ? 'Следующая подсказка' : 'Next Hint')
+                          : (lang === 'ru' ? 'Скрыть подсказки' : 'Hide Hints')}
+                    </span>
+                    <span className="font-mono text-[11px] text-amber-400/90">
+                      ({revealedHints}/{hints.length})
+                    </span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform ${
+                        revealedHints > 0 && revealedHints === hints.length ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {revealedHints > 0 && (
+                  <div className="space-y-2">
+                    {hints.slice(0, revealedHints).map((hint, idx) => (
+                      <div
+                        key={idx}
+                        className="text-xs text-amber-100/90 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2 leading-relaxed"
+                      >
+                        <span className="font-bold text-amber-300 mr-1.5">
+                          {lang === 'ru' ? `Подсказка ${idx + 1}:` : `Hint ${idx + 1}:`}
+                        </span>
+                        {hint[lang] || hint.en}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -283,9 +334,11 @@ export const LessonModal = ({ isOpen, onClose, step, pathId, onToggleStep }) => 
                       )}
                       {isWrong && (
                         <p className="text-[11px] text-rose-300/90 bg-rose-500/10 border border-rose-500/20 rounded-lg px-2.5 py-1.5">
-                          {lang === 'ru'
-                            ? 'Не совсем точно — перечитайте ключевой концепт и попробуйте другой вариант.'
-                            : 'Not quite — review the core concept above and try another option.'}
+                          {q.hint
+                            ? `${lang === 'ru' ? 'Не совсем точно — ' : 'Not quite — '}${q.hint[lang] || q.hint.en}`
+                            : (lang === 'ru'
+                                ? 'Не совсем точно — перечитайте ключевой концепт и попробуйте другой вариант.'
+                                : 'Not quite — review the core concept above and try another option.')}
                         </p>
                       )}
                     </div>

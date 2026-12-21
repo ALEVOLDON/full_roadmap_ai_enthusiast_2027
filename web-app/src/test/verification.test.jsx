@@ -20,6 +20,11 @@ describe('Curriculum quiz & checklist data integrity', () => {
     for (const step of allSteps) {
       expect(step.lesson).toBeDefined();
       expect(step.lesson.checklist.length).toBeGreaterThanOrEqual(2);
+      expect(step.lesson.hints.length).toBeGreaterThanOrEqual(2);
+      for (const h of step.lesson.hints) {
+        expect(h.en).toBeTruthy();
+        expect(h.ru).toBeTruthy();
+      }
       expect(step.lesson.quiz.length).toBeGreaterThanOrEqual(2);
 
       for (const q of step.lesson.quiz) {
@@ -28,6 +33,8 @@ describe('Curriculum quiz & checklist data integrity', () => {
         expect(q.options.length).toBeGreaterThanOrEqual(3);
         expect(q.correctIndex).toBeGreaterThanOrEqual(0);
         expect(q.correctIndex).toBeLessThan(q.options.length);
+        expect(q.hint.en).toBeTruthy();
+        expect(q.hint.ru).toBeTruthy();
         expect(q.explanation.en).toBeTruthy();
         expect(q.explanation.ru).toBeTruthy();
       }
@@ -113,11 +120,12 @@ describe('LessonModal verification gate', () => {
     }
     expect(submitBtn).toBeDisabled();
 
-    // Click a wrong option on Question 1 — error feedback should appear and button stay disabled
+    // Click a wrong option on Question 1 — targeted hint should appear and button stay disabled
     const q1 = firstStep.lesson.quiz[0];
     const wrongIdx = q1.correctIndex === 0 ? 1 : 0;
     fireEvent.click(screen.getByRole('button', { name: q1.options[wrongIdx].en }));
     expect(screen.getByText(/Not quite/i)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(q1.hint.en.slice(0, 20)))).toBeInTheDocument();
     expect(submitBtn).toBeDisabled();
 
     // Select correct answers for all quiz questions
@@ -137,6 +145,30 @@ describe('LessonModal verification gate', () => {
     const saved = JSON.parse(localStorage.getItem('ai_roadmap_2026_lesson_checks'));
     expect(saved[firstStep.id].checked).toHaveLength(firstStep.lesson.checklist.length);
     expect(saved[firstStep.id].answers[0]).toBe(q1.correctIndex);
+  });
+
+  it('reveals exercise hints progressively without blocking completion', () => {
+    renderWithLang(
+      <LessonModal
+        isOpen={true}
+        onClose={vi.fn()}
+        step={firstStep}
+        pathId="beginner"
+        onToggleStep={vi.fn()}
+      />,
+      'en'
+    );
+
+    expect(screen.queryByText(/Hint 1:/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Show Hint/i }));
+    expect(screen.getByText(/Hint 1:/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Hint 2:/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Next Hint/i }));
+    expect(screen.getByText(/Hint 2:/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Hide Hints/i }));
+    expect(screen.queryByText(/Hint 1:/i)).not.toBeInTheDocument();
   });
 });
 
