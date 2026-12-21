@@ -1,10 +1,52 @@
-import { useState, useEffect } from 'react';
-import { Settings, BrainCircuit, Zap } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Settings, BrainCircuit, Zap, Trash2, Bot, Send, X } from 'lucide-react';
 import { useLanguage } from '../context/language';
 
-const ROADMAP_SYSTEM_PROMPT = `You are the official AI Navigator for the "AI Roadmap 2027 — From Zero to Builder" website (https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/).
-Your role is to guide users strictly regarding this website, its 3 learning paths (Beginner, Developer, Money — 9 hands-on lessons total), 6 starter projects (01-content-factory, 02-telegram-mcp, 03-micro-saas, 04-multi-agent-orchestrator, 05-autonomous-agent-cli + eval_runner.py, 06-realtime-multimodal-agent with HITL), the 2027 core tech stack (Context Engineering, MCP 2026-07, RAG, Evals, Claude Sonnet 5.5, OpenAI GPT-6 / GPT-6 Luna, Gemini 4 / 3.6 Flash, DeepSeek-V4.1-Flash, Supabase pgvector, LangGraph, PydanticAI, Next.js 16, Vercel AI SDK 7), and site features (Search, Quiz, Cheat Sheet 2027, Achievements, Progress Exporter).
-Be helpful, concise, professional, and write in the user's language.`;
+const PROVIDERS = {
+  gemini: {
+    label: 'Google Gemini (Free tier)',
+    defaultModel: 'gemini-3.6-flash',
+    fallbackModels: ['gemini-3.5-flash-lite'],
+    keyPlaceholder: 'AIzaSy...',
+    keyUrl: 'aistudio.google.com',
+  },
+  groq: {
+    label: 'Groq Cloud (Free tier)',
+    defaultModel: 'llama-4-scout-17b-16e-instruct',
+    keyPlaceholder: 'gsk_...',
+    keyUrl: 'console.groq.com',
+  },
+  openrouter: {
+    label: 'OpenRouter (Free models)',
+    defaultModel: 'meta-llama/llama-4-scout:free',
+    keyPlaceholder: 'sk-or-...',
+    keyUrl: 'openrouter.ai/keys',
+  },
+  openai: {
+    label: 'OpenAI (gpt-6-luna)',
+    defaultModel: 'gpt-6-luna',
+    keyPlaceholder: 'sk-...',
+    keyUrl: 'platform.openai.com/api-keys',
+  },
+};
+
+const ROADMAP_SYSTEM_PROMPT = `You are the official AI Navigator for "VectorPath — AI Engineering Roadmap 2027" (https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/).
+Guide users concisely regarding:
+- 3 tracks & 15 hands-on lessons (5 per track):
+  1. Beginner (b1–b5): LLM basics, system prompting & guardrails, Context Engineering & Project #1, Structured Outputs (Pydantic), AGENTS.md & SKILL.md.
+  2. Developer (d1–d5): Frontier API & SSE streaming, RAG & vector search, FastMCP server & safe tools, Multi-Agent Orchestration (Project #4), Realtime Voice/Vision & HITL (Project #6).
+  3. Monetization (m1–m5): LLM unit economics & semantic cache, Evals/Observability/Security (Project #5), Stripe webhooks & deploy (Project #3), Resilience/Fallback/Rate limits, Launch metrics & Feedback-to-Eval loop.
+- 6 starter projects in projects/ (all support offline --demo or fallback mode with zero API keys): 01-content-factory, 02-telegram-mcp, 03-micro-saas, 04-multi-agent-orchestrator, 05-autonomous-agent-cli + eval_runner.py, 06-realtime-multimodal-agent.
+- Site features: progressive hints inside every lesson + quiz hints, guided Start/Continue flow with Prev/Next navigation, localStorage progress save/export, free downloadable PNG certificate (auto-opens after completing 15/15 lessons, includes unique ID and course URL), and optional Support modal (GitHub Star + configurable tip links).
+- Tech stack: Context Engineering, MCP 2026-07, RAG, Evals, gpt-6-luna, claude-sonnet-5-5, gemini-3.6-flash, DeepSeek-V4.1-Flash, pgvector, PydanticAI, LangGraph, Next.js 16, Vercel AI SDK 7.
+Reply clearly in the user's language.`;
+
+const getWelcomeMessage = (lang) => ({
+  sender: 'mentor',
+  text: lang === 'ru'
+    ? 'Привет! Я ИИ-Навигатор по VectorPath (15 уроков, 6 проектов). Спросите про треки, подсказки, бесплатный сертификат, офлайн-запуск или подключение бесплатных моделей.'
+    : 'Hi! I am the AI Navigator for VectorPath (15 lessons, 6 projects). Ask about tracks, hints, the free certificate, offline --demo runs, or free LLM API keys.',
+});
 
 export const AIMentorWidget = () => {
   const { lang } = useLanguage();
@@ -12,27 +54,27 @@ export const AIMentorWidget = () => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [inputQuery, setInputQuery] = useState('');
+  const messagesEndRef = useRef(null);
 
-  // Provider & Thinking Settings
-  const [provider, setProvider] = useState(() => localStorage.getItem('ai_mentor_provider') || 'groq');
+  const [provider, setProvider] = useState(() => {
+    const saved = localStorage.getItem('ai_mentor_provider') || 'gemini';
+    return PROVIDERS[saved] ? saved : 'gemini';
+  });
+  const [customModel, setCustomModel] = useState(() => localStorage.getItem('ai_mentor_custom_model') || '');
   const [apiKey, setApiKey] = useState(() => {
-    localStorage.removeItem('ai_mentor_apikey'); // Clean legacy persistent storage
+    localStorage.removeItem('ai_mentor_apikey');
     return sessionStorage.getItem('ai_mentor_apikey') || '';
   });
   const [thinkingBudget, setThinkingBudget] = useState(() => localStorage.getItem('ai_mentor_thinking') || 'deep');
-
-  const [chatHistory, setChatHistory] = useState([
-    {
-      sender: 'mentor',
-      text: lang === 'ru'
-        ? 'Привет! Я ваш ИИ-Навигатор по сайту Дорожная карта ИИ 2027. Задайте любой вопрос по трекам, проектам #1–#6, Evals, стеку или настройкам моделей.'
-        : 'Hello! I am your AI Navigator for the 2027 AI Roadmap site. Ask me anything about our paths, projects #1–#6, Evals, tech stack, or live LLM settings.'
-    }
-  ]);
+  const [chatHistory, setChatHistory] = useState([]);
 
   useEffect(() => {
     localStorage.setItem('ai_mentor_provider', provider);
   }, [provider]);
+
+  useEffect(() => {
+    localStorage.setItem('ai_mentor_custom_model', customModel);
+  }, [customModel]);
 
   useEffect(() => {
     sessionStorage.setItem('ai_mentor_apikey', apiKey);
@@ -42,225 +84,303 @@ export const AIMentorWidget = () => {
     localStorage.setItem('ai_mentor_thinking', thinkingBudget);
   }, [thinkingBudget]);
 
+  useEffect(() => {
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [chatHistory, isLoading, isOpen]);
+
+  const displayedMessages = chatHistory.length > 0 ? chatHistory : [getWelcomeMessage(lang)];
+
+  const activeProvider = PROVIDERS[provider] || PROVIDERS.gemini;
+  const activeModel = customModel.trim() || activeProvider.defaultModel;
+
   const presetQuestions = lang === 'ru'
     ? [
-        'Какие проекты входят в карту?',
-        'Что изучать на треке Разработчика?',
-        'Как настроить бесплатный API ключ (Groq/Gemini)?'
+        'Как получить сертификат?',
+        'Какие бесплатные модели можно подключить?',
+        'Какие 6 проектов входят в курс?',
       ]
     : [
-        'Which starter projects are included?',
-        'What to study in Developer Path?',
-        'How to set up free API key (Groq/Gemini)?'
+        'How do I get the certificate?',
+        'Which free models can I use?',
+        'Which 6 projects are included?',
       ];
 
   const getSiteSpecificFallbackAnswer = (query) => {
     const q = query.toLowerCase();
 
-    if (q.includes('ключ') || q.includes('key') || q.includes('groq') || q.includes('gemini') || q.includes('настро')) {
+    if (q.includes('сертификат') || q.includes('certificate') || q.includes('диплом')) {
       return lang === 'ru'
-        ? 'Откройте Настройки в шапке Навигатора. Вставьте бесплатный API-ключ от Groq (console.groq.com) или Google Gemini (aistudio.google.com) для включения живых ответов моделей Llama / Gemini 3.6 Flash в реальном времени.'
-        : 'Open Settings in the Navigator header. Paste a free API key from Groq (console.groq.com) or Google Gemini (aistudio.google.com) to enable live real-time LLM responses.';
+        ? 'После прохождения всех 15 уроков (в любом порядке) окно бесплатного сертификата VectorPath откроется автоматически. Введите имя и фамилию — можно скачать PNG (1600×1000) с уникальным ID и ссылкой на курс и сразу поделиться в Telegram, LinkedIn или X.'
+        : 'Once you complete all 15 lessons (in any order), the free VectorPath certificate opens automatically. Enter your full name to download a 1600×1000 PNG with a unique ID and course link, and share it on Telegram, LinkedIn, or X.';
     }
 
-    if (q.includes('проект') || q.includes('project') || q.includes('проекты') || q.includes('projects')) {
-      if (q.includes('1') || q.includes('фабрика') || q.includes('content')) {
-        return lang === 'ru'
-          ? 'Проект №1 "Умная фабрика контента" (projects/01-content-factory): генерация 5 готовых форматов контента (резюме, тред, пост, рассылка, видео-скрипт) на базе OpenAI/Claude API с пресетами тональности.'
-          : 'Project #1 "Smart Content Factory" (projects/01-content-factory): generates 5 publish-ready content formats using multi-provider LLM CLI.';
-      }
-      if (q.includes('2') || q.includes('telegram') || q.includes('телеграм') || q.includes('мозг')) {
-        return lang === 'ru'
-          ? 'Проект №2 "Telegram-бот Второй мозг + MCP" (projects/02-telegram-mcp): RAG-бот, отвечающий строго по вашим PDF/MD файлам через кастомный MCP-сервер.'
-          : 'Project #2 "Second Brain Telegram Bot + MCP" (projects/02-telegram-mcp): RAG Telegram bot reading local files via a custom MCP server.';
-      }
-      if (q.includes('3') || q.includes('saas') || q.includes('договор')) {
-        return lang === 'ru'
-          ? 'Проект №3 "Микро-SaaS для бизнеса" (projects/03-micro-saas): B2B генератор договоров на FastAPI + Next.js с семантическим кэшированием и вебхуками Stripe.'
-          : 'Project #3 "Micro-SaaS for Business" (projects/03-micro-saas): B2B contract generator on FastAPI + Next.js with semantic request caching & Stripe webhooks.';
-      }
-      if (q.includes('4') || q.includes('агент') || q.includes('оркестратор') || q.includes('multi')) {
-        return lang === 'ru'
-          ? 'Проект №4 "Мультиагентный оркестратор" (projects/04-multi-agent-orchestrator): автономная система взаимодействия 3 агентов (Planner, Executor, Reviewer) с итеративной доработкой.'
-          : 'Project #4 "Multi-Agent Orchestrator" (projects/04-multi-agent-orchestrator): autonomous loop between Planner, Executor, and Reviewer agents.';
-      }
-      if (q.includes('5') || q.includes('cli') || q.includes('терминал') || q.includes('кодинг') || q.includes('autonomous')) {
-        return lang === 'ru'
-          ? 'Проект №5 "Автономный CLI-агент кодинга" (projects/05-autonomous-agent-cli): терминальный агент с циклом ReAct, адаптивным бюджетом размышлений (Thinking Budget), вызовом инструментов и самокоррекцией при тестировании.'
-          : 'Project #5 "Autonomous CLI Coding Agent" (projects/05-autonomous-agent-cli): terminal agent with ReAct loop, thinking budget control, tool execution, and self-correction.';
-      }
-      if (q.includes('6') || q.includes('голос') || q.includes('voice') || q.includes('vision') || q.includes('мультимод') || q.includes('realtime') || q.includes('hitl')) {
-        return lang === 'ru'
-          ? 'Бонус-проект №6 "Realtime мультимодальный Voice & Vision агент" (projects/06-realtime-multimodal-agent): голосовой и визуальный копайлот с Human-in-the-Loop (HITL) шлюзом для подтверждения опасных действий.'
-          : 'Bonus Project #6 "Realtime Multimodal Voice & Vision Agent" (projects/06-realtime-multimodal-agent): multimodal copilot with Human-in-the-Loop (HITL) approval gates for high-impact tools.';
-      }
+    if (q.includes('подсказ') || q.includes('hint')) {
       return lang === 'ru'
-        ? 'В дорожную карту входят 6 практических стартовых шаблонов:\n1. Умная фабрика контента\n2. Telegram-бот "Второй мозг" + FastMCP\n3. B2B Микро-SaaS\n4. Мультиагентный оркестратор\n5. Автономный CLI-агент кодинга + eval_runner.py\n6. Бонус: Realtime мультимодальный Voice & Vision агент. Все исходники в папке projects/!'
-        : 'The roadmap features 6 starter project templates:\n1. Smart Content Factory\n2. Second Brain Telegram Bot + FastMCP\n3. B2B Micro-SaaS\n4. Multi-Agent Orchestrator\n5. Autonomous CLI Coding Agent + eval_runner.py\n6. Bonus: Realtime Multimodal Voice & Vision Agent. Sources are in projects/!';
+        ? 'В каждом из 15 уроков есть пошаговые подсказки к практике («Показать подсказку 0/2») и наводящие подсказки при ошибке в квизе. В Markdown-версиях на GitHub они оформлены как свёрнутые <details>-спойлеры.'
+        : 'Every lesson includes progressive practice hints ("Show Hint 0/2") and targeted hints when you pick a wrong quiz option. The GitHub Markdown lessons mirror them as collapsible <details> blocks.';
     }
 
-    if (q.includes('трек') || q.includes('path') || q.includes('уровн') || q.includes('level') || q.includes('новичок') || q.includes('разработчик') || q.includes('монетизаци')) {
-      if (q.includes('новичок') || q.includes('beginner') || q.includes('1')) {
+    if (q.includes('донат') || q.includes('поддерж') || q.includes('support') || q.includes('donate') || q.includes('star') || q.includes('звезд')) {
+      return lang === 'ru'
+        ? 'Курс и все 6 проектов бесплатны. Нажмите «Поддержать» в футере сайта (или в окне сертификата), чтобы поставить ⭐ на GitHub или воспользоваться подключёнными ссылками поддержки.'
+        : 'The roadmap and all 6 projects are free. Click "Support" in the footer (or inside the certificate modal) to star the repo on GitHub or use any configured tip link.';
+    }
+
+    if (q.includes('ключ') || q.includes('key') || q.includes('бесплатн') || q.includes('free') || q.includes('groq') || q.includes('gemini') || q.includes('openrouter') || q.includes('модел')) {
+      return lang === 'ru'
+        ? 'Для бесплатных живых ответов откройте ⚙️ Настройки:\n• Google Gemini (gemini-3.6-flash) — бесплатный ключ на aistudio.google.com\n• Groq (llama-4-scout-17b-16e-instruct) — быстрый free tier на console.groq.com\n• OpenRouter (*:free модели) — ключ на openrouter.ai/keys\nТакже можно указать любой свой ID модели в поле Custom Model.'
+        : 'For free live responses, open ⚙️ Settings:\n• Google Gemini (gemini-3.6-flash) — free tier key at aistudio.google.com\n• Groq (llama-4-scout-17b-16e-instruct) — fast free tier at console.groq.com\n• OpenRouter (*:free models) — key at openrouter.ai/keys\nYou can also enter any Custom Model ID.';
+    }
+
+    if (q.includes('прогресс') || q.includes('сохран') || q.includes('progress') || q.includes('начать') || q.includes('start')) {
+      return lang === 'ru'
+        ? 'Нажмите «Начать курс» в верхней части страницы — откроется первый не пройденный урок, а внутри работают кнопки «Назад» / «Следующий урок». Прогресс сохраняется в localStorage браузера и экспортируется через кнопку «Прогресс» в шапке.'
+        : 'Click "Start Course" near the top to open your next unfinished lesson, then move sequentially with Prev/Next buttons. Progress saves in localStorage and can be exported from the Share button in the header.';
+    }
+
+    if (q.includes('проект') || q.includes('project')) {
+      if (q.includes('1') || q.includes('фабрик') || q.includes('content')) {
         return lang === 'ru'
-          ? 'Трек №1 "Новичок": основы LLM (токены, контекст, температура), системный промптинг рассуждающих моделей (Claude Sonnet 5.5, OpenAI GPT-6, Gemini 4) и оркестрация без сложного кода.'
-          : 'Path #1 "Beginner": LLM fundamentals, system prompting for reasoning models, and orchestration without complex code.';
+          ? 'Проект №1 (projects/01-content-factory): превращает идею в 5 форматов контента. Запуск без ключа: `python content_factory.py "AI Agents 2027" --demo --tone technical`.'
+          : 'Project #1 (projects/01-content-factory): turns one idea into 5 content formats. Zero-key run: `python content_factory.py "AI Agents 2027" --demo --tone technical`.';
       }
-      if (q.includes('разработчик') || q.includes('developer') || q.includes('2')) {
+      if (q.includes('2') || q.includes('telegram') || q.includes('mcp')) {
         return lang === 'ru'
-          ? 'Трек №2 "Разработчик": создание RAG-конвейеров, работа с векторными БД (Supabase pgvector / Qdrant), разработка MCP-серверов и автономных агентов.'
-          : 'Path #2 "Developer": RAG pipelines, vector DBs (Supabase pgvector), custom MCP servers, and agentic workflows.';
+          ? 'Проект №2 (projects/02-telegram-mcp): RAG-бот с базой знаний и безопасным FastMCP-сервером (защита от path traversal). Демо: `python bot.py --demo`.'
+          : 'Project #2 (projects/02-telegram-mcp): RAG Telegram bot with a safe FastMCP server (path traversal protection). Demo: `python bot.py --demo`.';
       }
-      if (q.includes('монетизаци') || q.includes('money') || q.includes('3') || q.includes('бизнес')) {
+      if (q.includes('3') || q.includes('saas') || q.includes('stripe')) {
         return lang === 'ru'
-          ? 'Трек №3 "Монетизация": деплой B2B сервисов (Next.js 16 + Tailwind v4 + Vercel AI SDK 7), семантическая маршрутизация, кэширование и платежи Stripe.'
-          : 'Path #3 "Money": B2B Micro-SaaS deployment (Next.js 16, Vercel AI SDK 7), semantic request caching, and Stripe payments.';
+          ? 'Проект №3 (projects/03-micro-saas): B2B генератор договоров с SQLite-авторизацией, семантическим векторным кэшем и вебхуками Stripe.'
+          : 'Project #3 (projects/03-micro-saas): B2B contract generator with SQLite auth, semantic vector cache, and verified Stripe webhooks.';
+      }
+      if (q.includes('4') || q.includes('оркестр') || q.includes('multi')) {
+        return lang === 'ru'
+          ? 'Проект №4 (projects/04-multi-agent-orchestrator): цикл из 3 агентов Planner → Executor → Reviewer с оценкой качества и встроенным офлайн-режимом.'
+          : 'Project #4 (projects/04-multi-agent-orchestrator): Planner → Executor → Reviewer loop with scoring and built-in offline fallback.';
+      }
+      if (q.includes('5') || q.includes('cli') || q.includes('eval')) {
+        return lang === 'ru'
+          ? 'Проект №5 (projects/05-autonomous-agent-cli): автономный coding-агент с 6 инструментами, песочницей, трассировкой и авто-оценкой `eval_runner.py`.'
+          : 'Project #5 (projects/05-autonomous-agent-cli): autonomous CLI coding agent with 6 tools, sandbox, execution trace, and `eval_runner.py`.';
+      }
+      if (q.includes('6') || q.includes('voice') || q.includes('vision') || q.includes('голос') || q.includes('hitl')) {
+        return lang === 'ru'
+          ? 'Бонус-проект №6 (projects/06-realtime-multimodal-agent): мультимодальный Voice & Vision агент с Human-in-the-Loop (HITL) подтверждением опасных действий.'
+          : 'Bonus Project #6 (projects/06-realtime-multimodal-agent): multimodal Voice & Vision agent with HITL approval gates for sensitive actions.';
       }
       return lang === 'ru'
-        ? 'Карта включает 3 трека обучения: 1. Новичок (Основы), 2. Разработчик (Агенты & MCP), 3. Монетизация (Production & Micro-SaaS). Вы можете пройти тест (кнопка «Тест» в шапке) для выбора оптимального пути.'
-        : 'The roadmap has 3 learning paths: 1. Beginner, 2. Developer, 3. Money Path. Use the Quiz button in the header to find your recommended starting point.';
+        ? 'В курсе 6 стартовых проектов (все запускаются без API-ключей в --demo/офлайн-режиме):\n1. Smart Content Factory\n2. Telegram RAG + FastMCP\n3. B2B Micro-SaaS + Semantic Cache\n4. Multi-Agent Orchestrator\n5. Autonomous Coding Agent + Evals\n6. Bonus: Realtime Voice & Vision + HITL.'
+        : 'There are 6 starter projects (all runnable offline with zero API keys):\n1. Smart Content Factory\n2. Telegram RAG + FastMCP\n3. B2B Micro-SaaS + Semantic Cache\n4. Multi-Agent Orchestrator\n5. Autonomous Coding Agent + Evals\n6. Bonus: Realtime Voice & Vision + HITL.';
+    }
+
+    if (q.includes('трек') || q.includes('path') || q.includes('уровн') || q.includes('новичок') || q.includes('разработчик') || q.includes('монетизаци')) {
+      return lang === 'ru'
+        ? 'В VectorPath 3 трека по 5 уроков (всего 15):\n• Новичок (b1–b5): база LLM, системные промпты, Проект №1, Pydantic Structured Outputs, AGENTS.md/SKILL.md.\n• Разработчик (d1–d5): SSE-стриминг, RAG, FastMCP, мультиагенты (Проект №4), Realtime & HITL (Проект №6).\n• Монетизация (m1–m5): экономика и кэш, Evals (Проект №5), Stripe (Проект №3), fallback/лимиты, метрики запуска.'
+        : 'VectorPath has 3 tracks with 5 lessons each (15 total):\n• Beginner (b1–b5): LLM basics, system prompting, Project #1, Pydantic Structured Outputs, AGENTS.md/SKILL.md.\n• Developer (d1–d5): SSE streaming, RAG, FastMCP, multi-agents (Project #4), Realtime & HITL (Project #6).\n• Monetization (m1–m5): economics & caching, Evals (Project #5), Stripe (Project #3), fallbacks/limits, launch metrics.';
     }
 
     return lang === 'ru'
-      ? `Я ИИ-Навигатор по этому сайту. Отвечаю строго по материалам Дорожной карты ИИ 2027: трекам (Beginner/Developer/Money), 6 стартовым проектам #1–#6, Evals, стеку (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash) и функциям дашборда. Откройте Настройки, чтобы подключить бесплатный ключ Groq или Gemini.`
-      : `I am the AI Navigator for this 2027 AI Roadmap website. I strictly answer questions about our paths (Beginner/Developer/Money), 6 starter projects #1–#6, Evals, tech stack (MCP 2026-07, RAG, Claude Sonnet 5.5, OpenAI GPT-6, Gemini 3.6 Flash), and dashboard tools. Open Settings to configure a free Groq or Gemini key.`;
+      ? 'Я ИИ-Навигатор VectorPath. Подскажу по 15 урокам, подсказкам, 6 проектам, бесплатному PNG-сертификату и настройке бесплатных API-ключей (Gemini / Groq / OpenRouter) в ⚙️ Настройках.'
+      : 'I am the VectorPath AI Navigator. Ask me about the 15 lessons, hints, 6 starter projects, the free PNG certificate, or setting up free API keys (Gemini / Groq / OpenRouter) in ⚙️ Settings.';
   };
 
-  const callLiveLLM = async (query) => {
-    if (!apiKey.trim()) return null;
+  const callLiveLLM = async (query, history) => {
+    const key = apiKey.trim();
+    if (!key) return { text: null, error: null };
 
     const thinkingInstruction = thinkingBudget === 'deep'
-      ? '\n\n[Reasoning Mode: Deep System 2 Thinking. Analyze with high technical precision, consider trade-offs, and reference specific 2027 architectural patterns (Context Engineering, MCP 2026-07, RAG, Evals, tool calling).]'
-      : '\n\n[Reasoning Mode: Fast System 1. Be direct, concise, and provide punchy bullet points.]';
-
-    const fullPrompt = `${ROADMAP_SYSTEM_PROMPT}${thinkingInstruction}\n\nUser Question: ${query}`;
-    const maxTokens = thinkingBudget === 'deep' ? 700 : 350;
-    const temp = thinkingBudget === 'deep' ? 0.3 : 0.6;
+      ? '\n\n[Mode: Deep technical reasoning. Be precise, concrete, and structured.]'
+      : '\n\n[Mode: Fast & concise. Give crisp bullet points.]';
+    const systemText = `${ROADMAP_SYSTEM_PROMPT}${thinkingInstruction}`;
+    const maxTokens = thinkingBudget === 'deep' ? 750 : 380;
+    const temperature = thinkingBudget === 'deep' ? 0.3 : 0.6;
+    const recentTurns = history.slice(-6).filter((m) => !m.isError);
 
     try {
-      if (provider === 'groq') {
-        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiKey.trim()}`
-          },
-          body: JSON.stringify({
-            model: 'llama-3.3-70b-versatile',
-            messages: [
-              { role: 'system', content: ROADMAP_SYSTEM_PROMPT + thinkingInstruction },
-              { role: 'user', content: query }
-            ],
-            temperature: temp,
-            max_tokens: maxTokens
-          })
-        });
-        const data = await response.json();
-        return data?.choices?.[0]?.message?.content || null;
-      } else if (provider === 'gemini') {
-        const geminiModels = ['gemini-3.6-flash', 'gemini-3.5-flash-lite'];
-        for (const modelName of geminiModels) {
-          try {
-            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey.trim()}`, {
+      if (provider === 'gemini') {
+        const candidates = customModel.trim()
+          ? [customModel.trim()]
+          : [activeProvider.defaultModel, ...(activeProvider.fallbackModels || [])];
+        const contents = [
+          ...recentTurns.map((m) => ({
+            role: m.sender === 'user' ? 'user' : 'model',
+            parts: [{ text: m.text }],
+          })),
+          { role: 'user', parts: [{ text: query }] },
+        ];
+
+        let lastStatus = null;
+        for (const modelName of candidates) {
+          const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(key)}`,
+            {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                contents: [
-                  { parts: [{ text: fullPrompt }] }
-                ],
-                generationConfig: {
-                  maxOutputTokens: maxTokens,
-                  temperature: temp
-                }
-              })
-            });
-            if (response.ok) {
-              const data = await response.json();
-              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-              if (text) return text;
+                system_instruction: { parts: [{ text: systemText }] },
+                contents,
+                generationConfig: { maxOutputTokens: maxTokens, temperature },
+              }),
             }
-          } catch {
-            // Try next model fallback
-            continue;
+          );
+          if (response.ok) {
+            const data = await response.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) return { text, model: modelName, error: null };
+          } else {
+            lastStatus = response.status;
           }
         }
-        return null;
+        return { text: null, error: `HTTP ${lastStatus || 'error'}` };
       }
+
+      const endpoint =
+        provider === 'groq'
+          ? 'https://api.groq.com/openai/v1/chat/completions'
+          : provider === 'openrouter'
+            ? 'https://openrouter.ai/api/v1/chat/completions'
+            : 'https://api.openai.com/v1/chat/completions';
+
+      const headers = {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${key}`,
+      };
+      if (provider === 'openrouter') {
+        headers['HTTP-Referer'] = 'https://alevoldon.github.io/full_roadmap_ai_enthusiast_2027/';
+        headers['X-Title'] = 'VectorPath AI Navigator';
+      }
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          model: activeModel,
+          messages: [
+            { role: 'system', content: systemText },
+            ...recentTurns.map((m) => ({
+              role: m.sender === 'user' ? 'user' : 'assistant',
+              content: m.text,
+            })),
+            { role: 'user', content: query },
+          ],
+          temperature,
+          max_tokens: maxTokens,
+        }),
+      });
+
+      if (!response.ok) {
+        return { text: null, error: `HTTP ${response.status}` };
+      }
+      const data = await response.json();
+      const text = data?.choices?.[0]?.message?.content;
+      if (text) return { text, model: activeModel, error: null };
+      return { text: null, error: 'Empty response' };
     } catch {
-      return null;
+      return { text: null, error: lang === 'ru' ? 'Ошибка сети / CORS' : 'Network / CORS error' };
     }
-    return null;
   };
 
   const handleSend = async (textToSend) => {
-    const query = textToSend || inputQuery;
-    if (!query.trim() || isLoading) return;
+    const query = (textToSend ?? inputQuery).trim();
+    if (!query || isLoading) return;
 
-    const userMessage = { sender: 'user', text: query };
-    setChatHistory((prev) => [...prev, userMessage]);
+    const priorHistory = chatHistory;
+    setChatHistory((prev) => [...prev, { sender: 'user', text: query }]);
     if (!textToSend) setInputQuery('');
     setIsLoading(true);
 
-    let answer = null;
     if (apiKey.trim()) {
-      answer = await callLiveLLM(query);
+      const result = await callLiveLLM(query, priorHistory);
+      if (result.text) {
+        setChatHistory((prev) => [...prev, { sender: 'mentor', text: result.text, model: result.model }]);
+      } else {
+        const errorNotice = lang === 'ru'
+          ? `⚠️ Не удалось получить ответ от ${provider.toUpperCase()} (${result.error}). Проверьте API-ключ или ID модели в Настройках.\n\nОтвет из встроенной базы:\n`
+          : `⚠️ Could not reach ${provider.toUpperCase()} (${result.error}). Check your API key or Model ID in Settings.\n\nBuilt-in answer:\n`;
+        setChatHistory((prev) => [
+          ...prev,
+          { sender: 'mentor', text: errorNotice + getSiteSpecificFallbackAnswer(query), isError: true },
+        ]);
+      }
+    } else {
+      setChatHistory((prev) => [...prev, { sender: 'mentor', text: getSiteSpecificFallbackAnswer(query) }]);
     }
 
-    if (!answer) {
-      answer = getSiteSpecificFallbackAnswer(query);
-    }
-
-    const mentorMessage = { sender: 'mentor', text: answer };
-    setChatHistory((prev) => [...prev, mentorMessage]);
     setIsLoading(false);
+  };
+
+  const handleClear = () => {
+    setChatHistory([]);
   };
 
   return (
     <div className={`fixed bottom-6 right-6 font-space-grotesk ${isOpen ? 'z-50' : 'z-30'}`}>
       {!isOpen ? (
         <button
+          type="button"
           onClick={() => setIsOpen(true)}
           className="flex items-center gap-2.5 px-4 py-2.5 bg-slate-900/90 hover:bg-slate-800/95 text-slate-100 font-semibold rounded-full border border-secondary/40 shadow-[0_8px_30px_rgba(2,6,23,0.65),0_0_20px_rgba(76,215,246,0.18)] hover:border-secondary/70 hover:-translate-y-0.5 backdrop-blur-xl transition-all cursor-pointer"
         >
           <span className="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
-          <span className="material-symbols-outlined text-lg text-secondary">smart_toy</span>
+          <Bot className="w-4 h-4 text-secondary" />
           <span className="hidden sm:inline text-xs tracking-wide">{lang === 'ru' ? 'ИИ-Навигатор' : 'AI Navigator'}</span>
         </button>
       ) : (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl w-80 sm:w-96 shadow-2xl overflow-hidden flex flex-col max-h-[520px]">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl w-80 sm:w-96 shadow-2xl overflow-hidden flex flex-col max-h-[560px]">
           {/* Header */}
-          <div className="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-secondary">smart_toy</span>
-              <span className="font-bold text-white text-sm">{lang === 'ru' ? 'ИИ-Навигатор' : 'AI Navigator'}</span>
+          <div className="bg-slate-950 p-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <Bot className="w-4 h-4 text-secondary shrink-0" />
+              <span className="font-bold text-white text-sm truncate">
+                {lang === 'ru' ? 'ИИ-Навигатор' : 'AI Navigator'}
+              </span>
               {apiKey.trim() ? (
-                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
-                  Live {provider.toUpperCase()}
+                <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[9px] font-bold uppercase tracking-wider shrink-0">
+                  {provider}
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold uppercase tracking-wider">
+                <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[9px] font-bold uppercase tracking-wider shrink-0">
                   Built-in
                 </span>
               )}
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold uppercase tracking-wider shrink-0">
                 {thinkingBudget === 'deep'
                   ? <><BrainCircuit className="w-2.5 h-2.5" /> Deep</>
                   : <><Zap className="w-2.5 h-2.5" /> Fast</>}
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 shrink-0">
               <button
-                onClick={() => setIsSettingsOpen(!isSettingsOpen)}
-                className={`p-1 rounded transition-colors ${isSettingsOpen ? 'text-amber-400' : 'text-slate-400 hover:text-white'}`}
-                title="Model Settings"
+                type="button"
+                onClick={handleClear}
+                className="p-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                title={lang === 'ru' ? 'Очистить чат' : 'Clear chat'}
+                aria-label="Clear chat"
               >
-                <span className="material-symbols-outlined text-sm">settings</span>
+                <Trash2 className="w-3.5 h-3.5" />
               </button>
               <button
-                onClick={() => setIsOpen(false)}
-                className="text-slate-400 hover:text-white p-1"
+                type="button"
+                onClick={() => setIsSettingsOpen(!isSettingsOpen)}
+                className={`p-1.5 rounded transition-colors cursor-pointer ${
+                  isSettingsOpen ? 'text-amber-400 bg-slate-800' : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                }`}
+                title={lang === 'ru' ? 'Настройки модели' : 'Model Settings'}
+                aria-label="Model Settings"
               >
-                <span className="material-symbols-outlined text-sm">close</span>
+                <Settings className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="p-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                aria-label="Close navigator"
+              >
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -268,35 +388,46 @@ export const AIMentorWidget = () => {
           {/* Settings Drawer */}
           {isSettingsOpen && (
             <div className="p-4 bg-slate-950 border-b border-slate-800 text-xs space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-200 inline-flex items-center gap-1.5">
-                  <Settings className="w-3.5 h-3.5 text-secondary" />
-                  Live LLM Settings
-                </span>
-                <span className="text-[10px] text-slate-500">Free API Key</span>
-              </div>
-
               <div>
-                <label className="block text-[11px] text-slate-400 mb-1">Provider:</label>
+                <label className="block text-[11px] text-slate-400 mb-1">
+                  {lang === 'ru' ? 'Провайдер:' : 'Provider:'}
+                </label>
                 <select
                   value={provider}
-                  onChange={(e) => setProvider(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 text-white rounded-lg px-2.5 py-1.5 focus:outline-none"
+                  onChange={(e) => {
+                    setProvider(e.target.value);
+                    setCustomModel('');
+                  }}
+                  className="w-full bg-slate-900 border border-slate-800 text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-secondary"
                 >
-                  <option value="groq">Groq Cloud (Llama 3.3 70B - Ultra Fast)</option>
-                  <option value="gemini">Google Gemini (Gemini 3.6 Flash / 3.5 Flash-Lite)</option>
+                  {Object.entries(PROVIDERS).map(([id, cfg]) => (
+                    <option key={id} value={id}>{cfg.label}</option>
+                  ))}
                 </select>
               </div>
 
               <div>
                 <label className="block text-[11px] text-slate-400 mb-1">
-                  {lang === 'ru' ? 'Бюджет мышления (Reasoning):' : 'Thinking Budget:'}
+                  {lang === 'ru' ? 'Модель (необязательно менять):' : 'Model ID (optional override):'}
+                </label>
+                <input
+                  type="text"
+                  value={customModel}
+                  onChange={(e) => setCustomModel(e.target.value)}
+                  placeholder={activeProvider.defaultModel}
+                  className="w-full bg-slate-900 border border-slate-800 text-white rounded-lg px-2.5 py-1.5 font-mono text-[11px] focus:outline-none focus:border-secondary"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] text-slate-400 mb-1">
+                  {lang === 'ru' ? 'Режим ответа:' : 'Thinking Budget:'}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setThinkingBudget('fast')}
-                    className={`py-1.5 px-2 rounded-lg border text-center transition-all ${
+                    className={`py-1.5 px-2 rounded-lg border text-center transition-all cursor-pointer ${
                       thinkingBudget === 'fast'
                         ? 'bg-cyan-500/20 border-cyan-500 text-cyan-300 font-bold'
                         : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
@@ -310,7 +441,7 @@ export const AIMentorWidget = () => {
                   <button
                     type="button"
                     onClick={() => setThinkingBudget('deep')}
-                    className={`py-1.5 px-2 rounded-lg border text-center transition-all ${
+                    className={`py-1.5 px-2 rounded-lg border text-center transition-all cursor-pointer ${
                       thinkingBudget === 'deep'
                         ? 'bg-purple-500/20 border-purple-500 text-purple-300 font-bold'
                         : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
@@ -318,23 +449,25 @@ export const AIMentorWidget = () => {
                   >
                     <span className="inline-flex items-center justify-center gap-1">
                       <BrainCircuit className="w-3 h-3" />
-                      {lang === 'ru' ? 'Глубокий (Deep)' : 'Deep Thinking'}
+                      {lang === 'ru' ? 'Глубокий' : 'Deep'}
                     </span>
                   </button>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] text-slate-400 mb-1">API Key:</label>
+                <label className="block text-[11px] text-slate-400 mb-1">
+                  API Key ({lang === 'ru' ? 'хранится только в этой вкладке' : 'stored in sessionStorage only'}):
+                </label>
                 <input
                   type="password"
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
-                  placeholder={provider === 'groq' ? 'gsk_...' : 'AIzaSy...'}
-                  className="w-full bg-slate-900 border border-slate-800 text-white rounded-lg px-2.5 py-1.5 focus:outline-none"
+                  placeholder={activeProvider.keyPlaceholder}
+                  className="w-full bg-slate-900 border border-slate-800 text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-secondary"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">
-                  Get free key: {provider === 'groq' ? 'console.groq.com' : 'aistudio.google.com'}
+                  {lang === 'ru' ? 'Ключ:' : 'Get key:'} {activeProvider.keyUrl}
                 </p>
               </div>
             </div>
@@ -342,23 +475,29 @@ export const AIMentorWidget = () => {
 
           {/* Messages */}
           <div className="p-4 flex-1 overflow-y-auto space-y-3 text-xs">
-            {chatHistory.map((msg, idx) => (
+            {displayedMessages.map((msg, idx) => (
               <div
                 key={idx}
-                className={`p-3 rounded-xl max-w-[88%] whitespace-pre-line ${
+                className={`p-3 rounded-xl max-w-[90%] whitespace-pre-line leading-relaxed ${
                   msg.sender === 'user'
                     ? 'bg-primary/20 text-slate-100 ml-auto border border-primary/30'
-                    : 'bg-slate-800 text-slate-200 border border-slate-700'
+                    : msg.isError
+                      ? 'bg-amber-500/10 text-amber-100 border border-amber-500/30'
+                      : 'bg-slate-800 text-slate-200 border border-slate-700'
                 }`}
               >
                 {msg.text}
+                {msg.model && (
+                  <div className="mt-1.5 text-[9px] font-mono text-slate-400">{msg.model}</div>
+                )}
               </div>
             ))}
             {isLoading && (
               <div className="p-3 bg-slate-800/60 rounded-xl text-slate-400 text-xs italic animate-pulse">
-                {lang === 'ru' ? 'ИИ-Навигатор формирует ответ...' : 'AI Navigator generating live answer...'}
+                {lang === 'ru' ? `Запрос к ${activeModel}...` : `Querying ${activeModel}...`}
               </div>
             )}
+            <div ref={messagesEndRef} />
           </div>
 
           {/* Presets */}
@@ -366,8 +505,9 @@ export const AIMentorWidget = () => {
             {presetQuestions.map((q, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => handleSend(q)}
-                className="text-[10px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2 py-1 rounded-lg border border-slate-700 transition-colors text-left"
+                className="text-[10px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2 py-1 rounded-lg border border-slate-700 transition-colors text-left cursor-pointer"
               >
                 {q}
               </button>
@@ -381,15 +521,17 @@ export const AIMentorWidget = () => {
               value={inputQuery}
               onChange={(e) => setInputQuery(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-              placeholder={lang === 'ru' ? 'Спросить о сайте...' : 'Ask about the site...'}
+              placeholder={lang === 'ru' ? 'Спросить о VectorPath...' : 'Ask about VectorPath...'}
               className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-primary"
             />
             <button
+              type="button"
               onClick={() => handleSend()}
               disabled={isLoading}
-              className="px-3 py-1.5 bg-primary text-white font-bold rounded-xl text-xs hover:bg-primary/80 transition-colors disabled:opacity-50"
+              className="px-3 py-1.5 bg-primary text-white font-bold rounded-xl text-xs hover:bg-primary/80 transition-colors disabled:opacity-50 cursor-pointer flex items-center justify-center"
+              aria-label="Send message"
             >
-              <span className="material-symbols-outlined text-sm">send</span>
+              <Send className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
