@@ -1,7 +1,7 @@
 import { useLanguage } from '../context/language';
 
 const Sidebar = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   const navItems = [
     { id: 'paths', label: t('pathways'), icon: 'route' },
@@ -14,16 +14,10 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 border-r border-secondary/20 bg-slate-950/80 backdrop-blur-2xl flex flex-col py-6 z-40 overflow-y-auto hidden lg:flex">
-      <div className="px-6 mb-8">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center border border-secondary/40">
-            <span className="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
-          </div>
-          <div>
-            <div className="font-space-grotesk text-sm uppercase tracking-widest text-secondary font-bold">{t('title')}</div>
-            <div className="text-[10px] text-slate-500 uppercase tracking-widest font-inter">{t('referenceGuide')}</div>
-          </div>
+    <aside className="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 border-r border-white/10 bg-slate-950/80 backdrop-blur-2xl flex flex-col py-6 z-40 overflow-y-auto hidden lg:flex">
+      <div className="px-6 mb-5">
+        <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">
+          {lang === 'ru' ? 'Навигация' : 'Contents'}
         </div>
       </div>
 

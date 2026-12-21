@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Compass, BookOpen, Share2, Globe, Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/language';
+import BrandLogo from './BrandLogo';
 
 const Header = ({ onOpenCheatSheet, onOpenShare, onOpenQuiz }) => {
   const { lang, toggleLanguage, t } = useLanguage();
@@ -31,12 +32,8 @@ const Header = ({ onOpenCheatSheet, onOpenShare, onOpenQuiz }) => {
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
-          <a href="#" className="flex items-center gap-1.5 sm:gap-2 font-bold text-slate-100 hover:text-white transition-colors whitespace-nowrap min-w-0">
-            <span className="w-2 h-2 rounded-full bg-gradient-to-tr from-primary to-secondary shadow-[0_0_10px_rgba(76,215,246,0.7)] shrink-0"></span>
-            <span className="text-sm sm:text-lg tracking-tight">AI Roadmap</span>
-            <span className="hidden sm:inline-block text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-primary/15 text-primary border border-primary/25">
-              2027
-            </span>
+          <a href="#" className="flex items-center hover:opacity-90 transition-opacity whitespace-nowrap min-w-0">
+            <BrandLogo size={26} />
           </a>
 
           <nav className="hidden lg:flex gap-6 flex-shrink-0">
