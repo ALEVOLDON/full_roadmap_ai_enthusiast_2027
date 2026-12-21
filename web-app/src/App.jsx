@@ -511,7 +511,13 @@ function App() {
           completedSteps >= flatLessons.length ? () => setIsCertificateOpen(true) : undefined
         }
         onToggleStep={(pathId, stepId) => {
+          const wasCompleted = !!activeLesson?.step?.completed;
           handleToggleStep(pathId, stepId);
+          if (!wasCompleted && completedSteps + 1 >= flatLessons.length) {
+            setActiveLesson(null);
+            setIsCertificateOpen(true);
+            return;
+          }
           setActiveLesson((prev) => prev ? {
             ...prev,
             step: { ...prev.step, completed: !prev.step.completed }
